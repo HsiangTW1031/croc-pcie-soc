@@ -1,0 +1,25 @@
+# Croc baseline (vendored platform, unmodified): helloworld on tb_croc_soc
+# command : scripts/run_croc_baseline.sh
+# image   : hpretl/iic-osic-tools:2026.09
+
+[INFO][Verilator] Run RTL simulation
+Running program: ../sw/bin/helloworld.hex
+@     42050ns | [JTAG] Initialization success
+@     42050ns | [JTAG] Writing 0x12345678 to 0x10000000
+@     94600ns | [JTAG] Read 0x12345678 from 0x10000000
+@     94600ns | [JTAG] Read back correct data
+@     94600ns | [JTAG] Loading binary from ../sw/bin/helloworld.hex
+@     96900ns | [JTAG] Writing to memory @10000000 
+@    106100ns | [JTAG] Writing to memory @1000000c 
+@    119900ns | [JTAG] Writing to memory @10000020 
+@   1412500ns | [CORE] Waking core via CLINT msip
+@   1412500ns | [JTAG] Writing 0x00000001 to 0x02040000
+@   1435550ns | [JTAG] Halting hart 0... 
+@   1448900ns | [JTAG] Halted
+@   1451200ns | [JTAG] Resumed hart 0 
+@   1451200ns | [CORE] Wait for end of code...
+@   3675300ns | [UART] Hello World from Croc!
+@   3675300ns | [UART] raw: '{'h48, 'h65, 'h6c, 'h6c, 'h6f, 'h20, 'h57, 'h6f, 'h72, 'h6c, 'h64, 'h20, 'h66, 'h72, 'h6f, 'h6d, 'h20, 'h43, 'h72, 'h6f, 'h63, 'h21, 'ha}
+@   3700250ns | [JTAG] Simulation finished: SUCCESS
+- S i m u l a t i o n   R e p o r t: Verilator 5.052 2026-09-05
+- Verilator: $finish at 4ms; walltime 1.316 s; speed 2.812 ms/s

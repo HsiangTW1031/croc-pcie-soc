@@ -1,1 +1,46 @@
 # croc-pcie-soc
+
+A small RISC-V SoC with a PCIe endpoint, built and signed off with
+open-source tools only.
+
+- **Platform:** [Croc](https://github.com/pulp-platform/croc) from the PULP
+  Platform: a CVE2 (RV32) core on an OBI crossbar, IHP 130 nm open PDK.
+- **PCIe:** the Transaction Layer endpoint of
+  [pcie-tl-uvm](https://github.com/HsiangTW1031/pcie-tl-uvm), with its AXI4 /
+  APB bridge, in Croc's user domain.
+- **Bridges:** OBI → AXI4 and AXI4 → OBI, written for this project.
+- **Verification:** block-level UVM for the bridges, SoC-level UVM with a PCIe
+  root-complex agent and firmware running on the core (Verilator).
+- **Sign-off:** Yosys synthesis, OpenROAD / OpenSTA timing, eqy equivalence.
+
+Work in progress: see `docs/phase_plan.md`.
+
+## Quick start
+
+Needs Docker (`TOOLCHAIN.md`).
+
+```bash
+scripts/bootstrap_check.sh
+```
+
+```bash
+scripts/run_croc_baseline.sh
+```
+
+## Layout
+
+| Path | Content |
+|---|---|
+| `rtl/soc_platform/croc/` | vendored Croc, unchanged (`rtl/soc_platform/VENDORED_SOURCE.md`) |
+| `blocks/obi_axi_bridge/` | OBI ↔ AXI4 bridges: RTL, UVM, lint |
+| `blocks/pcie_ep/` | PCIe TL endpoint (copy of pcie-tl-uvm) |
+| `blocks/soc_top/` | SoC top, user domain, constraints, synthesis, STA, LEC, SoC-level UVM |
+| `fw/` | bare-metal firmware and PCIe driver |
+| `scripts/` | flows: regression, lint, synthesis, STA, LEC, report collection |
+| `reports/sign_off/` | committed reports of each flow |
+| `docs/` | architecture, memory map, verification notes |
+
+## License
+
+MIT for the files of this project (`LICENSE`). Third-party material keeps its
+own license: `THIRD_PARTY_NOTICES.md`.

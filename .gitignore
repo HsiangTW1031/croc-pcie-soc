@@ -1,0 +1,25 @@
+# Simulation build outputs
+**/obj_dir/
+**/obj_dir_*/
+**/obj_*/
+*.vcd
+*.fst
+*_build.log
+# Firmware build outputs
+fw/build/
+# Synthesis / backend / LEC work directories (curated reports live in reports/sign_off/)
+blocks/*/syn/out/
+blocks/*/sta/out/
+blocks/*/lec/work/
+blocks/*/lec/*_eqy/
+blocks/*/pnr/out/
+# Scratch
+/tmp/
+__pycache__/
+*.pyc
+.DS_Store
+
+# Build outputs of the vendored platform
+rtl/soc_platform/croc/sw/bin/
+rtl/soc_platform/croc/verilator/obj_dir_*/
+rtl/soc_platform/croc/verilator/*.log
