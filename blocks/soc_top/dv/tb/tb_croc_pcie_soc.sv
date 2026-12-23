@@ -1,0 +1,158 @@
+// Copyright (c) 2026 HsiangTW1031
+// SPDX-License-Identifier: MIT
+//
+// tb_croc_pcie_soc -- SoC testbench.
+//   * croc_vip (Croc's testbench VIP): clocks, reset, JTAG, UART console.
+//     The firmware (+binary=<hex>) is loaded into SRAM over JTAG and the core
+//     is started as in Croc's tb_croc_soc.
+//   * The PCIe link side of the SoC is driven by the Root Complex link agent
+//     (pcie_rc_vip_pkg) of the UVM test.
+//   * End of code: CORESTATUS bit 0, read from the register (white box), so
+//     the UVM test ends through its own phases.
+`timescale 1ns / 1ps
+
+module tb_croc_pcie_soc;
+  import uvm_pkg::*;
+  import tb_croc_pkg::*;
+  import soc_uvm_pkg::*;
+
+  localparam int unsigned GpioCount = 16;
+
+  logic rst_n, sys_clk, ref_clk;
+  logic jtag_tck, jtag_trst_n, jtag_tms, jtag_tdi, jtag_tdo;
+  logic uart_rx, uart_tx;
+  logic [GpioCount-1:0] gpio_in, gpio_out, gpio_out_en;
+  logic status;
+
+  croc_vip #(
+    .GpioCount ( GpioCount )
+  ) i_vip (
+    .rst_no        ( rst_n       ),
+    .sys_clk_o     ( sys_clk     ),
+    .ref_clk_o     ( ref_clk     ),
+    .jtag_tck_o    ( jtag_tck    ),
+    .jtag_trst_no  ( jtag_trst_n ),
+    .jtag_tms_o    ( jtag_tms    ),
+    .jtag_tdi_o    ( jtag_tdi    ),
+    .jtag_tdo_i    ( jtag_tdo    ),
+    .uart_rx_o     ( uart_rx     ),
+    .uart_tx_i     ( uart_tx     ),
+    .gpio_out_en_i ( gpio_out_en ),
+    .gpio_out_i    ( gpio_out    ),
+    .gpio_in_o     ( gpio_in     )
+  );
+
+  pcie_link_if link_if (.clk(sys_clk), .rst_n(rst_n));
+  soc_ctl_if   ctl_if  (.clk(sys_clk));
+
+  croc_pcie_soc #(
+    .GpioCount ( GpioCount )
+  ) i_dut (
+    .clk_i         ( sys_clk     ),
+    .rst_ni        ( rst_n       ),
+    .ref_clk_i     ( ref_clk     ),
+    .testmode_i    ( 1'b0        ),
+    .status_o      ( status      ),
+    .jtag_tck_i    ( jtag_tck    ),
+    .jtag_tdi_i    ( jtag_tdi    ),
+    .jtag_tdo_o    ( jtag_tdo    ),
+    .jtag_tms_i    ( jtag_tms    ),
+    .jtag_trst_ni  ( jtag_trst_n ),
+    .uart_rx_i     ( uart_rx     ),
+    .uart_tx_o     ( uart_tx     ),
+    .gpio_i        ( gpio_in     ),
+    .gpio_o        ( gpio_out    ),
+    .gpio_out_en_o ( gpio_out_en ),
+
+    .pcie_link_up_i       ( link_if.link_up       ),
+    .pcie_tx_valid_o      ( link_if.tx_valid      ),
+    .pcie_tx_ready_i      ( link_if.tx_ready      ),
+    .pcie_tx_data_o       ( link_if.tx_data       ),
+    .pcie_tx_sop_o        ( link_if.tx_sop        ),
+    .pcie_tx_eop_o        ( link_if.tx_eop        ),
+    .pcie_rx_valid_i      ( link_if.rx_valid      ),
+    .pcie_rx_ready_o      ( link_if.rx_ready      ),
+    .pcie_rx_data_i       ( link_if.rx_data       ),
+    .pcie_rx_sop_i        ( link_if.rx_sop        ),
+    .pcie_rx_eop_i        ( link_if.rx_eop        ),
+    .pcie_fc_ph_limit_i   ( link_if.fc_ph_limit   ),
+    .pcie_fc_pd_limit_i   ( link_if.fc_pd_limit   ),
+    .pcie_fc_nph_limit_i  ( link_if.fc_nph_limit  ),
+    .pcie_fc_npd_limit_i  ( link_if.fc_npd_limit  ),
+    .pcie_fc_cplh_limit_i ( link_if.fc_cplh_limit ),
+    .pcie_fc_cpld_limit_i ( link_if.fc_cpld_limit ),
+    .pcie_fc_inf_i        ( link_if.fc_inf        ),
+    .pcie_fc_ph_cons_o    ( link_if.fc_ph_cons    ),
+    .pcie_fc_pd_cons_o    ( link_if.fc_pd_cons    ),
+    .pcie_fc_nph_cons_o   ( link_if.fc_nph_cons   ),
+    .pcie_fc_npd_cons_o   ( link_if.fc_npd_cons   ),
+    .pcie_fc_cplh_cons_o  ( link_if.fc_cplh_cons  ),
+    .pcie_fc_cpld_cons_o  ( link_if.fc_cpld_cons  ),
+    .pcie_fc_ph_alloc_o   ( link_if.fc_ph_alloc   ),
+    .pcie_fc_pd_alloc_o   ( link_if.fc_pd_alloc   ),
+    .pcie_fc_nph_alloc_o  ( link_if.fc_nph_alloc  ),
+    .pcie_fc_npd_alloc_o  ( link_if.fc_npd_alloc  ),
+    .pcie_cfg_mem_en_o        (),
+    .pcie_cfg_bus_master_en_o (),
+    .pcie_err_o               ()
+  );
+
+  assign ctl_if.irq = i_dut.i_user.interrupts_o[0];
+
+  // ---------------------------------------------------------------------------
+  // Firmware: load over JTAG, start the core, watch CORESTATUS
+  // ---------------------------------------------------------------------------
+  string binary_path;
+
+  initial begin
+    if (!$value$plusargs("binary=%s", binary_path))
+      binary_path = "../../../fw/bin/pcie_soc_test.hex";
+    #ClkPeriodSys;
+    #1us;
+    if ($isunknown(jtag_tdo)) $fatal(1, "[JTAG] Output is unknown (X) after reset");
+    i_vip.jtag_init();
+    i_vip.jtag_load_hex(binary_path);
+    $display("@%t | [CORE] Waking core via CLINT msip", $time);
+    i_vip.jtag_write_reg32(ClintBaseAddr, 32'h1);
+    i_vip.jtag_halt();
+    i_vip.jtag_resume();
+    ctl_if.fw_running = 1'b1;
+  end
+
+  always @(posedge sys_clk) begin
+    if (ctl_if.fw_running && !ctl_if.eoc && i_dut.i_croc.i_soc_ctrl.core_status_q[0]) begin
+      ctl_if.exit_code <= i_dut.i_croc.i_soc_ctrl.core_status_q[31:1];
+      ctl_if.eoc       <= 1'b1;
+      $display("@%t | [CORE] end of code, return value 0x%0h", $time,
+               i_dut.i_croc.i_soc_ctrl.core_status_q[31:1]);
+    end
+  end
+
+  // ---------------------------------------------------------------------------
+  // UVM
+  // ---------------------------------------------------------------------------
+  initial begin
+    uvm_config_db #(virtual pcie_link_if)::set(null, "uvm_test_top", "link_vif", link_if);
+    uvm_config_db #(virtual soc_ctl_if)::set(null, "uvm_test_top", "ctl_vif", ctl_if);
+    run_test("soc_smoke_test");
+  end
+
+  // +rx_trace_from=<ns> +rx_trace_to=<ns>: print the RX stream (debug)
+  longint rx_trace_from = -1, rx_trace_to = -1;
+  initial begin
+    void'($value$plusargs("rx_trace_from=%d", rx_trace_from));
+    void'($value$plusargs("rx_trace_to=%d", rx_trace_to));
+  end
+  always @(posedge sys_clk)
+    if (rx_trace_from >= 0 && $time >= rx_trace_from && $time <= rx_trace_to)
+      $display("@%0t RXTRACE v=%b r=%b sop=%b eop=%b d=%08h | lim pd=%0d alloc pd=%0d", $time,
+               link_if.rx_valid, link_if.rx_ready, link_if.rx_sop, link_if.rx_eop, link_if.rx_data,
+               link_if.fc_pd_limit, link_if.fc_pd_alloc);
+
+`ifdef TRACE_WAVE
+  initial begin
+    $dumpfile("tb_croc_pcie_soc.vcd");
+    $dumpvars(0, tb_croc_pcie_soc);
+  end
+`endif
+endmodule

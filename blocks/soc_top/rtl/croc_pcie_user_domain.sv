@@ -1,0 +1,374 @@
+// Copyright (c) 2026 HsiangTW1031
+// SPDX-License-Identifier: MIT
+//
+// croc_pcie_user_domain -- Croc's user domain with the PCIe endpoint.
+// It takes the place of Croc's user_domain (same OBI ports) and adds the
+// PCIe link-side ports.
+//
+//   user_sbr (from the Croc crossbar)
+//     -> addr_decode + obi_demux (Croc's, as in user_domain.sv)
+//          [UserPcieRegs] obi_to_apb4 -> PCIe APB4 registers
+//          [UserPcieOb]   obi_to_axi4 -> PCIe S_AXI (outbound: CPU -> PCIe)
+//          [UserError]    obi_err_sbr
+//   PCIe M_AXI (inbound: PCIe -> SoC) -> axi4_to_obi -> user_mgr (to the
+//   Croc crossbar; IB_BASE points at SRAM, never back into this domain)
+//   PCIe irq -> interrupts_o[PcieIrqIdx]
+//
+// The PCIe TL has no PHY and no data link layer here: its TLP stream and
+// flow-control ports are ports of this module (docs/architecture.md).
+module croc_pcie_user_domain import croc_pkg::*; import pcie_soc_pkg::*; #(
+  parameter int unsigned GpioCount        = 16,
+  parameter int unsigned NumExternalIrqs  = 4,
+  // PCIe endpoint (pcie_tl_axi_top) -- sized down for the ASIC flow
+  parameter logic [15:0] PcieVendorId     = 16'hFEED,   // example value, not assigned by PCI-SIG
+  parameter logic [15:0] PcieDeviceId     = 16'hC0C5,
+  parameter int          PcieCtoTicks     = 250         // completion timeout tick, in clock cycles
+) (
+  input  logic      clk_i,
+  input  logic      ref_clk_i,
+  input  logic      rst_ni,
+  input  logic      testmode_i,
+
+  input  sbr_obi_req_t user_sbr_obi_req_i, // User Sbr (rsp_o), Croc Mgr (req_i)
+  output sbr_obi_rsp_t user_sbr_obi_rsp_o,
+
+  output mgr_obi_req_t user_mgr_obi_req_o, // User Mgr (req_o), Croc Sbr (rsp_i)
+  input  mgr_obi_rsp_t user_mgr_obi_rsp_i,
+
+  input  logic [      GpioCount-1:0] gpio_in_sync_i,
+  output logic [NumExternalIrqs-1:0] interrupts_o,
+
+  // ---- PCIe link side (TLP stream + flow control) ----
+  input  logic        pcie_link_up_i,
+  output logic        pcie_tx_valid_o,
+  input  logic        pcie_tx_ready_i,
+  output logic [31:0] pcie_tx_data_o,
+  output logic        pcie_tx_sop_o,
+  output logic        pcie_tx_eop_o,
+  input  logic        pcie_rx_valid_i,
+  output logic        pcie_rx_ready_o,
+  input  logic [31:0] pcie_rx_data_i,
+  input  logic        pcie_rx_sop_i,
+  input  logic        pcie_rx_eop_i,
+  input  logic [7:0]  pcie_fc_ph_limit_i,
+  input  logic [11:0] pcie_fc_pd_limit_i,
+  input  logic [7:0]  pcie_fc_nph_limit_i,
+  input  logic [11:0] pcie_fc_npd_limit_i,
+  input  logic [7:0]  pcie_fc_cplh_limit_i,
+  input  logic [11:0] pcie_fc_cpld_limit_i,
+  input  logic [5:0]  pcie_fc_inf_i,
+  output logic [7:0]  pcie_fc_ph_cons_o,
+  output logic [11:0] pcie_fc_pd_cons_o,
+  output logic [7:0]  pcie_fc_nph_cons_o,
+  output logic [11:0] pcie_fc_npd_cons_o,
+  output logic [7:0]  pcie_fc_cplh_cons_o,
+  output logic [11:0] pcie_fc_cpld_cons_o,
+  output logic [7:0]  pcie_fc_ph_alloc_o,
+  output logic [11:0] pcie_fc_pd_alloc_o,
+  output logic [7:0]  pcie_fc_nph_alloc_o,
+  output logic [11:0] pcie_fc_npd_alloc_o,
+  // ---- PCIe status (also readable in the bridge's STATUS / INT_STATUS) ----
+  output logic        pcie_cfg_mem_en_o,
+  output logic        pcie_cfg_bus_master_en_o,
+  output logic [4:0]  pcie_err_o             // {cpl_timeout, poisoned, unexp_cpl, ur, malformed}
+);
+
+  // ===========================================================================
+  // Bridge settings (pcie_tl_axi_top parameters, docs/architecture.md)
+  // ===========================================================================
+  localparam int PcieSAxiIdW = 1;      // S_AXI: the OBI -> AXI4 bridge uses one ID
+  localparam int PcieMAxiIdW = 1;
+  localparam int PcieAtuNum  = 2;
+
+  // ===========================================================================
+  // User subordinate demux (as Croc's user_domain.sv)
+  // ===========================================================================
+  sbr_obi_req_t [NumDemuxSbr-1:0] all_user_sbr_obi_req;
+  sbr_obi_rsp_t [NumDemuxSbr-1:0] all_user_sbr_obi_rsp;
+
+  sbr_obi_req_t user_error_obi_req, pcie_regs_obi_req, pcie_ob_obi_req;
+  sbr_obi_rsp_t user_error_obi_rsp, pcie_regs_obi_rsp, pcie_ob_obi_rsp;
+
+  assign user_error_obi_req                = all_user_sbr_obi_req[UserError];
+  assign all_user_sbr_obi_rsp[UserError]   = user_error_obi_rsp;
+  assign pcie_regs_obi_req                 = all_user_sbr_obi_req[UserPcieRegs];
+  assign all_user_sbr_obi_rsp[UserPcieRegs] = pcie_regs_obi_rsp;
+  assign pcie_ob_obi_req                   = all_user_sbr_obi_req[UserPcieOb];
+  assign all_user_sbr_obi_rsp[UserPcieOb]  = pcie_ob_obi_rsp;
+
+  logic [cf_math_pkg::idx_width(NumDemuxSbr)-1:0] user_idx;
+
+  addr_decode #(
+    .NoIndices ( NumDemuxSbr                    ),
+    .NoRules   ( $size(UserAddrMap)             ),
+    .addr_t    ( logic[SbrObiCfg.DataWidth-1:0] ),
+    .rule_t    ( addr_map_rule_t                ),
+    .Napot     ( 1'b0                           )
+  ) i_addr_decode_user (
+    .addr_i           ( user_sbr_obi_req_i.a.addr ),
+    .addr_map_i       ( UserAddrMap               ),
+    .idx_o            ( user_idx                  ),
+    .dec_valid_o      (),
+    .dec_error_o      (),
+    .en_default_idx_i ( 1'b1      ),
+    .default_idx_i    ( 2'(UserError) )
+  );
+
+  // Up to two transactions in flight through the demux: a register access
+  // can follow an outbound PCIe access only after it answered (obi_demux
+  // switches ports only when the current one has nothing outstanding).
+  obi_demux #(
+    .ObiCfg      ( SbrObiCfg     ),
+    .obi_req_t   ( sbr_obi_req_t ),
+    .obi_rsp_t   ( sbr_obi_rsp_t ),
+    .NumMgrPorts ( NumDemuxSbr   ),
+    .NumMaxTrans ( 2             )
+  ) i_obi_demux (
+    .clk_i,
+    .rst_ni,
+    .sbr_port_select_i ( user_idx             ),
+    .sbr_port_req_i    ( user_sbr_obi_req_i   ),
+    .sbr_port_rsp_o    ( user_sbr_obi_rsp_o   ),
+    .mgr_ports_req_o   ( all_user_sbr_obi_req ),
+    .mgr_ports_rsp_i   ( all_user_sbr_obi_rsp )
+  );
+
+  obi_err_sbr #(
+    .ObiCfg      ( SbrObiCfg     ),
+    .obi_req_t   ( sbr_obi_req_t ),
+    .obi_rsp_t   ( sbr_obi_rsp_t ),
+    .NumMaxTrans ( 1             ),
+    .RspData     ( 32'hBADCAB1E  )
+  ) i_user_err (
+    .clk_i,
+    .rst_ni,
+    .testmode_i ( testmode_i         ),
+    .obi_req_i  ( user_error_obi_req ),
+    .obi_rsp_o  ( user_error_obi_rsp )
+  );
+
+  // ===========================================================================
+  // Register port: OBI -> APB4
+  // ===========================================================================
+  logic [11:0] apb_paddr;
+  logic [2:0]  apb_pprot;
+  logic        apb_psel, apb_penable, apb_pwrite, apb_pready, apb_pslverr;
+  logic [31:0] apb_pwdata, apb_prdata;
+  logic [3:0]  apb_pstrb;
+
+  obi_to_apb4 #(
+    .ObiCfg       ( SbrObiCfg     ),
+    .obi_req_t    ( sbr_obi_req_t ),
+    .obi_rsp_t    ( sbr_obi_rsp_t ),
+    .ApbAddrWidth ( 12            )
+  ) i_obi_to_apb4 (
+    .clk_i,
+    .rst_ni,
+    .obi_req_i ( pcie_regs_obi_req ),
+    .obi_rsp_o ( pcie_regs_obi_rsp ),
+    .paddr_o   ( apb_paddr   ),
+    .pprot_o   ( apb_pprot   ),
+    .psel_o    ( apb_psel    ),
+    .penable_o ( apb_penable ),
+    .pwrite_o  ( apb_pwrite  ),
+    .pwdata_o  ( apb_pwdata  ),
+    .pstrb_o   ( apb_pstrb   ),
+    .pready_i  ( apb_pready  ),
+    .prdata_i  ( apb_prdata  ),
+    .pslverr_i ( apb_pslverr )
+  );
+
+  // ===========================================================================
+  // Outbound port: OBI -> AXI4 (PCIe S_AXI)
+  // ===========================================================================
+  logic [PcieSAxiIdW-1:0] s_awid, s_bid, s_arid, s_rid;
+  logic [31:0] s_awaddr, s_wdata, s_araddr, s_rdata;
+  logic [7:0]  s_awlen, s_arlen;
+  logic [2:0]  s_awsize, s_awprot, s_arsize, s_arprot;
+  logic [1:0]  s_awburst, s_bresp, s_arburst, s_rresp;
+  logic [3:0]  s_awcache, s_awqos, s_wstrb, s_arcache, s_arqos;
+  logic        s_awlock, s_awvalid, s_awready, s_wlast, s_wvalid, s_wready, s_bvalid, s_bready;
+  logic        s_arlock, s_arvalid, s_arready, s_rlast, s_rvalid, s_rready;
+
+  obi_to_axi4 #(
+    .ObiCfg     ( SbrObiCfg     ),
+    .obi_req_t  ( sbr_obi_req_t ),
+    .obi_rsp_t  ( sbr_obi_rsp_t ),
+    .AxiIdWidth ( PcieSAxiIdW   ),
+    .MaxTrans   ( 2             )
+  ) i_obi_to_axi4 (
+    .clk_i,
+    .rst_ni,
+    .obi_req_i     ( pcie_ob_obi_req ),
+    .obi_rsp_o     ( pcie_ob_obi_rsp ),
+    .m_axi_awid    ( s_awid    ), .m_axi_awaddr  ( s_awaddr  ), .m_axi_awlen   ( s_awlen   ),
+    .m_axi_awsize  ( s_awsize  ), .m_axi_awburst ( s_awburst ), .m_axi_awlock  ( s_awlock  ),
+    .m_axi_awcache ( s_awcache ), .m_axi_awprot  ( s_awprot  ), .m_axi_awqos   ( s_awqos   ),
+    .m_axi_awvalid ( s_awvalid ), .m_axi_awready ( s_awready ),
+    .m_axi_wdata   ( s_wdata   ), .m_axi_wstrb   ( s_wstrb   ), .m_axi_wlast   ( s_wlast   ),
+    .m_axi_wvalid  ( s_wvalid  ), .m_axi_wready  ( s_wready  ),
+    .m_axi_bid     ( s_bid     ), .m_axi_bresp   ( s_bresp   ), .m_axi_bvalid  ( s_bvalid  ),
+    .m_axi_bready  ( s_bready  ),
+    .m_axi_arid    ( s_arid    ), .m_axi_araddr  ( s_araddr  ), .m_axi_arlen   ( s_arlen   ),
+    .m_axi_arsize  ( s_arsize  ), .m_axi_arburst ( s_arburst ), .m_axi_arlock  ( s_arlock  ),
+    .m_axi_arcache ( s_arcache ), .m_axi_arprot  ( s_arprot  ), .m_axi_arqos   ( s_arqos   ),
+    .m_axi_arvalid ( s_arvalid ), .m_axi_arready ( s_arready ),
+    .m_axi_rid     ( s_rid     ), .m_axi_rdata   ( s_rdata   ), .m_axi_rresp   ( s_rresp   ),
+    .m_axi_rlast   ( s_rlast   ), .m_axi_rvalid  ( s_rvalid  ), .m_axi_rready  ( s_rready  )
+  );
+
+  // ===========================================================================
+  // Inbound port: PCIe M_AXI -> OBI (to the Croc crossbar)
+  // ===========================================================================
+  logic [PcieMAxiIdW-1:0] m_awid, m_bid, m_arid, m_rid;
+  logic [31:0] m_awaddr, m_wdata, m_araddr, m_rdata;
+  logic [7:0]  m_awlen, m_arlen;
+  logic [2:0]  m_awsize, m_awprot, m_arsize, m_arprot;
+  logic [1:0]  m_awburst, m_bresp, m_arburst, m_rresp;
+  logic [3:0]  m_awcache, m_awqos, m_wstrb, m_arcache, m_arqos;
+  logic        m_awlock, m_awvalid, m_awready, m_wlast, m_wvalid, m_wready, m_bvalid, m_bready;
+  logic        m_arlock, m_arvalid, m_arready, m_rlast, m_rvalid, m_rready;
+
+  axi4_to_obi #(
+    .ObiCfg     ( MgrObiCfg     ),
+    .obi_req_t  ( mgr_obi_req_t ),
+    .obi_rsp_t  ( mgr_obi_rsp_t ),
+    .AxiIdWidth ( PcieMAxiIdW   ),
+    .MaxTrans   ( 2             )
+  ) i_axi4_to_obi (
+    .clk_i,
+    .rst_ni,
+    .s_axi_awid    ( m_awid    ), .s_axi_awaddr  ( m_awaddr  ), .s_axi_awlen   ( m_awlen   ),
+    .s_axi_awsize  ( m_awsize  ), .s_axi_awburst ( m_awburst ), .s_axi_awlock  ( m_awlock  ),
+    .s_axi_awcache ( m_awcache ), .s_axi_awprot  ( m_awprot  ), .s_axi_awqos   ( m_awqos   ),
+    .s_axi_awvalid ( m_awvalid ), .s_axi_awready ( m_awready ),
+    .s_axi_wdata   ( m_wdata   ), .s_axi_wstrb   ( m_wstrb   ), .s_axi_wlast   ( m_wlast   ),
+    .s_axi_wvalid  ( m_wvalid  ), .s_axi_wready  ( m_wready  ),
+    .s_axi_bid     ( m_bid     ), .s_axi_bresp   ( m_bresp   ), .s_axi_bvalid  ( m_bvalid  ),
+    .s_axi_bready  ( m_bready  ),
+    .s_axi_arid    ( m_arid    ), .s_axi_araddr  ( m_araddr  ), .s_axi_arlen   ( m_arlen   ),
+    .s_axi_arsize  ( m_arsize  ), .s_axi_arburst ( m_arburst ), .s_axi_arlock  ( m_arlock  ),
+    .s_axi_arcache ( m_arcache ), .s_axi_arprot  ( m_arprot  ), .s_axi_arqos   ( m_arqos   ),
+    .s_axi_arvalid ( m_arvalid ), .s_axi_arready ( m_arready ),
+    .s_axi_rid     ( m_rid     ), .s_axi_rdata   ( m_rdata   ), .s_axi_rresp   ( m_rresp   ),
+    .s_axi_rlast   ( m_rlast   ), .s_axi_rvalid  ( m_rvalid  ), .s_axi_rready  ( m_rready  ),
+    .obi_req_o     ( user_mgr_obi_req_o ),
+    .obi_rsp_i     ( user_mgr_obi_rsp_i )
+  );
+
+  // ===========================================================================
+  // PCIe Transaction Layer endpoint with its AXI4 / APB4 bridge
+  // ===========================================================================
+  logic pcie_irq;
+
+  pcie_tl_axi_top #(
+    .VENDOR_ID       ( PcieVendorId ),
+    .DEVICE_ID       ( PcieDeviceId ),
+    .MPS_SUPPORTED   ( 3'd0         ),   // 128 B
+    .RX_FIFO_DEPTH   ( 2048         ),   // the TL's minimum (completion budget, see docs)
+    .CTO_TICK_CYCLES ( PcieCtoTicks ),
+    .S_AXI_ID_W      ( PcieSAxiIdW  ),
+    .M_AXI_ID_W      ( PcieMAxiIdW  ),
+    .ATU_NUM         ( PcieAtuNum   ),
+    .OB_WBUF_DW      ( 32           ),
+    .OB_WSEG_DEPTH   ( 2            ),
+    .OB_RBUF_DW      ( 256          ),
+    .OB_RSEG_MAX     ( 2            ),
+    .OB_AR_DEPTH     ( 2            ),
+    .IB_RD_MAX       ( 2            ),
+    .IB_WR_MAX       ( 1            )
+  ) i_pcie (
+    .clk           ( clk_i                  ),
+    .rst_n         ( rst_ni                 ),
+    .link_up       ( pcie_link_up_i         ),
+    .tx_valid      ( pcie_tx_valid_o        ),
+    .tx_ready      ( pcie_tx_ready_i        ),
+    .tx_data       ( pcie_tx_data_o         ),
+    .tx_sop        ( pcie_tx_sop_o          ),
+    .tx_eop        ( pcie_tx_eop_o          ),
+    .rx_valid      ( pcie_rx_valid_i        ),
+    .rx_ready      ( pcie_rx_ready_o        ),
+    .rx_data       ( pcie_rx_data_i         ),
+    .rx_sop        ( pcie_rx_sop_i          ),
+    .rx_eop        ( pcie_rx_eop_i          ),
+    .fc_ph_limit   ( pcie_fc_ph_limit_i     ),
+    .fc_pd_limit   ( pcie_fc_pd_limit_i     ),
+    .fc_nph_limit  ( pcie_fc_nph_limit_i    ),
+    .fc_npd_limit  ( pcie_fc_npd_limit_i    ),
+    .fc_cplh_limit ( pcie_fc_cplh_limit_i   ),
+    .fc_cpld_limit ( pcie_fc_cpld_limit_i   ),
+    .fc_inf        ( pcie_fc_inf_i          ),
+    .fc_ph_cons    ( pcie_fc_ph_cons_o      ),
+    .fc_pd_cons    ( pcie_fc_pd_cons_o      ),
+    .fc_nph_cons   ( pcie_fc_nph_cons_o     ),
+    .fc_npd_cons   ( pcie_fc_npd_cons_o     ),
+    .fc_cplh_cons  ( pcie_fc_cplh_cons_o    ),
+    .fc_cpld_cons  ( pcie_fc_cpld_cons_o    ),
+    .fc_ph_alloc   ( pcie_fc_ph_alloc_o     ),
+    .fc_pd_alloc   ( pcie_fc_pd_alloc_o     ),
+    .fc_nph_alloc  ( pcie_fc_nph_alloc_o    ),
+    .fc_npd_alloc  ( pcie_fc_npd_alloc_o    ),
+    .cfg_mem_en        ( pcie_cfg_mem_en_o        ),
+    .cfg_bus_master_en ( pcie_cfg_bus_master_en_o ),
+    .cfg_completer_id  (                          ),
+    .cfg_mps           (                          ),
+    .err_malformed     ( pcie_err_o[0]          ),
+    .err_ur            ( pcie_err_o[1]          ),
+    .err_unexp_cpl     ( pcie_err_o[2]          ),
+    .err_poisoned      ( pcie_err_o[3]          ),
+    .err_cpl_timeout   ( pcie_err_o[4]          ),
+    .irq               ( pcie_irq               ),
+    // S_AXI (from obi_to_axi4)
+    .s_axi_awid    ( s_awid    ), .s_axi_awaddr  ( s_awaddr  ), .s_axi_awlen   ( s_awlen   ),
+    .s_axi_awsize  ( s_awsize  ), .s_axi_awburst ( s_awburst ), .s_axi_awlock  ( s_awlock  ),
+    .s_axi_awcache ( s_awcache ), .s_axi_awprot  ( s_awprot  ), .s_axi_awqos   ( s_awqos   ),
+    .s_axi_awvalid ( s_awvalid ), .s_axi_awready ( s_awready ),
+    .s_axi_wdata   ( s_wdata   ), .s_axi_wstrb   ( s_wstrb   ), .s_axi_wlast   ( s_wlast   ),
+    .s_axi_wvalid  ( s_wvalid  ), .s_axi_wready  ( s_wready  ),
+    .s_axi_bid     ( s_bid     ), .s_axi_bresp   ( s_bresp   ), .s_axi_bvalid  ( s_bvalid  ),
+    .s_axi_bready  ( s_bready  ),
+    .s_axi_arid    ( s_arid    ), .s_axi_araddr  ( s_araddr  ), .s_axi_arlen   ( s_arlen   ),
+    .s_axi_arsize  ( s_arsize  ), .s_axi_arburst ( s_arburst ), .s_axi_arlock  ( s_arlock  ),
+    .s_axi_arcache ( s_arcache ), .s_axi_arprot  ( s_arprot  ), .s_axi_arqos   ( s_arqos   ),
+    .s_axi_arvalid ( s_arvalid ), .s_axi_arready ( s_arready ),
+    .s_axi_rid     ( s_rid     ), .s_axi_rdata   ( s_rdata   ), .s_axi_rresp   ( s_rresp   ),
+    .s_axi_rlast   ( s_rlast   ), .s_axi_rvalid  ( s_rvalid  ), .s_axi_rready  ( s_rready  ),
+    // M_AXI (to axi4_to_obi)
+    .m_axi_awid    ( m_awid    ), .m_axi_awaddr  ( m_awaddr  ), .m_axi_awlen   ( m_awlen   ),
+    .m_axi_awsize  ( m_awsize  ), .m_axi_awburst ( m_awburst ), .m_axi_awlock  ( m_awlock  ),
+    .m_axi_awcache ( m_awcache ), .m_axi_awprot  ( m_awprot  ), .m_axi_awqos   ( m_awqos   ),
+    .m_axi_awvalid ( m_awvalid ), .m_axi_awready ( m_awready ),
+    .m_axi_wdata   ( m_wdata   ), .m_axi_wstrb   ( m_wstrb   ), .m_axi_wlast   ( m_wlast   ),
+    .m_axi_wvalid  ( m_wvalid  ), .m_axi_wready  ( m_wready  ),
+    .m_axi_bid     ( m_bid     ), .m_axi_bresp   ( m_bresp   ), .m_axi_bvalid  ( m_bvalid  ),
+    .m_axi_bready  ( m_bready  ),
+    .m_axi_arid    ( m_arid    ), .m_axi_araddr  ( m_araddr  ), .m_axi_arlen   ( m_arlen   ),
+    .m_axi_arsize  ( m_arsize  ), .m_axi_arburst ( m_arburst ), .m_axi_arlock  ( m_arlock  ),
+    .m_axi_arcache ( m_arcache ), .m_axi_arprot  ( m_arprot  ), .m_axi_arqos   ( m_arqos   ),
+    .m_axi_arvalid ( m_arvalid ), .m_axi_arready ( m_arready ),
+    .m_axi_rid     ( m_rid     ), .m_axi_rdata   ( m_rdata   ), .m_axi_rresp   ( m_rresp   ),
+    .m_axi_rlast   ( m_rlast   ), .m_axi_rvalid  ( m_rvalid  ), .m_axi_rready  ( m_rready  ),
+    // APB4 (from obi_to_apb4)
+    .paddr   ( apb_paddr   ),
+    .pprot   ( apb_pprot   ),
+    .psel    ( apb_psel    ),
+    .penable ( apb_penable ),
+    .pwrite  ( apb_pwrite  ),
+    .pwdata  ( apb_pwdata  ),
+    .pstrb   ( apb_pstrb   ),
+    .prdata  ( apb_prdata  ),
+    .pready  ( apb_pready  ),
+    .pslverr ( apb_pslverr )
+  );
+
+  always_comb begin
+    interrupts_o             = '0;
+    interrupts_o[PcieIrqIdx] = pcie_irq;
+  end
+
+  // Not used here: the reference clock and the GPIO inputs (kept so that the
+  // ports match Croc's user_domain).
+  logic unused;
+  assign unused = ^{ref_clk_i, gpio_in_sync_i};
+
+endmodule

@@ -23,3 +23,17 @@ __pycache__/
 rtl/soc_platform/croc/sw/bin/
 rtl/soc_platform/croc/verilator/obj_dir_*/
 rtl/soc_platform/croc/verilator/*.log
+
+# block UVM
+blocks/*/dv/obj_*/
+blocks/*/dv/logs/
+# firmware build
+fw/bin/
+fw/build/
+# synthesis / STA / LEC work directories (reports are collected in reports/sign_off)
+blocks/soc_top/syn/out/
+blocks/soc_top/syn/tmp/
+blocks/soc_top/syn/reports/
+blocks/soc_top/sta/reports/
+blocks/soc_top/sta/work/
+blocks/soc_top/lec/work/
