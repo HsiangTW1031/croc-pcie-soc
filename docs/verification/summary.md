@@ -95,7 +95,7 @@ Results:
 
   - 109,865 standard cells, of which 25,909 are flip-flops.
 - The PCIe receive FIFO (34 bits × 2048) was in flip-flops at first: 3.22 mm²,
-  about 570 k GE. It is in SRAM now (`docs/verification/sta_methodology.md`).
+  about 570 k GE. It is in SRAM now (`docs/verification/timing_closure.md`).
 
 ## Timing
 
@@ -115,7 +115,8 @@ Two runs:
 The sign-off clock is 62.5 MHz (16 ns), the rate at which the 32-bit
 Transaction Layer carries PCIe Gen1 x1 (250 MB/s). It closes with +0.615 ns
 and without any design-rule violation; the APB bus runs at a sixth of it.
-The design also closes at 71 MHz and, without margin, at 80 MHz.
+The design also closes at 71 and 80 MHz, but without margin for routing.
+How it got here from 40 MHz: `docs/verification/timing_closure.md`.
 
 ## Equivalence
 

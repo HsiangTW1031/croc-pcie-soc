@@ -21,6 +21,7 @@ open-source tools only.
 
 Blocks, data paths and parameters: [`docs/architecture.md`](docs/architecture.md).
 Addresses: [`docs/memory_map.md`](docs/memory_map.md).
+How the clock got from 40 to 62.5 MHz: [`docs/verification/timing_closure.md`](docs/verification/timing_closure.md).
 
 ## Status
 

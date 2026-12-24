@@ -105,47 +105,9 @@ Reports: `placed_summary.rpt`, `placed_setup_tt.rpt`, `placed_hold_tt.rpt`,
 
 ## How the design got from 40 to 62.5 MHz
 
-62.5 MHz is what a 32-bit Transaction Layer needs for PCIe Gen1 x1: 250 MB/s
-divided by 4 bytes. The first version closed at 40 MHz with 0.07 ns to spare.
-
-| version | clk_sys | setup WNS before repair | final setup WNS | hold WNS | area |
-|---|---|---|---|---|---|
-| first RTL | 25 ns | −2.38 ns | +0.073 ns | +0.052 ns | 5.36 mm² |
-| first RTL, only the constraint changed | 16 ns | −11.38 ns (5,979 endpoints) | stopped | | |
-| **final RTL (sign-off)** | **16 ns** | **+0.615 ns** | **+0.615 ns** | **+0.051 ns** | **2.22 mm²** |
-| final RTL, CPU / crossbar / bridges flattened | 16 ns | +1.875 ns | +1.875 ns | +0.053 ns | 2.22 mm² |
-| final RTL | 14 ns (71 MHz) | −1.39 ns | +0.026 ns | +0.044 ns | 2.23 mm² |
-| final RTL | 12.5 ns (80 MHz) | −2.89 ns | +0.004 ns | +0.017 ns | 2.23 mm² |
-
-(The rows at 16 ns and below: `placed_summary.rpt`, `sweep_*.rpt`. The first
-row, the endpoint count and the areas of the variants come from run logs that
-are not kept. The 14 and 12.5 ns runs start from the clock tree of the 16 ns
-run.)
-
-What changed:
-
-1. **The receive FIFO is in SRAM** (`blocks/soc_top/rtl/pcie_rx_fifo_sram.sv`).
-   In flip-flops it was 3.22 mm², 64 % of the design, and it pushed the CPU,
-   the crossbar and the bridges far apart. In two SRAM macros it is 0.31 mm².
-2. **The longest path is cut in two places.** It went from the CPU's register
-   file through the crossbar to the user domain, back through the crossbar's
-   arbiter, and into the address counter of `axi4_to_obi`. A register slice
-   (Croc's `obi_cut`) now stands at the entrance of the user domain, at the
-   cost of one cycle per CPU access to PCIe. `axi4_to_obi` sends its requests
-   through a two-entry queue, at no cost.
-3. **Synthesis asks for more.** ABC maps one kept module at a time. A path
-   through six modules stays far below a 10 ns target in each of them, so
-   nothing was optimised for speed. The target per module is now 2.5 ns.
-4. **Buffers.** On the old critical path 16 inserted buffers took 7.6 of
-   24.7 ns, and 15 of them were `BUFX1`.
-
-**Why not the flattened netlist, with 1.3 ns more slack?** It is not needed at
-62.5 MHz, it had four design-rule violations left, and flattening changes the
-instance names that the constraints, the equivalence check and the CDC check
-rely on.
-
-**Why not 80 MHz?** It closes with 4 ps of setup and 17 ps of hold slack, on
-estimated wires. That is no margin.
+`docs/verification/timing_closure.md`: the critical path before and after, what
+was changed, the other clock periods that were tried, and what the margin does
+not cover.
 
 ## Reproducing
 

@@ -4,7 +4,7 @@
 
 ### 62.5 MHz
 - The SoC is signed off at 62.5 MHz (before: 40 MHz) and 2.22 mm² (5.36 mm²),
-  the clock a 32-bit TL needs for PCIe Gen1 x1. `docs/verification/sta_methodology.md`
+  the clock a 32-bit TL needs for PCIe Gen1 x1. `docs/verification/timing_closure.md`
   has the steps and the other variants that were tried.
 - The PCIe receive FIFO is in SRAM macros (`pcie_rx_fifo_sram.sv`); the IP's
   own UVM environment passes with it.
