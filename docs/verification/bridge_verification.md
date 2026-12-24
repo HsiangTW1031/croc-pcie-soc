@@ -4,10 +4,10 @@ The bridges of the user domain, verified together in one UVM
 testbench (`blocks/obi_axi_bridge/dv`), Verilator 5.052 with Accellera
 uvm-core 2020.3.1.
 
-| bridge | role in the SoC | DUT parameters (default build) |
+| bridge | role in the SoC | DUT parameters (build m4) |
 |---|---|---|
-| `obi_to_axi4`  | CVE2 → PCIe outbound (S_AXI)   | 32-bit, AXI ID 4 bits (SoC: 1), MaxTrans 4 |
-| `axi4_to_obi`  | PCIe inbound (M_AXI) → Croc's crossbar | 32-bit, AXI ID 4 bits (SoC: 1), MaxTrans 4 |
+| `obi_to_axi4`  | CVE2 → PCIe outbound (S_AXI)   | 32-bit, AXI ID 4 bits (SoC: 1), MaxTrans 4 (SoC: 2) |
+| `axi4_to_obi`  | PCIe inbound (M_AXI) → Croc's crossbar | 32-bit, AXI ID 4 bits (SoC: 1), MaxTrans 2 (SoC: 4) |
 | `obi_to_apb4`, `pclk_gen` | CVE2 → APB bus on PCLK | 12-bit address, PCLK = clk ÷ 4 (÷ 6 in m2, as in the SoC) |
 | `apb4_pclk_to_clk` | APB bus on PCLK → PCIe registers on `clk` | in the m2 and m1 builds |
 
@@ -31,8 +31,10 @@ uvm-core 2020.3.1.
   * `a2o_sb`: every AXI burst (INCR, FIXED, WRAP, narrow sizes) becomes the
     expected OBI beat sequence; read data and write data per byte lane;
     SLVERR on an error beat; bursts with an unsupported size are answered
-    with SLVERR and no OBI access. It also checks that the bridge never has
-    more OBI requests outstanding than its `MaxTrans`.
+    with SLVERR and no OBI access. Writes must reach OBI in AW order and reads
+    in AR order; the two directions may interleave, but only between bursts.
+    It also checks that the bridge never has more OBI requests outstanding
+    than its `MaxTrans`.
   * `o2p_sb`: one APB transfer per OBI request, address, data, strobes,
     `pslverr` → `obi err`.
 * **Interface assertions** (`if/*.sv`): AXI valid/payload stability until
@@ -49,6 +51,10 @@ uvm-core 2020.3.1.
   footprints (byte / half-word / word), outstanding depth (empty / mid /
   full against `MaxTrans`), request spacing, AXI burst type × size,
   direction × length range (up to 256 beats), handshake orders, APB wait states and errors.
+  `cg_a2o_pipe` looks inside `axi4_to_obi` (`if/oab_a2o_int_if.sv`): bursts
+  loaded without a gap for every change of direction, which direction goes
+  first when both wait, beats held for room in the B or R FIFO, a too wide beat
+  waiting for the beats in flight, every queue full.
 * **Watchdog**: every test's stimulus runs under a timeout
   (`stim_timeout_cycles`); a hang is a `UVM_FATAL`, not a silent end.
 
@@ -66,23 +72,25 @@ uvm-core 2020.3.1.
 | `oab_a2o_bad_size_test`     | beat size above the bus width |
 | `oab_a2o_err_test`          | OBI errors inside bursts |
 | `oab_a2o_backpressure_test` | slow `bready` / `rready`, slow OBI |
+| `oab_a2o_short_test`        | single beats without a gap against slow `bready` / `rready`, a slow OBI and errors |
 | `oab_a2o_long_test`         | 256-beat bursts, 4 KB boundary |
+| `oab_a2o_stream_test`       | throughput: 512 words as single beats or 16-beat bursts must take 512 cycles + 2 % + 8 (`MaxTrans` ≥ 4; in proportion below) |
+| `oab_a2o_stream_pair_test`  | the same with AW and W raised together, as the PCIe endpoint does |
 | `oab_o2p_rand_test`         | random APB transfers, wait states, `pslverr` |
 | `oab_rand_all_test`         | all three bridges at once, everything random |
 
 ## Regression
 
 `scripts/run_regression.sh` (`make -C blocks/obi_axi_bridge/dv regress_all`):
-13 tests × 5 seeds on three builds, which differ in `MaxTrans` of the two
-AXI bridges, 4 (default), 2 (the SoC's value) and 1 (no pipelining), and in
-the APB clock.
+16 tests × 5 seeds on three builds, which differ in `MaxTrans` of the two
+AXI bridges and in the APB clock.
 Report: `reports/sign_off/simulation/oab_regression.txt`.
 
 | build | runs | result |
 |---|---|---|
-| m4 (MaxTrans 4; PCLK ÷ 4, late edges, APB agent on PCLK) | 65 | 65 PASS |
-| m2 (as in the SoC: MaxTrans 2; PCLK ÷ 6, `apb4_pclk_to_clk`, APB agent on `clk`; edges as in hardware) | 65 | 65 PASS |
-| m1 (corners: MaxTrans 1; PCLK ÷ 2, early edges, `apb4_pclk_to_clk`) | 65 | 65 PASS |
+| m4 (MaxTrans 4 for `obi_to_axi4`, 2 for `axi4_to_obi`; PCLK ÷ 4, late edges, APB agent on PCLK) | 80 | 80 PASS |
+| m2 (as in the SoC: MaxTrans 2 and 4; PCLK ÷ 6, `apb4_pclk_to_clk`, APB agent on `clk`; edges as in hardware) | 80 | 80 PASS |
+| m1 (corners: MaxTrans 1 and 1; PCLK ÷ 2, early edges, `apb4_pclk_to_clk`) | 80 | 80 PASS |
 
 **The APB clock.** The scoreboard matches one APB transfer to each OBI
 transaction, so a transfer that is carried out twice, or lost, is an error.
@@ -101,7 +109,7 @@ must work with all three; the testbench checks at every edge that it really
 gives the case it was built for.
 
 Coverage of `oab_rand_all_test`, seed 1, m4: cg_o2a_txn 100 %, cg_o2a_req
-100 %, cg_a2o_burst 98.15 %, cg_a2o_hs 100 %, cg_o2p 100 %. The missing
+100 %, cg_a2o_burst 98.15 %, cg_a2o_hs 100 %, cg_a2o_pipe 100 %, cg_o2p 100 %. The missing
 bin, 1 of 54, is a WRAP burst with a size above the bus width. The test does
 not generate it, and the bin is an `ignore_bins`, which Verilator still counts.
 
@@ -114,10 +122,14 @@ not generate it, and the bin is an `ignore_bins`, which Verilator still counts.
   a stimulus watchdog. All were fixed. One review point became a design
   change: byte and half-word loads are now narrow AXI reads (`arsize`
   below the bus width), so a read never touches bytes it did not ask for.
-  `axi4_to_obi` serialises AW and AR (one burst at a time); this is
-  documented in its header and in `blocks/obi_axi_bridge/README.md`.
-* Mutation check (`reports/sign_off/simulation/oab_mutation.txt`): 12 faults
-  injected one at a time into the RTL; every one made the regression fail.
+* A second review followed the pipelined `axi4_to_obi`. It found no functional
+  RTL bug, but gaps in the checks: nothing checked that the directions
+  alternate, no test piled up responses behind single beats, a coverage bin
+  ("W before its AW") counted another case, and a regression that was cut off
+  left the results of the run before. All are fixed: `a_alternate`,
+  `oab_a2o_short_test`, `cg_a2o_pipe`, `scripts/lib/regress.sh`.
+* Mutation check (`reports/sign_off/simulation/oab_mutation.txt`): 18 faults
+  injected one at a time into the RTL; for every one a test failed.
 
   | mutant | fault | caught by |
   |---|---|---|
@@ -133,10 +145,25 @@ not generate it, and the bin is an `ignore_bins`, which Verilator still counts.
   | M10 | `obi_to_apb4` takes a new request before the answer | OBI monitor (`rid`) |
   | M11 | `apb4_pclk_to_clk` answers before the transfer is done | APB interface assertion |
   | M12 | `axi4_to_obi` drops a queued request without `gnt` | OBI interface assertion (request held until `gnt`) |
+  | M13 | write response FIFO space not reserved before a burst | RTL assertion `a_bf_room` |
+  | M14 | a too wide beat completes before earlier responses are in | RTL assertion `a_one_done` |
+  | M15 | an error of one burst stays for the next | A2O scoreboard |
+  | M16 | W FIFO of two entries instead of four | rate limit of `oab_a2o_stream_pair_test` |
+  | M17 | one direction always goes first | RTL assertion `a_alternate` |
+  | M18 | a FIFO gives the newer of two entries first | RTL assertion `a_wlast`, A2O scoreboard |
+
+  Three in the inbound path of the SoC, run with the SoC tests:
+
+  | mutant | fault | caught by |
+  |---|---|---|
+  | S1 | as M18 | SoC scoreboard (order of the inbound words) |
+  | S2 | SRAM answers writes one cycle later | testbench assertion |
+  | S3 | the endpoint waits for each write (`IB_WR_MAX = 1`) | rate limit of `soc_perf_test` (35 MB/s) |
 
   Three more in the SRAM receive FIFO (`blocks/soc_top/dv/rx_fifo`): an entry
   that overtakes older ones, a queue that overflows, a wrong flag group. The
   random test finds each.
+
 ## Lint
 
 `scripts/run_lint.sh`: `verilator --lint-only -Wall` on the bridges,

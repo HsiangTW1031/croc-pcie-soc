@@ -11,22 +11,22 @@ Fanout      Cap     Slew    Delay     Time   Description
                             0.000    0.000   clock network delay (ideal)
                    0.200    0.000    0.000 ^ i_rstgen.i_rstgen_bypass.synch_regs_q_3__reg/CK (DFFRQX1)
      2    0.003    0.051    0.326    0.326 ^ i_rstgen.i_rstgen_bypass.synch_regs_q_3__reg/Q (DFFRQX1)
-  8069   25.252  115.630   79.877   80.202 ^ i_rstgen.i_rstgen_bypass.i_tc_clk_mux2_rst_no/i_mux/Y (MUX2X2)
-                 115.630    0.000   80.202 ^ i_croc/all_periph_obi_rsp_316__reg/RB (DFFRQX1)
-                                    80.202   data arrival time
+  8274   25.894  118.567   81.903   82.228 ^ i_rstgen.i_rstgen_bypass.i_tc_clk_mux2_rst_no/i_mux/Y (MUX2X2)
+                 118.567    0.000   82.228 ^ i_croc/all_periph_obi_rsp_316__reg/RB (DFFRQX1)
+                                    82.228   data arrival time
 
                    0.200   10.000   10.000   clock clk_sys (rise edge)
                             0.000   10.000   clock network delay (ideal)
                            -0.100    9.900   clock uncertainty
                             0.000    9.900   clock reconvergence pessimism
                                      9.900 ^ i_croc/all_periph_obi_rsp_316__reg/CK (DFFRQX1)
-                          -63.888  -53.988   library recovery time
-                                   -53.988   data required time
+                          -65.517  -55.617   library recovery time
+                                   -55.617   data required time
 ---------------------------------------------------------------------------------
-                                   -53.988   data required time
-                                   -80.202   data arrival time
+                                   -55.617   data required time
+                                   -82.228   data arrival time
 ---------------------------------------------------------------------------------
-                                  -134.190   slack (VIOLATED)
+                                  -137.845   slack (VIOLATED)
 
 
 Startpoint: i_rstgen.i_rstgen_bypass.synch_regs_q_3__reg
@@ -42,22 +42,22 @@ Fanout      Cap     Slew    Delay     Time   Description
                             0.000    0.000   clock network delay (ideal)
                    0.200    0.000    0.000 ^ i_rstgen.i_rstgen_bypass.synch_regs_q_3__reg/CK (DFFRQX1)
      2    0.003    0.051    0.326    0.326 ^ i_rstgen.i_rstgen_bypass.synch_regs_q_3__reg/Q (DFFRQX1)
-  8069   25.252  115.630   79.877   80.202 ^ i_rstgen.i_rstgen_bypass.i_tc_clk_mux2_rst_no/i_mux/Y (MUX2X2)
-                 115.630    0.000   80.202 ^ i_croc/all_periph_obi_rsp_43__reg/RB (DFFRQX1)
-                                    80.202   data arrival time
+  8274   25.894  118.567   81.903   82.228 ^ i_rstgen.i_rstgen_bypass.i_tc_clk_mux2_rst_no/i_mux/Y (MUX2X2)
+                 118.567    0.000   82.228 ^ i_croc/all_periph_obi_rsp_43__reg/RB (DFFRQX1)
+                                    82.228   data arrival time
 
                    0.200   10.000   10.000   clock clk_sys (rise edge)
                             0.000   10.000   clock network delay (ideal)
                            -0.100    9.900   clock uncertainty
                             0.000    9.900   clock reconvergence pessimism
                                      9.900 ^ i_croc/all_periph_obi_rsp_43__reg/CK (DFFRQX1)
-                          -63.888  -53.988   library recovery time
-                                   -53.988   data required time
+                          -65.517  -55.617   library recovery time
+                                   -55.617   data required time
 ---------------------------------------------------------------------------------
-                                   -53.988   data required time
-                                   -80.202   data arrival time
+                                   -55.617   data required time
+                                   -82.228   data arrival time
 ---------------------------------------------------------------------------------
-                                  -134.190   slack (VIOLATED)
+                                  -137.845   slack (VIOLATED)
 
 
 Startpoint: i_rstgen.i_rstgen_bypass.synch_regs_q_3__reg
@@ -73,22 +73,22 @@ Fanout      Cap     Slew    Delay     Time   Description
                             0.000    0.000   clock network delay (ideal)
                    0.200    0.000    0.000 ^ i_rstgen.i_rstgen_bypass.synch_regs_q_3__reg/CK (DFFRQX1)
      2    0.003    0.051    0.326    0.326 ^ i_rstgen.i_rstgen_bypass.synch_regs_q_3__reg/Q (DFFRQX1)
-  8069   25.252  115.630   79.877   80.202 ^ i_rstgen.i_rstgen_bypass.i_tc_clk_mux2_rst_no/i_mux/Y (MUX2X2)
-                 115.630    0.000   80.202 ^ i_croc/all_periph_obi_rsp_4__reg/RB (DFFRQX1)
-                                    80.202   data arrival time
+  8274   25.894  118.567   81.903   82.228 ^ i_rstgen.i_rstgen_bypass.i_tc_clk_mux2_rst_no/i_mux/Y (MUX2X2)
+                 118.567    0.000   82.228 ^ i_croc/all_periph_obi_rsp_4__reg/RB (DFFRQX1)
+                                    82.228   data arrival time
 
                    0.200   10.000   10.000   clock clk_sys (rise edge)
                             0.000   10.000   clock network delay (ideal)
                            -0.100    9.900   clock uncertainty
                             0.000    9.900   clock reconvergence pessimism
                                      9.900 ^ i_croc/all_periph_obi_rsp_4__reg/CK (DFFRQX1)
-                          -63.888  -53.988   library recovery time
-                                   -53.988   data required time
+                          -65.517  -55.617   library recovery time
+                                   -55.617   data required time
 ---------------------------------------------------------------------------------
-                                   -53.988   data required time
-                                   -80.202   data arrival time
+                                   -55.617   data required time
+                                   -82.228   data arrival time
 ---------------------------------------------------------------------------------
-                                  -134.190   slack (VIOLATED)
+                                  -137.845   slack (VIOLATED)
 
 
 Startpoint: i_rstgen.i_rstgen_bypass.synch_regs_q_3__reg
@@ -104,22 +104,22 @@ Fanout      Cap     Slew    Delay     Time   Description
                             0.000    0.000   clock network delay (ideal)
                    0.200    0.000    0.000 ^ i_rstgen.i_rstgen_bypass.synch_regs_q_3__reg/CK (DFFRQX1)
      2    0.003    0.051    0.326    0.326 ^ i_rstgen.i_rstgen_bypass.synch_regs_q_3__reg/Q (DFFRQX1)
-  8069   25.252  115.630   79.877   80.202 ^ i_rstgen.i_rstgen_bypass.i_tc_clk_mux2_rst_no/i_mux/Y (MUX2X2)
-                 115.630    0.000   80.202 ^ i_croc/all_sbr_obi_rsp_121__reg/RB (DFFRQX1)
-                                    80.202   data arrival time
+  8274   25.894  118.567   81.903   82.228 ^ i_rstgen.i_rstgen_bypass.i_tc_clk_mux2_rst_no/i_mux/Y (MUX2X2)
+                 118.567    0.000   82.228 ^ i_croc/all_sbr_obi_rsp_121__reg/RB (DFFRQX1)
+                                    82.228   data arrival time
 
                    0.200   10.000   10.000   clock clk_sys (rise edge)
                             0.000   10.000   clock network delay (ideal)
                            -0.100    9.900   clock uncertainty
                             0.000    9.900   clock reconvergence pessimism
                                      9.900 ^ i_croc/all_sbr_obi_rsp_121__reg/CK (DFFRQX1)
-                          -63.888  -53.988   library recovery time
-                                   -53.988   data required time
+                          -65.517  -55.617   library recovery time
+                                   -55.617   data required time
 ---------------------------------------------------------------------------------
-                                   -53.988   data required time
-                                   -80.202   data arrival time
+                                   -55.617   data required time
+                                   -82.228   data arrival time
 ---------------------------------------------------------------------------------
-                                  -134.190   slack (VIOLATED)
+                                  -137.845   slack (VIOLATED)
 
 
 Startpoint: i_rstgen.i_rstgen_bypass.synch_regs_q_3__reg
@@ -135,22 +135,22 @@ Fanout      Cap     Slew    Delay     Time   Description
                             0.000    0.000   clock network delay (ideal)
                    0.200    0.000    0.000 ^ i_rstgen.i_rstgen_bypass.synch_regs_q_3__reg/CK (DFFRQX1)
      2    0.003    0.051    0.326    0.326 ^ i_rstgen.i_rstgen_bypass.synch_regs_q_3__reg/Q (DFFRQX1)
-  8069   25.252  115.630   79.877   80.202 ^ i_rstgen.i_rstgen_bypass.i_tc_clk_mux2_rst_no/i_mux/Y (MUX2X2)
-                 115.630    0.000   80.202 ^ i_croc/all_sbr_obi_rsp_160__reg/RB (DFFRQX1)
-                                    80.202   data arrival time
+  8274   25.894  118.567   81.903   82.228 ^ i_rstgen.i_rstgen_bypass.i_tc_clk_mux2_rst_no/i_mux/Y (MUX2X2)
+                 118.567    0.000   82.228 ^ i_croc/all_sbr_obi_rsp_160__reg/RB (DFFRQX1)
+                                    82.228   data arrival time
 
                    0.200   10.000   10.000   clock clk_sys (rise edge)
                             0.000   10.000   clock network delay (ideal)
                            -0.100    9.900   clock uncertainty
                             0.000    9.900   clock reconvergence pessimism
                                      9.900 ^ i_croc/all_sbr_obi_rsp_160__reg/CK (DFFRQX1)
-                          -63.888  -53.988   library recovery time
-                                   -53.988   data required time
+                          -65.517  -55.617   library recovery time
+                                   -55.617   data required time
 ---------------------------------------------------------------------------------
-                                   -53.988   data required time
-                                   -80.202   data arrival time
+                                   -55.617   data required time
+                                   -82.228   data arrival time
 ---------------------------------------------------------------------------------
-                                  -134.190   slack (VIOLATED)
+                                  -137.845   slack (VIOLATED)
 
 
 Startpoint: i_rstgen.i_rstgen_bypass.synch_regs_q_3__reg
@@ -166,22 +166,22 @@ Fanout      Cap     Slew    Delay     Time   Description
                             0.000    0.000   clock network delay (ideal)
                    0.200    0.000    0.000 ^ i_rstgen.i_rstgen_bypass.synch_regs_q_3__reg/CK (DFFRQX1)
      2    0.003    0.051    0.326    0.326 ^ i_rstgen.i_rstgen_bypass.synch_regs_q_3__reg/Q (DFFRQX1)
-  8069   25.252  115.630   79.877   80.202 ^ i_rstgen.i_rstgen_bypass.i_tc_clk_mux2_rst_no/i_mux/Y (MUX2X2)
-                 115.630    0.000   80.202 ^ i_croc/all_sbr_obi_rsp_199__reg/RB (DFFRQX1)
-                                    80.202   data arrival time
+  8274   25.894  118.567   81.903   82.228 ^ i_rstgen.i_rstgen_bypass.i_tc_clk_mux2_rst_no/i_mux/Y (MUX2X2)
+                 118.567    0.000   82.228 ^ i_croc/all_sbr_obi_rsp_199__reg/RB (DFFRQX1)
+                                    82.228   data arrival time
 
                    0.200   10.000   10.000   clock clk_sys (rise edge)
                             0.000   10.000   clock network delay (ideal)
                            -0.100    9.900   clock uncertainty
                             0.000    9.900   clock reconvergence pessimism
                                      9.900 ^ i_croc/all_sbr_obi_rsp_199__reg/CK (DFFRQX1)
-                          -63.888  -53.988   library recovery time
-                                   -53.988   data required time
+                          -65.517  -55.617   library recovery time
+                                   -55.617   data required time
 ---------------------------------------------------------------------------------
-                                   -53.988   data required time
-                                   -80.202   data arrival time
+                                   -55.617   data required time
+                                   -82.228   data arrival time
 ---------------------------------------------------------------------------------
-                                  -134.190   slack (VIOLATED)
+                                  -137.845   slack (VIOLATED)
 
 
 Startpoint: i_rstgen.i_rstgen_bypass.synch_regs_q_3__reg
@@ -197,22 +197,22 @@ Fanout      Cap     Slew    Delay     Time   Description
                             0.000    0.000   clock network delay (ideal)
                    0.200    0.000    0.000 ^ i_rstgen.i_rstgen_bypass.synch_regs_q_3__reg/CK (DFFRQX1)
      2    0.003    0.051    0.326    0.326 ^ i_rstgen.i_rstgen_bypass.synch_regs_q_3__reg/Q (DFFRQX1)
-  8069   25.252  115.630   79.877   80.202 ^ i_rstgen.i_rstgen_bypass.i_tc_clk_mux2_rst_no/i_mux/Y (MUX2X2)
-                 115.630    0.000   80.202 ^ i_croc/all_sbr_obi_rsp_238__reg/RB (DFFRQX1)
-                                    80.202   data arrival time
+  8274   25.894  118.567   81.903   82.228 ^ i_rstgen.i_rstgen_bypass.i_tc_clk_mux2_rst_no/i_mux/Y (MUX2X2)
+                 118.567    0.000   82.228 ^ i_croc/all_sbr_obi_rsp_238__reg/RB (DFFRQX1)
+                                    82.228   data arrival time
 
                    0.200   10.000   10.000   clock clk_sys (rise edge)
                             0.000   10.000   clock network delay (ideal)
                            -0.100    9.900   clock uncertainty
                             0.000    9.900   clock reconvergence pessimism
                                      9.900 ^ i_croc/all_sbr_obi_rsp_238__reg/CK (DFFRQX1)
-                          -63.888  -53.988   library recovery time
-                                   -53.988   data required time
+                          -65.517  -55.617   library recovery time
+                                   -55.617   data required time
 ---------------------------------------------------------------------------------
-                                   -53.988   data required time
-                                   -80.202   data arrival time
+                                   -55.617   data required time
+                                   -82.228   data arrival time
 ---------------------------------------------------------------------------------
-                                  -134.190   slack (VIOLATED)
+                                  -137.845   slack (VIOLATED)
 
 
 Startpoint: i_rstgen.i_rstgen_bypass.synch_regs_q_3__reg
@@ -228,22 +228,22 @@ Fanout      Cap     Slew    Delay     Time   Description
                             0.000    0.000   clock network delay (ideal)
                    0.200    0.000    0.000 ^ i_rstgen.i_rstgen_bypass.synch_regs_q_3__reg/CK (DFFRQX1)
      2    0.003    0.051    0.326    0.326 ^ i_rstgen.i_rstgen_bypass.synch_regs_q_3__reg/Q (DFFRQX1)
-  8069   25.252  115.630   79.877   80.202 ^ i_rstgen.i_rstgen_bypass.i_tc_clk_mux2_rst_no/i_mux/Y (MUX2X2)
-                 115.630    0.000   80.202 ^ i_croc/all_sbr_obi_rsp_4__reg/RB (DFFRQX1)
-                                    80.202   data arrival time
+  8274   25.894  118.567   81.903   82.228 ^ i_rstgen.i_rstgen_bypass.i_tc_clk_mux2_rst_no/i_mux/Y (MUX2X2)
+                 118.567    0.000   82.228 ^ i_croc/all_sbr_obi_rsp_4__reg/RB (DFFRQX1)
+                                    82.228   data arrival time
 
                    0.200   10.000   10.000   clock clk_sys (rise edge)
                             0.000   10.000   clock network delay (ideal)
                            -0.100    9.900   clock uncertainty
                             0.000    9.900   clock reconvergence pessimism
                                      9.900 ^ i_croc/all_sbr_obi_rsp_4__reg/CK (DFFRQX1)
-                          -63.888  -53.988   library recovery time
-                                   -53.988   data required time
+                          -65.517  -55.617   library recovery time
+                                   -55.617   data required time
 ---------------------------------------------------------------------------------
-                                   -53.988   data required time
-                                   -80.202   data arrival time
+                                   -55.617   data required time
+                                   -82.228   data arrival time
 ---------------------------------------------------------------------------------
-                                  -134.190   slack (VIOLATED)
+                                  -137.845   slack (VIOLATED)
 
 
 Startpoint: i_rstgen.i_rstgen_bypass.synch_regs_q_3__reg
@@ -259,22 +259,22 @@ Fanout      Cap     Slew    Delay     Time   Description
                             0.000    0.000   clock network delay (ideal)
                    0.200    0.000    0.000 ^ i_rstgen.i_rstgen_bypass.synch_regs_q_3__reg/CK (DFFRQX1)
      2    0.003    0.051    0.326    0.326 ^ i_rstgen.i_rstgen_bypass.synch_regs_q_3__reg/Q (DFFRQX1)
-  8069   25.252  115.630   79.877   80.202 ^ i_rstgen.i_rstgen_bypass.i_tc_clk_mux2_rst_no/i_mux/Y (MUX2X2)
-                 115.630    0.000   80.202 ^ i_croc/gen_no_dma.i_obi_err_sbr_idma_cfg.i_id_fifo.status_cnt_q_1__reg/RB (DFFRQX1)
-                                    80.202   data arrival time
+  8274   25.894  118.567   81.903   82.228 ^ i_rstgen.i_rstgen_bypass.i_tc_clk_mux2_rst_no/i_mux/Y (MUX2X2)
+                 118.567    0.000   82.228 ^ i_croc/gen_no_dma.i_obi_err_sbr_idma_cfg.i_id_fifo.status_cnt_q_1__reg/RB (DFFRQX1)
+                                    82.228   data arrival time
 
                    0.200   10.000   10.000   clock clk_sys (rise edge)
                             0.000   10.000   clock network delay (ideal)
                            -0.100    9.900   clock uncertainty
                             0.000    9.900   clock reconvergence pessimism
                                      9.900 ^ i_croc/gen_no_dma.i_obi_err_sbr_idma_cfg.i_id_fifo.status_cnt_q_1__reg/CK (DFFRQX1)
-                          -63.888  -53.988   library recovery time
-                                   -53.988   data required time
+                          -65.517  -55.617   library recovery time
+                                   -55.617   data required time
 ---------------------------------------------------------------------------------
-                                   -53.988   data required time
-                                   -80.202   data arrival time
+                                   -55.617   data required time
+                                   -82.228   data arrival time
 ---------------------------------------------------------------------------------
-                                  -134.190   slack (VIOLATED)
+                                  -137.845   slack (VIOLATED)
 
 
 Startpoint: i_rstgen.i_rstgen_bypass.synch_regs_q_3__reg
@@ -290,76 +290,76 @@ Fanout      Cap     Slew    Delay     Time   Description
                             0.000    0.000   clock network delay (ideal)
                    0.200    0.000    0.000 ^ i_rstgen.i_rstgen_bypass.synch_regs_q_3__reg/CK (DFFRQX1)
      2    0.003    0.051    0.326    0.326 ^ i_rstgen.i_rstgen_bypass.synch_regs_q_3__reg/Q (DFFRQX1)
-  8069   25.252  115.630   79.877   80.202 ^ i_rstgen.i_rstgen_bypass.i_tc_clk_mux2_rst_no/i_mux/Y (MUX2X2)
-                 115.630    0.000   80.202 ^ i_croc/gen_no_dma.i_obi_err_sbr_idma_cfg.i_id_fifo.usage_o_reg/RB (DFFRQX1)
-                                    80.202   data arrival time
+  8274   25.894  118.567   81.903   82.228 ^ i_rstgen.i_rstgen_bypass.i_tc_clk_mux2_rst_no/i_mux/Y (MUX2X2)
+                 118.567    0.000   82.228 ^ i_croc/gen_no_dma.i_obi_err_sbr_idma_cfg.i_id_fifo.usage_o_reg/RB (DFFRQX1)
+                                    82.228   data arrival time
 
                    0.200   10.000   10.000   clock clk_sys (rise edge)
                             0.000   10.000   clock network delay (ideal)
                            -0.100    9.900   clock uncertainty
                             0.000    9.900   clock reconvergence pessimism
                                      9.900 ^ i_croc/gen_no_dma.i_obi_err_sbr_idma_cfg.i_id_fifo.usage_o_reg/CK (DFFRQX1)
-                          -63.888  -53.988   library recovery time
-                                   -53.988   data required time
+                          -65.517  -55.617   library recovery time
+                                   -55.617   data required time
 ---------------------------------------------------------------------------------
-                                   -53.988   data required time
-                                   -80.202   data arrival time
+                                   -55.617   data required time
+                                   -82.228   data arrival time
 ---------------------------------------------------------------------------------
-                                  -134.190   slack (VIOLATED)
+                                  -137.845   slack (VIOLATED)
 
 
-Startpoint: i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_src/async_data_o[40]_reg
+Startpoint: i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_src/async_data_o[1]_reg
             (rising edge-triggered flip-flop clocked by clk_jtg)
-Endpoint: i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_dst/data_o[40]_reg
+Endpoint: i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_dst/data_o[1]_reg
           (rising edge-triggered flip-flop clocked by clk_sys)
 Path Group: path delay
 Path Type: max
 
 Fanout      Cap     Slew    Delay     Time   Description
 ---------------------------------------------------------------------------------
-                   0.200    0.000    0.000 ^ i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_src/async_data_o[40]_reg/CK (DFFQX1)
-     4    0.008    0.086    0.310    0.310 ^ i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_src/async_data_o[40]_reg/Q (DFFQX1)
-     1    0.002    0.056    0.140    0.450 ^ i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_dst/_512_/Y (AND3BX1)
-     2    0.003    0.129    0.098    0.549 v i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_dst/_513_/Y (AOAI211X1)
-     1    0.002    0.092    0.072    0.620 ^ i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_dst/_627_/Y (OAI211X1)
-                   0.092    0.000    0.620 ^ i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_dst/data_o[40]_reg/D (DFFQX1)
+                   0.200    0.000    0.000 ^ i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_src/async_data_o[1]_reg/CK (DFFQX1)
+     4    0.008    0.086    0.310    0.310 ^ i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_src/async_data_o[1]_reg/Q (DFFQX1)
+     1    0.002    0.056    0.140    0.450 ^ i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_dst/_563_/Y (AND3BX1)
+     2    0.003    0.126    0.098    0.549 v i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_dst/_564_/Y (AOAI211X1)
+     1    0.002    0.091    0.071    0.620 ^ i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_dst/_609_/Y (OAI211X1)
+                   0.091    0.000    0.620 ^ i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_dst/data_o[1]_reg/D (DFFQX1)
                                      0.620   data arrival time
 
                             5.000    5.000   max_delay
-                           -0.050    4.950   library setup time
-                                     4.950   data required time
+                           -0.049    4.951   library setup time
+                                     4.951   data required time
 ---------------------------------------------------------------------------------
-                                     4.950   data required time
+                                     4.951   data required time
                                     -0.620   data arrival time
 ---------------------------------------------------------------------------------
-                                     4.330   slack (MET)
+                                     4.331   slack (MET)
 
 
-Startpoint: i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_src/async_data_o[38]_reg
+Startpoint: i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_src/async_data_o[10]_reg
             (rising edge-triggered flip-flop clocked by clk_jtg)
-Endpoint: i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_dst/data_o[38]_reg
+Endpoint: i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_dst/data_o[10]_reg
           (rising edge-triggered flip-flop clocked by clk_sys)
 Path Group: path delay
 Path Type: max
 
 Fanout      Cap     Slew    Delay     Time   Description
 ---------------------------------------------------------------------------------
-                   0.200    0.000    0.000 ^ i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_src/async_data_o[38]_reg/CK (DFFQX1)
-     4    0.008    0.086    0.310    0.310 ^ i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_src/async_data_o[38]_reg/Q (DFFQX1)
-     1    0.002    0.056    0.140    0.450 ^ i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_dst/_313_/Y (AND3BX1)
-     2    0.003    0.128    0.098    0.549 v i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_dst/_315_/Y (AOAI211X1)
-     1    0.002    0.091    0.071    0.620 ^ i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_dst/_619_/Y (OAI211X1)
-                   0.091    0.000    0.620 ^ i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_dst/data_o[38]_reg/D (DFFQX1)
+                   0.200    0.000    0.000 ^ i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_src/async_data_o[10]_reg/CK (DFFQX1)
+     4    0.008    0.086    0.310    0.310 ^ i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_src/async_data_o[10]_reg/Q (DFFQX1)
+     1    0.002    0.056    0.140    0.450 ^ i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_dst/_506_/Y (AND3BX1)
+     2    0.003    0.126    0.098    0.549 v i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_dst/_507_/Y (AOAI211X1)
+     1    0.002    0.091    0.071    0.620 ^ i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_dst/_595_/Y (OAI211X1)
+                   0.091    0.000    0.620 ^ i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_dst/data_o[10]_reg/D (DFFQX1)
                                      0.620   data arrival time
 
                             5.000    5.000   max_delay
-                           -0.050    4.950   library setup time
-                                     4.950   data required time
+                           -0.049    4.951   library setup time
+                                     4.951   data required time
 ---------------------------------------------------------------------------------
-                                     4.950   data required time
+                                     4.951   data required time
                                     -0.620   data arrival time
 ---------------------------------------------------------------------------------
-                                     4.330   slack (MET)
+                                     4.331   slack (MET)
 
 
 Startpoint: i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_src/async_data_o[11]_reg
@@ -374,90 +374,63 @@ Fanout      Cap     Slew    Delay     Time   Description
                    0.200    0.000    0.000 ^ i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_src/async_data_o[11]_reg/CK (DFFQX1)
      4    0.008    0.086    0.310    0.310 ^ i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_src/async_data_o[11]_reg/Q (DFFQX1)
      1    0.002    0.056    0.140    0.450 ^ i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_dst/_497_/Y (AND3BX1)
-     2    0.003    0.127    0.098    0.549 v i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_dst/_499_/Y (AOAI211X1)
-     1    0.002    0.091    0.071    0.620 ^ i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_dst/_593_/Y (OAI211X1)
-                   0.091    0.000    0.620 ^ i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_dst/data_o[11]_reg/D (DFFQX1)
-                                     0.620   data arrival time
-
-                            5.000    5.000   max_delay
-                           -0.049    4.951   library setup time
-                                     4.951   data required time
----------------------------------------------------------------------------------
-                                     4.951   data required time
-                                    -0.620   data arrival time
----------------------------------------------------------------------------------
-                                     4.331   slack (MET)
-
-
-Startpoint: i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_src/async_data_o[36]_reg
-            (rising edge-triggered flip-flop clocked by clk_jtg)
-Endpoint: i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_dst/data_o[36]_reg
-          (rising edge-triggered flip-flop clocked by clk_sys)
-Path Group: path delay
-Path Type: max
-
-Fanout      Cap     Slew    Delay     Time   Description
----------------------------------------------------------------------------------
-                   0.200    0.000    0.000 ^ i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_src/async_data_o[36]_reg/CK (DFFQX1)
-     4    0.008    0.086    0.310    0.310 ^ i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_src/async_data_o[36]_reg/Q (DFFQX1)
-     1    0.002    0.056    0.140    0.450 ^ i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_dst/_326_/Y (AND3BX1)
-     2    0.003    0.126    0.098    0.549 v i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_dst/_327_/Y (AOAI211X1)
-     1    0.002    0.091    0.071    0.620 ^ i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_dst/_621_/Y (OAI211X1)
-                   0.091    0.000    0.620 ^ i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_dst/data_o[36]_reg/D (DFFQX1)
-                                     0.620   data arrival time
-
-                            5.000    5.000   max_delay
-                           -0.049    4.951   library setup time
-                                     4.951   data required time
----------------------------------------------------------------------------------
-                                     4.951   data required time
-                                    -0.620   data arrival time
----------------------------------------------------------------------------------
-                                     4.331   slack (MET)
-
-
-Startpoint: i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_src/async_data_o[27]_reg
-            (rising edge-triggered flip-flop clocked by clk_jtg)
-Endpoint: i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_dst/data_o[27]_reg
-          (rising edge-triggered flip-flop clocked by clk_sys)
-Path Group: path delay
-Path Type: max
-
-Fanout      Cap     Slew    Delay     Time   Description
----------------------------------------------------------------------------------
-                   0.200    0.000    0.000 ^ i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_src/async_data_o[27]_reg/CK (DFFQX1)
-     4    0.008    0.086    0.310    0.310 ^ i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_src/async_data_o[27]_reg/Q (DFFQX1)
-     1    0.003    0.086    0.163    0.473 ^ i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_dst/_389_/Y (AND3BX1)
-     2    0.003    0.091    0.084    0.557 v i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_dst/_390_/Y (AOAI211X2)
-     1    0.002    0.092    0.062    0.619 ^ i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_dst/_576_/Y (OAI211X1)
-                   0.092    0.000    0.619 ^ i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_dst/data_o[27]_reg/D (DFFQX1)
+     2    0.003    0.125    0.098    0.549 v i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_dst/_499_/Y (AOAI211X1)
+     1    0.002    0.090    0.071    0.619 ^ i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_dst/_593_/Y (OAI211X1)
+                   0.090    0.000    0.619 ^ i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_dst/data_o[11]_reg/D (DFFQX1)
                                      0.619   data arrival time
 
                             5.000    5.000   max_delay
-                           -0.050    4.950   library setup time
-                                     4.950   data required time
+                           -0.049    4.951   library setup time
+                                     4.951   data required time
 ---------------------------------------------------------------------------------
-                                     4.950   data required time
+                                     4.951   data required time
                                     -0.619   data arrival time
 ---------------------------------------------------------------------------------
                                      4.331   slack (MET)
 
 
-Startpoint: i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_src/async_data_o[2]_reg
+Startpoint: i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_src/async_data_o[34]_reg
             (rising edge-triggered flip-flop clocked by clk_jtg)
-Endpoint: i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_dst/data_o[2]_reg
+Endpoint: i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_dst/data_o[34]_reg
           (rising edge-triggered flip-flop clocked by clk_sys)
 Path Group: path delay
 Path Type: max
 
 Fanout      Cap     Slew    Delay     Time   Description
 ---------------------------------------------------------------------------------
-                   0.200    0.000    0.000 ^ i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_src/async_data_o[2]_reg/CK (DFFQX1)
-     4    0.008    0.086    0.310    0.310 ^ i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_src/async_data_o[2]_reg/Q (DFFQX1)
-     1    0.003    0.086    0.163    0.473 ^ i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_dst/_557_/Y (AND3BX1)
-     2    0.003    0.089    0.084    0.557 v i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_dst/_558_/Y (AOAI211X2)
-     1    0.002    0.091    0.062    0.619 ^ i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_dst/_608_/Y (OAI211X1)
-                   0.091    0.000    0.619 ^ i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_dst/data_o[2]_reg/D (DFFQX1)
+                   0.200    0.000    0.000 ^ i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_src/async_data_o[34]_reg/CK (DFFQX1)
+     4    0.008    0.086    0.310    0.310 ^ i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_src/async_data_o[34]_reg/Q (DFFQX1)
+     1    0.002    0.056    0.140    0.450 ^ i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_dst/_338_/Y (AND3BX1)
+     2    0.003    0.124    0.098    0.549 v i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_dst/_339_/Y (AOAI211X1)
+     1    0.002    0.090    0.070    0.619 ^ i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_dst/_623_/Y (OAI211X1)
+                   0.090    0.000    0.619 ^ i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_dst/data_o[34]_reg/D (DFFQX1)
+                                     0.619   data arrival time
+
+                            5.000    5.000   max_delay
+                           -0.049    4.951   library setup time
+                                     4.951   data required time
+---------------------------------------------------------------------------------
+                                     4.951   data required time
+                                    -0.619   data arrival time
+---------------------------------------------------------------------------------
+                                     4.332   slack (MET)
+
+
+Startpoint: i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_src/async_data_o[8]_reg
+            (rising edge-triggered flip-flop clocked by clk_jtg)
+Endpoint: i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_dst/data_o[8]_reg
+          (rising edge-triggered flip-flop clocked by clk_sys)
+Path Group: path delay
+Path Type: max
+
+Fanout      Cap     Slew    Delay     Time   Description
+---------------------------------------------------------------------------------
+                   0.200    0.000    0.000 ^ i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_src/async_data_o[8]_reg/CK (DFFQX1)
+     4    0.008    0.086    0.310    0.310 ^ i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_src/async_data_o[8]_reg/Q (DFFQX1)
+     1    0.003    0.086    0.163    0.473 ^ i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_dst/_521_/Y (AND3BX1)
+     2    0.003    0.089    0.084    0.557 v i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_dst/_522_/Y (AOAI211X2)
+     1    0.002    0.091    0.062    0.619 ^ i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_dst/_602_/Y (OAI211X1)
+                   0.091    0.000    0.619 ^ i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_dst/data_o[8]_reg/D (DFFQX1)
                                      0.619   data arrival time
 
                             5.000    5.000   max_delay
@@ -470,55 +443,82 @@ Fanout      Cap     Slew    Delay     Time   Description
                                      4.332   slack (MET)
 
 
-Startpoint: i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_src/async_data_o[3]_reg
+Startpoint: i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_src/async_data_o[40]_reg
             (rising edge-triggered flip-flop clocked by clk_jtg)
-Endpoint: i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_dst/data_o[3]_reg
+Endpoint: i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_dst/data_o[40]_reg
           (rising edge-triggered flip-flop clocked by clk_sys)
 Path Group: path delay
 Path Type: max
 
 Fanout      Cap     Slew    Delay     Time   Description
 ---------------------------------------------------------------------------------
-                   0.200    0.000    0.000 ^ i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_src/async_data_o[3]_reg/CK (DFFQX1)
-     4    0.008    0.086    0.310    0.310 ^ i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_src/async_data_o[3]_reg/Q (DFFQX1)
-     1    0.003    0.086    0.163    0.473 ^ i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_dst/_551_/Y (AND3BX1)
-     2    0.003    0.089    0.084    0.557 v i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_dst/_552_/Y (AOAI211X2)
-     1    0.002    0.091    0.062    0.619 ^ i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_dst/_607_/Y (OAI211X1)
-                   0.091    0.000    0.619 ^ i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_dst/data_o[3]_reg/D (DFFQX1)
+                   0.200    0.000    0.000 ^ i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_src/async_data_o[40]_reg/CK (DFFQX1)
+     4    0.008    0.086    0.310    0.310 ^ i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_src/async_data_o[40]_reg/Q (DFFQX1)
+     1    0.002    0.056    0.140    0.450 ^ i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_dst/_512_/Y (AND3BX1)
+     2    0.003    0.124    0.098    0.549 v i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_dst/_513_/Y (AOAI211X1)
+     1    0.002    0.088    0.070    0.619 ^ i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_dst/_627_/Y (OAI211X1)
+                   0.088    0.000    0.619 ^ i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_dst/data_o[40]_reg/D (DFFQX1)
                                      0.619   data arrival time
 
                             5.000    5.000   max_delay
-                           -0.050    4.950   library setup time
-                                     4.950   data required time
+                           -0.049    4.951   library setup time
+                                     4.951   data required time
 ---------------------------------------------------------------------------------
-                                     4.950   data required time
+                                     4.951   data required time
                                     -0.619   data arrival time
 ---------------------------------------------------------------------------------
                                      4.332   slack (MET)
 
 
-Startpoint: i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_src/async_data_o[4]_reg
+Startpoint: i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_src/async_data_o[7]_reg
             (rising edge-triggered flip-flop clocked by clk_jtg)
-Endpoint: i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_dst/data_o[4]_reg
+Endpoint: i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_dst/data_o[7]_reg
           (rising edge-triggered flip-flop clocked by clk_sys)
 Path Group: path delay
 Path Type: max
 
 Fanout      Cap     Slew    Delay     Time   Description
 ---------------------------------------------------------------------------------
-                   0.200    0.000    0.000 ^ i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_src/async_data_o[4]_reg/CK (DFFQX1)
-     4    0.008    0.086    0.310    0.310 ^ i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_src/async_data_o[4]_reg/Q (DFFQX1)
-     1    0.003    0.086    0.163    0.473 ^ i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_dst/_545_/Y (AND3BX1)
-     2    0.003    0.089    0.084    0.557 v i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_dst/_546_/Y (AOAI211X2)
-     1    0.002    0.091    0.062    0.619 ^ i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_dst/_606_/Y (OAI211X1)
-                   0.091    0.000    0.619 ^ i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_dst/data_o[4]_reg/D (DFFQX1)
+                   0.200    0.000    0.000 ^ i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_src/async_data_o[7]_reg/CK (DFFQX1)
+     4    0.008    0.086    0.310    0.310 ^ i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_src/async_data_o[7]_reg/Q (DFFQX1)
+     1    0.003    0.086    0.163    0.473 ^ i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_dst/_527_/Y (AND3BX1)
+     2    0.003    0.088    0.084    0.557 v i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_dst/_528_/Y (AOAI211X2)
+     1    0.002    0.091    0.062    0.619 ^ i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_dst/_603_/Y (OAI211X1)
+                   0.091    0.000    0.619 ^ i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_dst/data_o[7]_reg/D (DFFQX1)
                                      0.619   data arrival time
 
                             5.000    5.000   max_delay
-                           -0.050    4.950   library setup time
-                                     4.950   data required time
+                           -0.049    4.951   library setup time
+                                     4.951   data required time
 ---------------------------------------------------------------------------------
-                                     4.950   data required time
+                                     4.951   data required time
+                                    -0.619   data arrival time
+---------------------------------------------------------------------------------
+                                     4.332   slack (MET)
+
+
+Startpoint: i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_src/async_data_o[37]_reg
+            (rising edge-triggered flip-flop clocked by clk_jtg)
+Endpoint: i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_dst/data_o[37]_reg
+          (rising edge-triggered flip-flop clocked by clk_sys)
+Path Group: path delay
+Path Type: max
+
+Fanout      Cap     Slew    Delay     Time   Description
+---------------------------------------------------------------------------------
+                   0.200    0.000    0.000 ^ i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_src/async_data_o[37]_reg/CK (DFFQX1)
+     4    0.008    0.086    0.310    0.310 ^ i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_src/async_data_o[37]_reg/Q (DFFQX1)
+     1    0.002    0.056    0.140    0.450 ^ i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_dst/_320_/Y (AND3BX1)
+     2    0.003    0.122    0.098    0.549 v i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_dst/_321_/Y (AOAI211X1)
+     1    0.002    0.089    0.070    0.619 ^ i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_dst/_620_/Y (OAI211X1)
+                   0.089    0.000    0.619 ^ i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_dst/data_o[37]_reg/D (DFFQX1)
+                                     0.619   data arrival time
+
+                            5.000    5.000   max_delay
+                           -0.049    4.951   library setup time
+                                     4.951   data required time
+---------------------------------------------------------------------------------
+                                     4.951   data required time
                                     -0.619   data arrival time
 ---------------------------------------------------------------------------------
                                      4.332   slack (MET)
@@ -536,17 +536,17 @@ Fanout      Cap     Slew    Delay     Time   Description
                    0.200    0.000    0.000 ^ i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_src/async_data_o[5]_reg/CK (DFFQX1)
      4    0.008    0.086    0.310    0.310 ^ i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_src/async_data_o[5]_reg/Q (DFFQX1)
      1    0.003    0.086    0.163    0.473 ^ i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_dst/_539_/Y (AND3BX1)
-     2    0.003    0.089    0.084    0.557 v i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_dst/_540_/Y (AOAI211X2)
-     1    0.002    0.091    0.062    0.619 ^ i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_dst/_605_/Y (OAI211X1)
-                   0.091    0.000    0.619 ^ i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_dst/data_o[5]_reg/D (DFFQX1)
-                                     0.619   data arrival time
+     2    0.003    0.088    0.084    0.557 v i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_dst/_540_/Y (AOAI211X2)
+     1    0.002    0.091    0.061    0.618 ^ i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_dst/_605_/Y (OAI211X1)
+                   0.091    0.000    0.618 ^ i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_dst/data_o[5]_reg/D (DFFQX1)
+                                     0.618   data arrival time
 
                             5.000    5.000   max_delay
-                           -0.050    4.950   library setup time
-                                     4.950   data required time
+                           -0.049    4.951   library setup time
+                                     4.951   data required time
 ---------------------------------------------------------------------------------
-                                     4.950   data required time
-                                    -0.619   data arrival time
+                                     4.951   data required time
+                                    -0.618   data arrival time
 ---------------------------------------------------------------------------------
                                      4.332   slack (MET)
 
@@ -563,17 +563,17 @@ Fanout      Cap     Slew    Delay     Time   Description
                    0.200    0.000    0.000 ^ i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_src/async_data_o[6]_reg/CK (DFFQX1)
      4    0.008    0.086    0.310    0.310 ^ i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_src/async_data_o[6]_reg/Q (DFFQX1)
      1    0.003    0.086    0.163    0.473 ^ i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_dst/_533_/Y (AND3BX1)
-     2    0.003    0.089    0.084    0.557 v i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_dst/_534_/Y (AOAI211X2)
-     1    0.002    0.091    0.062    0.619 ^ i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_dst/_604_/Y (OAI211X1)
-                   0.091    0.000    0.619 ^ i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_dst/data_o[6]_reg/D (DFFQX1)
-                                     0.619   data arrival time
+     2    0.003    0.088    0.084    0.557 v i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_dst/_534_/Y (AOAI211X2)
+     1    0.002    0.091    0.061    0.618 ^ i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_dst/_604_/Y (OAI211X1)
+                   0.091    0.000    0.618 ^ i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_dst/data_o[6]_reg/D (DFFQX1)
+                                     0.618   data arrival time
 
                             5.000    5.000   max_delay
-                           -0.050    4.950   library setup time
-                                     4.950   data required time
+                           -0.049    4.951   library setup time
+                                     4.951   data required time
 ---------------------------------------------------------------------------------
-                                     4.950   data required time
-                                    -0.619   data arrival time
+                                     4.951   data required time
+                                    -0.618   data arrival time
 ---------------------------------------------------------------------------------
                                      4.332   slack (MET)
 
@@ -588,20 +588,20 @@ Fanout      Cap     Slew    Delay     Time   Description
 ---------------------------------------------------------------------------------
                             2.500    2.500 v input external delay
      4    0.013    0.058    0.039    2.539 v testmode_i (in)
-  8069   25.252  115.630   79.902   82.441 ^ i_rstgen.i_rstgen_bypass.i_tc_clk_mux2_rst_no/i_mux/Y (MUX2X2)
-                 115.630    0.000   82.441 ^ i_user/i_obi_to_apb4/done_q_reg/RB (DFFRQX1)
-                                    82.441   data arrival time
+  8274   25.894  118.567   81.927   84.467 ^ i_rstgen.i_rstgen_bypass.i_tc_clk_mux2_rst_no/i_mux/Y (MUX2X2)
+                 118.567    0.000   84.467 ^ i_user/i_obi_to_apb4/done_q_reg/RB (DFFRQX1)
+                                    84.467   data arrival time
 
                            10.000   10.000   max_delay
                            -0.100    9.900   clock uncertainty
                             0.000    9.900   clock reconvergence pessimism
-                          -63.888  -53.988   library recovery time
-                                   -53.988   data required time
+                          -65.517  -55.617   library recovery time
+                                   -55.617   data required time
 ---------------------------------------------------------------------------------
-                                   -53.988   data required time
-                                   -82.441   data arrival time
+                                   -55.617   data required time
+                                   -84.467   data arrival time
 ---------------------------------------------------------------------------------
-                                  -136.429   slack (VIOLATED)
+                                  -140.083   slack (VIOLATED)
 
 
 Startpoint: testmode_i (input port)
@@ -614,20 +614,20 @@ Fanout      Cap     Slew    Delay     Time   Description
 ---------------------------------------------------------------------------------
                             2.500    2.500 v input external delay
      4    0.013    0.058    0.039    2.539 v testmode_i (in)
-  8069   25.252  115.630   79.902   82.441 ^ i_rstgen.i_rstgen_bypass.i_tc_clk_mux2_rst_no/i_mux/Y (MUX2X2)
-                 115.630    0.000   82.441 ^ i_user/i_obi_to_apb4/err_q_reg/RB (DFFRQX1)
-                                    82.441   data arrival time
+  8274   25.894  118.567   81.927   84.467 ^ i_rstgen.i_rstgen_bypass.i_tc_clk_mux2_rst_no/i_mux/Y (MUX2X2)
+                 118.567    0.000   84.467 ^ i_user/i_obi_to_apb4/err_q_reg/RB (DFFRQX1)
+                                    84.467   data arrival time
 
                            10.000   10.000   max_delay
                            -0.100    9.900   clock uncertainty
                             0.000    9.900   clock reconvergence pessimism
-                          -63.888  -53.988   library recovery time
-                                   -53.988   data required time
+                          -65.517  -55.617   library recovery time
+                                   -55.617   data required time
 ---------------------------------------------------------------------------------
-                                   -53.988   data required time
-                                   -82.441   data arrival time
+                                   -55.617   data required time
+                                   -84.467   data arrival time
 ---------------------------------------------------------------------------------
-                                  -136.429   slack (VIOLATED)
+                                  -140.083   slack (VIOLATED)
 
 
 Startpoint: testmode_i (input port)
@@ -640,20 +640,20 @@ Fanout      Cap     Slew    Delay     Time   Description
 ---------------------------------------------------------------------------------
                             2.500    2.500 v input external delay
      4    0.013    0.058    0.039    2.539 v testmode_i (in)
-  8069   25.252  115.630   79.902   82.441 ^ i_rstgen.i_rstgen_bypass.i_tc_clk_mux2_rst_no/i_mux/Y (MUX2X2)
-                 115.630    0.000   82.441 ^ i_user/i_obi_to_apb4/obi_rsp_o[10]_reg/RB (DFFRQX1)
-                                    82.441   data arrival time
+  8274   25.894  118.567   81.927   84.467 ^ i_rstgen.i_rstgen_bypass.i_tc_clk_mux2_rst_no/i_mux/Y (MUX2X2)
+                 118.567    0.000   84.467 ^ i_user/i_obi_to_apb4/obi_rsp_o[10]_reg/RB (DFFRQX1)
+                                    84.467   data arrival time
 
                            10.000   10.000   max_delay
                            -0.100    9.900   clock uncertainty
                             0.000    9.900   clock reconvergence pessimism
-                          -63.888  -53.988   library recovery time
-                                   -53.988   data required time
+                          -65.517  -55.617   library recovery time
+                                   -55.617   data required time
 ---------------------------------------------------------------------------------
-                                   -53.988   data required time
-                                   -82.441   data arrival time
+                                   -55.617   data required time
+                                   -84.467   data arrival time
 ---------------------------------------------------------------------------------
-                                  -136.429   slack (VIOLATED)
+                                  -140.083   slack (VIOLATED)
 
 
 Startpoint: testmode_i (input port)
@@ -666,20 +666,20 @@ Fanout      Cap     Slew    Delay     Time   Description
 ---------------------------------------------------------------------------------
                             2.500    2.500 v input external delay
      4    0.013    0.058    0.039    2.539 v testmode_i (in)
-  8069   25.252  115.630   79.902   82.441 ^ i_rstgen.i_rstgen_bypass.i_tc_clk_mux2_rst_no/i_mux/Y (MUX2X2)
-                 115.630    0.000   82.441 ^ i_user/i_obi_to_apb4/obi_rsp_o[11]_reg/RB (DFFRQX1)
-                                    82.441   data arrival time
+  8274   25.894  118.567   81.927   84.467 ^ i_rstgen.i_rstgen_bypass.i_tc_clk_mux2_rst_no/i_mux/Y (MUX2X2)
+                 118.567    0.000   84.467 ^ i_user/i_obi_to_apb4/obi_rsp_o[11]_reg/RB (DFFRQX1)
+                                    84.467   data arrival time
 
                            10.000   10.000   max_delay
                            -0.100    9.900   clock uncertainty
                             0.000    9.900   clock reconvergence pessimism
-                          -63.888  -53.988   library recovery time
-                                   -53.988   data required time
+                          -65.517  -55.617   library recovery time
+                                   -55.617   data required time
 ---------------------------------------------------------------------------------
-                                   -53.988   data required time
-                                   -82.441   data arrival time
+                                   -55.617   data required time
+                                   -84.467   data arrival time
 ---------------------------------------------------------------------------------
-                                  -136.429   slack (VIOLATED)
+                                  -140.083   slack (VIOLATED)
 
 
 Startpoint: testmode_i (input port)
@@ -692,20 +692,20 @@ Fanout      Cap     Slew    Delay     Time   Description
 ---------------------------------------------------------------------------------
                             2.500    2.500 v input external delay
      4    0.013    0.058    0.039    2.539 v testmode_i (in)
-  8069   25.252  115.630   79.902   82.441 ^ i_rstgen.i_rstgen_bypass.i_tc_clk_mux2_rst_no/i_mux/Y (MUX2X2)
-                 115.630    0.000   82.441 ^ i_user/i_obi_to_apb4/obi_rsp_o[12]_reg/RB (DFFRQX1)
-                                    82.441   data arrival time
+  8274   25.894  118.567   81.927   84.467 ^ i_rstgen.i_rstgen_bypass.i_tc_clk_mux2_rst_no/i_mux/Y (MUX2X2)
+                 118.567    0.000   84.467 ^ i_user/i_obi_to_apb4/obi_rsp_o[12]_reg/RB (DFFRQX1)
+                                    84.467   data arrival time
 
                            10.000   10.000   max_delay
                            -0.100    9.900   clock uncertainty
                             0.000    9.900   clock reconvergence pessimism
-                          -63.888  -53.988   library recovery time
-                                   -53.988   data required time
+                          -65.517  -55.617   library recovery time
+                                   -55.617   data required time
 ---------------------------------------------------------------------------------
-                                   -53.988   data required time
-                                   -82.441   data arrival time
+                                   -55.617   data required time
+                                   -84.467   data arrival time
 ---------------------------------------------------------------------------------
-                                  -136.429   slack (VIOLATED)
+                                  -140.083   slack (VIOLATED)
 
 
 Startpoint: testmode_i (input port)
@@ -718,20 +718,20 @@ Fanout      Cap     Slew    Delay     Time   Description
 ---------------------------------------------------------------------------------
                             2.500    2.500 v input external delay
      4    0.013    0.058    0.039    2.539 v testmode_i (in)
-  8069   25.252  115.630   79.902   82.441 ^ i_rstgen.i_rstgen_bypass.i_tc_clk_mux2_rst_no/i_mux/Y (MUX2X2)
-                 115.630    0.000   82.441 ^ i_user/i_obi_to_apb4/obi_rsp_o[13]_reg/RB (DFFRQX1)
-                                    82.441   data arrival time
+  8274   25.894  118.567   81.927   84.467 ^ i_rstgen.i_rstgen_bypass.i_tc_clk_mux2_rst_no/i_mux/Y (MUX2X2)
+                 118.567    0.000   84.467 ^ i_user/i_obi_to_apb4/obi_rsp_o[13]_reg/RB (DFFRQX1)
+                                    84.467   data arrival time
 
                            10.000   10.000   max_delay
                            -0.100    9.900   clock uncertainty
                             0.000    9.900   clock reconvergence pessimism
-                          -63.888  -53.988   library recovery time
-                                   -53.988   data required time
+                          -65.517  -55.617   library recovery time
+                                   -55.617   data required time
 ---------------------------------------------------------------------------------
-                                   -53.988   data required time
-                                   -82.441   data arrival time
+                                   -55.617   data required time
+                                   -84.467   data arrival time
 ---------------------------------------------------------------------------------
-                                  -136.429   slack (VIOLATED)
+                                  -140.083   slack (VIOLATED)
 
 
 Startpoint: testmode_i (input port)
@@ -744,20 +744,20 @@ Fanout      Cap     Slew    Delay     Time   Description
 ---------------------------------------------------------------------------------
                             2.500    2.500 v input external delay
      4    0.013    0.058    0.039    2.539 v testmode_i (in)
-  8069   25.252  115.630   79.902   82.441 ^ i_rstgen.i_rstgen_bypass.i_tc_clk_mux2_rst_no/i_mux/Y (MUX2X2)
-                 115.630    0.000   82.441 ^ i_user/i_obi_to_apb4/obi_rsp_o[14]_reg/RB (DFFRQX1)
-                                    82.441   data arrival time
+  8274   25.894  118.567   81.927   84.467 ^ i_rstgen.i_rstgen_bypass.i_tc_clk_mux2_rst_no/i_mux/Y (MUX2X2)
+                 118.567    0.000   84.467 ^ i_user/i_obi_to_apb4/obi_rsp_o[14]_reg/RB (DFFRQX1)
+                                    84.467   data arrival time
 
                            10.000   10.000   max_delay
                            -0.100    9.900   clock uncertainty
                             0.000    9.900   clock reconvergence pessimism
-                          -63.888  -53.988   library recovery time
-                                   -53.988   data required time
+                          -65.517  -55.617   library recovery time
+                                   -55.617   data required time
 ---------------------------------------------------------------------------------
-                                   -53.988   data required time
-                                   -82.441   data arrival time
+                                   -55.617   data required time
+                                   -84.467   data arrival time
 ---------------------------------------------------------------------------------
-                                  -136.429   slack (VIOLATED)
+                                  -140.083   slack (VIOLATED)
 
 
 Startpoint: testmode_i (input port)
@@ -770,20 +770,20 @@ Fanout      Cap     Slew    Delay     Time   Description
 ---------------------------------------------------------------------------------
                             2.500    2.500 v input external delay
      4    0.013    0.058    0.039    2.539 v testmode_i (in)
-  8069   25.252  115.630   79.902   82.441 ^ i_rstgen.i_rstgen_bypass.i_tc_clk_mux2_rst_no/i_mux/Y (MUX2X2)
-                 115.630    0.000   82.441 ^ i_user/i_obi_to_apb4/obi_rsp_o[15]_reg/RB (DFFRQX1)
-                                    82.441   data arrival time
+  8274   25.894  118.567   81.927   84.467 ^ i_rstgen.i_rstgen_bypass.i_tc_clk_mux2_rst_no/i_mux/Y (MUX2X2)
+                 118.567    0.000   84.467 ^ i_user/i_obi_to_apb4/obi_rsp_o[15]_reg/RB (DFFRQX1)
+                                    84.467   data arrival time
 
                            10.000   10.000   max_delay
                            -0.100    9.900   clock uncertainty
                             0.000    9.900   clock reconvergence pessimism
-                          -63.888  -53.988   library recovery time
-                                   -53.988   data required time
+                          -65.517  -55.617   library recovery time
+                                   -55.617   data required time
 ---------------------------------------------------------------------------------
-                                   -53.988   data required time
-                                   -82.441   data arrival time
+                                   -55.617   data required time
+                                   -84.467   data arrival time
 ---------------------------------------------------------------------------------
-                                  -136.429   slack (VIOLATED)
+                                  -140.083   slack (VIOLATED)
 
 
 Startpoint: testmode_i (input port)
@@ -796,20 +796,20 @@ Fanout      Cap     Slew    Delay     Time   Description
 ---------------------------------------------------------------------------------
                             2.500    2.500 v input external delay
      4    0.013    0.058    0.039    2.539 v testmode_i (in)
-  8069   25.252  115.630   79.902   82.441 ^ i_rstgen.i_rstgen_bypass.i_tc_clk_mux2_rst_no/i_mux/Y (MUX2X2)
-                 115.630    0.000   82.441 ^ i_user/i_obi_to_apb4/obi_rsp_o[16]_reg/RB (DFFRQX1)
-                                    82.441   data arrival time
+  8274   25.894  118.567   81.927   84.467 ^ i_rstgen.i_rstgen_bypass.i_tc_clk_mux2_rst_no/i_mux/Y (MUX2X2)
+                 118.567    0.000   84.467 ^ i_user/i_obi_to_apb4/obi_rsp_o[16]_reg/RB (DFFRQX1)
+                                    84.467   data arrival time
 
                            10.000   10.000   max_delay
                            -0.100    9.900   clock uncertainty
                             0.000    9.900   clock reconvergence pessimism
-                          -63.888  -53.988   library recovery time
-                                   -53.988   data required time
+                          -65.517  -55.617   library recovery time
+                                   -55.617   data required time
 ---------------------------------------------------------------------------------
-                                   -53.988   data required time
-                                   -82.441   data arrival time
+                                   -55.617   data required time
+                                   -84.467   data arrival time
 ---------------------------------------------------------------------------------
-                                  -136.429   slack (VIOLATED)
+                                  -140.083   slack (VIOLATED)
 
 
 Startpoint: testmode_i (input port)
@@ -822,20 +822,20 @@ Fanout      Cap     Slew    Delay     Time   Description
 ---------------------------------------------------------------------------------
                             2.500    2.500 v input external delay
      4    0.013    0.058    0.039    2.539 v testmode_i (in)
-  8069   25.252  115.630   79.902   82.441 ^ i_rstgen.i_rstgen_bypass.i_tc_clk_mux2_rst_no/i_mux/Y (MUX2X2)
-                 115.630    0.000   82.441 ^ i_user/i_obi_to_apb4/obi_rsp_o[17]_reg/RB (DFFRQX1)
-                                    82.441   data arrival time
+  8274   25.894  118.567   81.927   84.467 ^ i_rstgen.i_rstgen_bypass.i_tc_clk_mux2_rst_no/i_mux/Y (MUX2X2)
+                 118.567    0.000   84.467 ^ i_user/i_obi_to_apb4/obi_rsp_o[17]_reg/RB (DFFRQX1)
+                                    84.467   data arrival time
 
                            10.000   10.000   max_delay
                            -0.100    9.900   clock uncertainty
                             0.000    9.900   clock reconvergence pessimism
-                          -63.888  -53.988   library recovery time
-                                   -53.988   data required time
+                          -65.517  -55.617   library recovery time
+                                   -55.617   data required time
 ---------------------------------------------------------------------------------
-                                   -53.988   data required time
-                                   -82.441   data arrival time
+                                   -55.617   data required time
+                                   -84.467   data arrival time
 ---------------------------------------------------------------------------------
-                                  -136.429   slack (VIOLATED)
+                                  -140.083   slack (VIOLATED)
 
 
 Startpoint: i_croc/i_dmi_jtag/td_o_reg
@@ -1167,20 +1167,20 @@ Fanout      Cap     Slew    Delay     Time   Description
 ---------------------------------------------------------------------------------
                             2.500    2.500 v input external delay
      4    0.013    0.058    0.039    2.539 v testmode_i (in)
-  8069   25.252  115.630   79.902   82.441 ^ i_rstgen.i_rstgen_bypass.i_tc_clk_mux2_rst_no/i_mux/Y (MUX2X2)
-                 115.630    0.000   82.441 ^ i_croc/all_periph_obi_rsp_316__reg/RB (DFFRQX1)
-                                    82.441   data arrival time
+  8274   25.894  118.567   81.927   84.467 ^ i_rstgen.i_rstgen_bypass.i_tc_clk_mux2_rst_no/i_mux/Y (MUX2X2)
+                 118.567    0.000   84.467 ^ i_croc/all_periph_obi_rsp_316__reg/RB (DFFRQX1)
+                                    84.467   data arrival time
 
                            10.000   10.000   max_delay
                            -0.100    9.900   clock uncertainty
                             0.000    9.900   clock reconvergence pessimism
-                          -63.888  -53.988   library recovery time
-                                   -53.988   data required time
+                          -65.517  -55.617   library recovery time
+                                   -55.617   data required time
 ---------------------------------------------------------------------------------
-                                   -53.988   data required time
-                                   -82.441   data arrival time
+                                   -55.617   data required time
+                                   -84.467   data arrival time
 ---------------------------------------------------------------------------------
-                                  -136.429   slack (VIOLATED)
+                                  -140.083   slack (VIOLATED)
 
 
 Startpoint: testmode_i (input port)
@@ -1193,20 +1193,20 @@ Fanout      Cap     Slew    Delay     Time   Description
 ---------------------------------------------------------------------------------
                             2.500    2.500 v input external delay
      4    0.013    0.058    0.039    2.539 v testmode_i (in)
-  8069   25.252  115.630   79.902   82.441 ^ i_rstgen.i_rstgen_bypass.i_tc_clk_mux2_rst_no/i_mux/Y (MUX2X2)
-                 115.630    0.000   82.441 ^ i_croc/all_periph_obi_rsp_43__reg/RB (DFFRQX1)
-                                    82.441   data arrival time
+  8274   25.894  118.567   81.927   84.467 ^ i_rstgen.i_rstgen_bypass.i_tc_clk_mux2_rst_no/i_mux/Y (MUX2X2)
+                 118.567    0.000   84.467 ^ i_croc/all_periph_obi_rsp_43__reg/RB (DFFRQX1)
+                                    84.467   data arrival time
 
                            10.000   10.000   max_delay
                            -0.100    9.900   clock uncertainty
                             0.000    9.900   clock reconvergence pessimism
-                          -63.888  -53.988   library recovery time
-                                   -53.988   data required time
+                          -65.517  -55.617   library recovery time
+                                   -55.617   data required time
 ---------------------------------------------------------------------------------
-                                   -53.988   data required time
-                                   -82.441   data arrival time
+                                   -55.617   data required time
+                                   -84.467   data arrival time
 ---------------------------------------------------------------------------------
-                                  -136.429   slack (VIOLATED)
+                                  -140.083   slack (VIOLATED)
 
 
 Startpoint: testmode_i (input port)
@@ -1219,20 +1219,20 @@ Fanout      Cap     Slew    Delay     Time   Description
 ---------------------------------------------------------------------------------
                             2.500    2.500 v input external delay
      4    0.013    0.058    0.039    2.539 v testmode_i (in)
-  8069   25.252  115.630   79.902   82.441 ^ i_rstgen.i_rstgen_bypass.i_tc_clk_mux2_rst_no/i_mux/Y (MUX2X2)
-                 115.630    0.000   82.441 ^ i_croc/all_periph_obi_rsp_4__reg/RB (DFFRQX1)
-                                    82.441   data arrival time
+  8274   25.894  118.567   81.927   84.467 ^ i_rstgen.i_rstgen_bypass.i_tc_clk_mux2_rst_no/i_mux/Y (MUX2X2)
+                 118.567    0.000   84.467 ^ i_croc/all_periph_obi_rsp_4__reg/RB (DFFRQX1)
+                                    84.467   data arrival time
 
                            10.000   10.000   max_delay
                            -0.100    9.900   clock uncertainty
                             0.000    9.900   clock reconvergence pessimism
-                          -63.888  -53.988   library recovery time
-                                   -53.988   data required time
+                          -65.517  -55.617   library recovery time
+                                   -55.617   data required time
 ---------------------------------------------------------------------------------
-                                   -53.988   data required time
-                                   -82.441   data arrival time
+                                   -55.617   data required time
+                                   -84.467   data arrival time
 ---------------------------------------------------------------------------------
-                                  -136.429   slack (VIOLATED)
+                                  -140.083   slack (VIOLATED)
 
 
 Startpoint: testmode_i (input port)
@@ -1245,20 +1245,20 @@ Fanout      Cap     Slew    Delay     Time   Description
 ---------------------------------------------------------------------------------
                             2.500    2.500 v input external delay
      4    0.013    0.058    0.039    2.539 v testmode_i (in)
-  8069   25.252  115.630   79.902   82.441 ^ i_rstgen.i_rstgen_bypass.i_tc_clk_mux2_rst_no/i_mux/Y (MUX2X2)
-                 115.630    0.000   82.441 ^ i_croc/all_sbr_obi_rsp_121__reg/RB (DFFRQX1)
-                                    82.441   data arrival time
+  8274   25.894  118.567   81.927   84.467 ^ i_rstgen.i_rstgen_bypass.i_tc_clk_mux2_rst_no/i_mux/Y (MUX2X2)
+                 118.567    0.000   84.467 ^ i_croc/all_sbr_obi_rsp_121__reg/RB (DFFRQX1)
+                                    84.467   data arrival time
 
                            10.000   10.000   max_delay
                            -0.100    9.900   clock uncertainty
                             0.000    9.900   clock reconvergence pessimism
-                          -63.888  -53.988   library recovery time
-                                   -53.988   data required time
+                          -65.517  -55.617   library recovery time
+                                   -55.617   data required time
 ---------------------------------------------------------------------------------
-                                   -53.988   data required time
-                                   -82.441   data arrival time
+                                   -55.617   data required time
+                                   -84.467   data arrival time
 ---------------------------------------------------------------------------------
-                                  -136.429   slack (VIOLATED)
+                                  -140.083   slack (VIOLATED)
 
 
 Startpoint: testmode_i (input port)
@@ -1271,20 +1271,20 @@ Fanout      Cap     Slew    Delay     Time   Description
 ---------------------------------------------------------------------------------
                             2.500    2.500 v input external delay
      4    0.013    0.058    0.039    2.539 v testmode_i (in)
-  8069   25.252  115.630   79.902   82.441 ^ i_rstgen.i_rstgen_bypass.i_tc_clk_mux2_rst_no/i_mux/Y (MUX2X2)
-                 115.630    0.000   82.441 ^ i_croc/all_sbr_obi_rsp_160__reg/RB (DFFRQX1)
-                                    82.441   data arrival time
+  8274   25.894  118.567   81.927   84.467 ^ i_rstgen.i_rstgen_bypass.i_tc_clk_mux2_rst_no/i_mux/Y (MUX2X2)
+                 118.567    0.000   84.467 ^ i_croc/all_sbr_obi_rsp_160__reg/RB (DFFRQX1)
+                                    84.467   data arrival time
 
                            10.000   10.000   max_delay
                            -0.100    9.900   clock uncertainty
                             0.000    9.900   clock reconvergence pessimism
-                          -63.888  -53.988   library recovery time
-                                   -53.988   data required time
+                          -65.517  -55.617   library recovery time
+                                   -55.617   data required time
 ---------------------------------------------------------------------------------
-                                   -53.988   data required time
-                                   -82.441   data arrival time
+                                   -55.617   data required time
+                                   -84.467   data arrival time
 ---------------------------------------------------------------------------------
-                                  -136.429   slack (VIOLATED)
+                                  -140.083   slack (VIOLATED)
 
 
 Startpoint: testmode_i (input port)
@@ -1297,20 +1297,20 @@ Fanout      Cap     Slew    Delay     Time   Description
 ---------------------------------------------------------------------------------
                             2.500    2.500 v input external delay
      4    0.013    0.058    0.039    2.539 v testmode_i (in)
-  8069   25.252  115.630   79.902   82.441 ^ i_rstgen.i_rstgen_bypass.i_tc_clk_mux2_rst_no/i_mux/Y (MUX2X2)
-                 115.630    0.000   82.441 ^ i_croc/all_sbr_obi_rsp_199__reg/RB (DFFRQX1)
-                                    82.441   data arrival time
+  8274   25.894  118.567   81.927   84.467 ^ i_rstgen.i_rstgen_bypass.i_tc_clk_mux2_rst_no/i_mux/Y (MUX2X2)
+                 118.567    0.000   84.467 ^ i_croc/all_sbr_obi_rsp_199__reg/RB (DFFRQX1)
+                                    84.467   data arrival time
 
                            10.000   10.000   max_delay
                            -0.100    9.900   clock uncertainty
                             0.000    9.900   clock reconvergence pessimism
-                          -63.888  -53.988   library recovery time
-                                   -53.988   data required time
+                          -65.517  -55.617   library recovery time
+                                   -55.617   data required time
 ---------------------------------------------------------------------------------
-                                   -53.988   data required time
-                                   -82.441   data arrival time
+                                   -55.617   data required time
+                                   -84.467   data arrival time
 ---------------------------------------------------------------------------------
-                                  -136.429   slack (VIOLATED)
+                                  -140.083   slack (VIOLATED)
 
 
 Startpoint: testmode_i (input port)
@@ -1323,20 +1323,20 @@ Fanout      Cap     Slew    Delay     Time   Description
 ---------------------------------------------------------------------------------
                             2.500    2.500 v input external delay
      4    0.013    0.058    0.039    2.539 v testmode_i (in)
-  8069   25.252  115.630   79.902   82.441 ^ i_rstgen.i_rstgen_bypass.i_tc_clk_mux2_rst_no/i_mux/Y (MUX2X2)
-                 115.630    0.000   82.441 ^ i_croc/all_sbr_obi_rsp_238__reg/RB (DFFRQX1)
-                                    82.441   data arrival time
+  8274   25.894  118.567   81.927   84.467 ^ i_rstgen.i_rstgen_bypass.i_tc_clk_mux2_rst_no/i_mux/Y (MUX2X2)
+                 118.567    0.000   84.467 ^ i_croc/all_sbr_obi_rsp_238__reg/RB (DFFRQX1)
+                                    84.467   data arrival time
 
                            10.000   10.000   max_delay
                            -0.100    9.900   clock uncertainty
                             0.000    9.900   clock reconvergence pessimism
-                          -63.888  -53.988   library recovery time
-                                   -53.988   data required time
+                          -65.517  -55.617   library recovery time
+                                   -55.617   data required time
 ---------------------------------------------------------------------------------
-                                   -53.988   data required time
-                                   -82.441   data arrival time
+                                   -55.617   data required time
+                                   -84.467   data arrival time
 ---------------------------------------------------------------------------------
-                                  -136.429   slack (VIOLATED)
+                                  -140.083   slack (VIOLATED)
 
 
 Startpoint: testmode_i (input port)
@@ -1349,20 +1349,20 @@ Fanout      Cap     Slew    Delay     Time   Description
 ---------------------------------------------------------------------------------
                             2.500    2.500 v input external delay
      4    0.013    0.058    0.039    2.539 v testmode_i (in)
-  8069   25.252  115.630   79.902   82.441 ^ i_rstgen.i_rstgen_bypass.i_tc_clk_mux2_rst_no/i_mux/Y (MUX2X2)
-                 115.630    0.000   82.441 ^ i_croc/all_sbr_obi_rsp_4__reg/RB (DFFRQX1)
-                                    82.441   data arrival time
+  8274   25.894  118.567   81.927   84.467 ^ i_rstgen.i_rstgen_bypass.i_tc_clk_mux2_rst_no/i_mux/Y (MUX2X2)
+                 118.567    0.000   84.467 ^ i_croc/all_sbr_obi_rsp_4__reg/RB (DFFRQX1)
+                                    84.467   data arrival time
 
                            10.000   10.000   max_delay
                            -0.100    9.900   clock uncertainty
                             0.000    9.900   clock reconvergence pessimism
-                          -63.888  -53.988   library recovery time
-                                   -53.988   data required time
+                          -65.517  -55.617   library recovery time
+                                   -55.617   data required time
 ---------------------------------------------------------------------------------
-                                   -53.988   data required time
-                                   -82.441   data arrival time
+                                   -55.617   data required time
+                                   -84.467   data arrival time
 ---------------------------------------------------------------------------------
-                                  -136.429   slack (VIOLATED)
+                                  -140.083   slack (VIOLATED)
 
 
 Startpoint: testmode_i (input port)
@@ -1375,20 +1375,20 @@ Fanout      Cap     Slew    Delay     Time   Description
 ---------------------------------------------------------------------------------
                             2.500    2.500 v input external delay
      4    0.013    0.058    0.039    2.539 v testmode_i (in)
-  8069   25.252  115.630   79.902   82.441 ^ i_rstgen.i_rstgen_bypass.i_tc_clk_mux2_rst_no/i_mux/Y (MUX2X2)
-                 115.630    0.000   82.441 ^ i_croc/gen_no_dma.i_obi_err_sbr_idma_cfg.i_id_fifo.status_cnt_q_1__reg/RB (DFFRQX1)
-                                    82.441   data arrival time
+  8274   25.894  118.567   81.927   84.467 ^ i_rstgen.i_rstgen_bypass.i_tc_clk_mux2_rst_no/i_mux/Y (MUX2X2)
+                 118.567    0.000   84.467 ^ i_croc/gen_no_dma.i_obi_err_sbr_idma_cfg.i_id_fifo.status_cnt_q_1__reg/RB (DFFRQX1)
+                                    84.467   data arrival time
 
                            10.000   10.000   max_delay
                            -0.100    9.900   clock uncertainty
                             0.000    9.900   clock reconvergence pessimism
-                          -63.888  -53.988   library recovery time
-                                   -53.988   data required time
+                          -65.517  -55.617   library recovery time
+                                   -55.617   data required time
 ---------------------------------------------------------------------------------
-                                   -53.988   data required time
-                                   -82.441   data arrival time
+                                   -55.617   data required time
+                                   -84.467   data arrival time
 ---------------------------------------------------------------------------------
-                                  -136.429   slack (VIOLATED)
+                                  -140.083   slack (VIOLATED)
 
 
 Startpoint: testmode_i (input port)
@@ -1401,19 +1401,19 @@ Fanout      Cap     Slew    Delay     Time   Description
 ---------------------------------------------------------------------------------
                             2.500    2.500 v input external delay
      4    0.013    0.058    0.039    2.539 v testmode_i (in)
-  8069   25.252  115.630   79.902   82.441 ^ i_rstgen.i_rstgen_bypass.i_tc_clk_mux2_rst_no/i_mux/Y (MUX2X2)
-                 115.630    0.000   82.441 ^ i_croc/gen_no_dma.i_obi_err_sbr_idma_cfg.i_id_fifo.usage_o_reg/RB (DFFRQX1)
-                                    82.441   data arrival time
+  8274   25.894  118.567   81.927   84.467 ^ i_rstgen.i_rstgen_bypass.i_tc_clk_mux2_rst_no/i_mux/Y (MUX2X2)
+                 118.567    0.000   84.467 ^ i_croc/gen_no_dma.i_obi_err_sbr_idma_cfg.i_id_fifo.usage_o_reg/RB (DFFRQX1)
+                                    84.467   data arrival time
 
                            10.000   10.000   max_delay
                            -0.100    9.900   clock uncertainty
                             0.000    9.900   clock reconvergence pessimism
-                          -63.888  -53.988   library recovery time
-                                   -53.988   data required time
+                          -65.517  -55.617   library recovery time
+                                   -55.617   data required time
 ---------------------------------------------------------------------------------
-                                   -53.988   data required time
-                                   -82.441   data arrival time
+                                   -55.617   data required time
+                                   -84.467   data arrival time
 ---------------------------------------------------------------------------------
-                                  -136.429   slack (VIOLATED)
+                                  -140.083   slack (VIOLATED)
 
 

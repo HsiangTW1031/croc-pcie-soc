@@ -2,8 +2,23 @@
 
 ## Unreleased
 
+### Bandwidth
+- Host writes into SRAM run at 222 MB/s (before: 35), host reads at 103 MB/s
+  (47); payload, at 62.5 MHz. `docs/verification/bandwidth.md` has the cause, the
+  changes and what limits the rest.
+- `axi4_to_obi` is pipelined: it takes one word per cycle and starts a burst
+  before the earlier one is answered. The endpoint may have 8 inbound writes
+  outstanding (`IB_WR_MAX`, before: 1).
+- New tests: short bursts for the bridge; bandwidth limits and ordering for the
+  SoC. The SoC scoreboard checks every word the host writes, in order.
+- The regression fails when a result is missing or the simulator does not end
+  with status 0.
+- Placement repairs slew and capacitance with a margin, and sign-off fails on a
+  violation of either. Signed off again at 62.5 MHz: setup +1.027 ns, hold
+  +0.031 ns, 2.27 mm² after placement.
+
 ### 62.5 MHz
-- The SoC is signed off at 62.5 MHz (before: 40 MHz) and 2.22 mm² (5.36 mm²),
+- The SoC was signed off at 62.5 MHz (before: 40 MHz) and 2.22 mm² (5.36 mm²),
   the clock a 32-bit TL needs for PCIe Gen1 x1. `docs/verification/timing_closure.md`
   has the steps and the other variants that were tried.
 - The PCIe receive FIFO is in SRAM macros (`pcie_rx_fifo_sram.sv`); the IP's

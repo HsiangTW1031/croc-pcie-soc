@@ -18,15 +18,15 @@ already there, in `reports/sign_off/SUMMARY.txt`.
 | Check | Tool | Result | Report |
 |---|---|---|---|
 | Lint | Verilator 5.052 | bridges: 0 messages with `-Wall`; SoC: 0 messages not waived in this project's files | `reports/sign_off/lint/` |
-| Block simulation | Verilator + uvm-core | 195 / 195 PASS (13 tests × 5 seeds × 3 builds: MaxTrans and APB clock) | `reports/sign_off/simulation/oab_regression.txt` |
+| Block simulation | Verilator + uvm-core | 240 / 240 PASS (16 tests × 5 seeds × 3 builds: MaxTrans and APB clock) | `reports/sign_off/simulation/oab_regression.txt` |
 | Receive FIFO | Verilator, random test against a model | 10 / 10 PASS | `reports/sign_off/simulation/rx_fifo.txt` |
-| PCIe IP with that FIFO | the UVM environment of pcie-tl-uvm | 23 / 23 PASS | `reports/sign_off/simulation/pcie_ip_uvm.txt` |
-| Mutation | the block tests | 15 / 15 injected faults caught | `reports/sign_off/simulation/oab_mutation.txt` |
-| SoC simulation | Verilator + uvm-core, firmware on CVE2 | 50 / 50 PASS (5 tests × 10 seeds) | `reports/sign_off/simulation/soc_regression.txt` |
-| Synthesis | Yosys 0.69 + slang | 2.15 mm² cell area with 6 SRAM macros, about 269 k gate equivalents (GE) without them, `check` clean | `reports/sign_off/synthesis/` |
-| Timing | OpenSTA 3.1, OpenROAD | placed, **62.5 MHz**: setup WNS +0.615 ns, hold WNS +0.051 ns, TNS 0 | `reports/sign_off/timing/` |
+| PCIe IP with that FIFO | the UVM environments of pcie-tl-uvm | 23 / 23 PASS; AXI bridge with the SoC's inbound settings (`IB_WR_MAX` = `IB_RD_MAX` = 8) 49 / 49 PASS | `reports/sign_off/simulation/pcie_ip_uvm.txt` |
+| Mutation | the block tests and the SoC tests | 24 / 24 injected faults caught | `reports/sign_off/simulation/oab_mutation.txt` |
+| SoC simulation | Verilator + uvm-core, firmware on CVE2 | 70 / 70 PASS (7 tests × 10 seeds) | `reports/sign_off/simulation/soc_regression.txt` |
+| Synthesis | Yosys 0.69 + slang | 2.18 mm² cell area with 6 SRAM macros, about 275 k gate equivalents (GE) without them, `check` clean | `reports/sign_off/synthesis/` |
+| Timing | OpenSTA 3.1, OpenROAD | placed, **62.5 MHz**: setup WNS +1.027 ns, hold WNS +0.031 ns, TNS 0 | `reports/sign_off/timing/` |
 | Clock domain crossings | `cdc_check.py` (Yosys, z3), OpenROAD, Verilator | RTL and netlist: 30 synchronizers, 6 buses, 0 violations; self-test 16 / 16; 0 errors in simulation with metastability | `reports/sign_off/cdc/` |
-| Equivalence | EQY, ABC | netlist = RTL: 18,223 / 18,223 EQY partitions and 2 ABC-checked modules proved | `reports/sign_off/lec/` |
+| Equivalence | EQY, ABC | netlist = RTL: 18,393 / 18,393 EQY partitions and 2 ABC-checked modules proved | `reports/sign_off/lec/` |
 
 ## What "signed off" means here
 
@@ -84,16 +84,16 @@ one Croc ships.
 
 Results:
 
-- Area is 2.15 mm². Sequential cells are 29.4 % of it.
+- Area is 2.18 mm². Sequential cells are 29.7 % of it.
 - In gate equivalents (one `NAND2X1`, 5.645 µm²):
 
   | part | area | gate equivalents |
   |---|---|---|
-  | standard cells | 1.52 mm² | about 269 k |
+  | standard cells | 1.55 mm² | about 275 k |
   | 4 SRAM macros of the SoC, 8 KB | 0.32 mm² | |
   | 2 SRAM macros of the PCIe receive FIFO | 0.31 mm² | |
 
-  - 109,865 standard cells, of which 25,909 are flip-flops.
+  - 111,616 standard cells, of which 26,650 are flip-flops.
 - The PCIe receive FIFO (34 bits × 2048) was in flip-flops at first: 3.22 mm²,
   about 570 k GE. It is in SRAM now (`docs/verification/timing_closure.md`).
 
@@ -105,7 +105,7 @@ Results:
 Two runs:
 
 - **Post-synthesis**, ideal clocks at 100 MHz. This is a logic-depth check:
-  the worst D-pin path at the tt corner has +0.45 ns.
+  the worst D-pin path at the tt corner has +0.48 ns.
 - **Placed**, the sign-off run:
   - OpenROAD placement and clock-tree synthesis;
   - `repair_design` and `repair_timing`;
@@ -113,10 +113,12 @@ Two runs:
   - two corners: tt for setup and hold, ff for hold.
 
 The sign-off clock is 62.5 MHz (16 ns), the rate at which the 32-bit
-Transaction Layer carries PCIe Gen1 x1 (250 MB/s). It closes with +0.615 ns
+Transaction Layer carries PCIe Gen1 x1 (250 MB/s). It closes with +1.027 ns
 and without any design-rule violation; the APB bus runs at a sixth of it.
-The design also closes at 71 and 80 MHz, but without margin for routing.
+An earlier version was also closed at 71 and 80 MHz, but without margin for
+routing.
 How it got here from 40 MHz: `docs/verification/timing_closure.md`.
+What the host can move per second at this clock: `docs/verification/bandwidth.md`.
 
 ## Equivalence
 
@@ -141,10 +143,10 @@ Results (`reports/sign_off/lec/lec_summary.txt`):
 |---|---|
 | address translation units, ABC | PASS: UNSAT in 0.3 s each; self-check SAT |
 | `pcie_tl_rx` with its receive FIFO, EQY | PASS: 1,484 / 1,484 partitions |
-| rest of the SoC, EQY | PASS: 16,739 / 16,739 partitions |
+| rest of the SoC, EQY | PASS: 16,909 / 16,909 partitions |
 
-- **Flip-flop pairing:** 25,901 netlist flip-flops are paired with RTL
-  registers. Another 42 RTL registers are twins that synthesis merged into
+- **Flip-flop pairing:** 26,642 netlist flip-flops are paired with RTL
+  registers. Another 43 RTL registers are twins that synthesis merged into
   another register; they are paired with the survivor.
 - **Not proved by LEC:** the SRAM macro contents (black boxes) and timing.
   STA covers timing. Simulation covers whether the RTL itself is correct.

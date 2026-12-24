@@ -22,6 +22,7 @@ open-source tools only.
 Blocks, data paths and parameters: [`docs/architecture.md`](docs/architecture.md).
 Addresses: [`docs/memory_map.md`](docs/memory_map.md).
 How the clock got from 40 to 62.5 MHz: [`docs/verification/timing_closure.md`](docs/verification/timing_closure.md).
+What the PCIe host can move per second, and why: [`docs/verification/bandwidth.md`](docs/verification/bandwidth.md).
 
 ## Status
 
@@ -29,12 +30,14 @@ Signed off, see [`docs/verification/summary.md`](docs/verification/summary.md).
 
 | Check | Result |
 |---|---|
-| Block UVM (bridges) | 195 / 195 PASS, 15 / 15 injected faults caught |
-| SoC UVM (firmware + PCIe RC agent) | 50 / 50 PASS |
-| Synthesis (Yosys, IHP SG13G2) | 2.15 mm² cell area with 6 SRAM macros, about 269 k GE without them |
-| Timing (OpenROAD placed, OpenSTA) | **62.5 MHz**: setup +0.615 ns, hold +0.051 ns |
+| Block UVM (bridges) | 240 / 240 PASS |
+| SoC UVM (firmware + PCIe RC agent) | 70 / 70 PASS |
+| Fault injection | 24 / 24 injected faults caught |
+| Synthesis (Yosys, IHP SG13G2) | 2.18 mm² cell area with 6 SRAM macros, about 275 k GE without them |
+| Timing (OpenROAD placed, OpenSTA) | **62.5 MHz**: setup +1.027 ns, hold +0.031 ns |
+| Bandwidth, PCIe host ↔ SRAM | write 222 MB/s, read 103 MB/s (a Gen1 x1 link carries at most 216 MB/s of payload) |
 | Clock domain crossings | 30 synchronizers, 6 buses, 0 violations |
-| Equivalence (EQY + ABC) | netlist = RTL, 18,223 / 18,223 partitions proved |
+| Equivalence (EQY + ABC) | netlist = RTL, 18,393 / 18,393 partitions proved |
 
 ## Quick start
 

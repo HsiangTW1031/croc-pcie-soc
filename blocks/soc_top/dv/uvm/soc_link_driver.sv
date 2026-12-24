@@ -35,12 +35,36 @@ class soc_link_driver extends pcie_link_driver;
     join
   endtask
 
+  protected function bit credits_ok(pcie_tlp_item t);
+    int unsigned ph, pd, nph, npd;
+    credits_of(t, ph, pd, nph, npd);
+    return !cfg.obey_dut_credits ||
+           (pcie_tl_util::fc_ok(vif.drv_cb.fc_ph_alloc,  ph_cons,  ph,  8,  0) &&
+            pcie_tl_util::fc_ok(vif.drv_cb.fc_pd_alloc,  pd_cons,  pd,  12, 0) &&
+            pcie_tl_util::fc_ok(vif.drv_cb.fc_nph_alloc, nph_cons, nph, 8,  0) &&
+            pcie_tl_util::fc_ok(vif.drv_cb.fc_npd_alloc, npd_cons, npd, 12, 0));
+  endfunction
+
+  protected task rx_idle();
+    #1;
+    vif.rx_valid = 1'b0;
+    vif.rx_sop   = 1'b0;
+    vif.rx_eop   = 1'b0;
+  endtask
+
+  // A TLP that is ready when the one before ends follows it without an idle
+  // cycle, unless idle_cycles or the credits ask for one.
   protected task drive_tlps_direct();
     pcie_tlp_item t;
     bit [31:0]    dw[$];
     forever begin
-      seq_item_port.get_next_item(t);
-      @(vif.drv_cb);
+      seq_item_port.try_next_item(t);       // at a clocking event
+      if (t == null) begin
+        rx_idle();
+        seq_item_port.get_next_item(t);
+        @(vif.drv_cb);
+      end
+      if (t.idle_cycles != 0 || !credits_ok(t)) rx_idle();
       repeat (t.idle_cycles) @(vif.drv_cb);
       wait_for_credits(t);                  // returns at a clocking event
       t.pack_dw(dw);
@@ -58,10 +82,6 @@ class soc_link_driver extends pcie_link_driver;
         vif.rx_eop   = (i == dw.size() - 1);
         do @(vif.drv_cb); while (vif.drv_cb.rx_ready !== 1'b1);
       end
-      #1;
-      vif.rx_valid = 1'b0;
-      vif.rx_sop   = 1'b0;
-      vif.rx_eop   = 1'b0;
       seq_item_port.item_done();
     end
   endtask

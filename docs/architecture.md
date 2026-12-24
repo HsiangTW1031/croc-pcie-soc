@@ -87,7 +87,7 @@ with the crossing on its AXI4 and APB4 ports.
 | `ATU_NUM` | 2 | outbound windows |
 | `OB_WBUF_DW`, `OB_WSEG_DEPTH` | 32, 2 | outbound write buffer |
 | `OB_RBUF_DW`, `OB_RSEG_MAX`, `OB_AR_DEPTH` | 256, 2, 2 | outbound read buffer |
-| `IB_RD_MAX`, `IB_WR_MAX` | 2, 1 | inbound outstanding |
+| `IB_RD_MAX`, `IB_WR_MAX` | 8, 8 | inbound words on their way, reads and writes: more than the 7 cycles one takes through `axi4_to_obi` and back. Posted writes stay in order because everything behind M_AXI is reached through one OBI port (`docs/verification/bandwidth.md`) |
 | `CTO_TICK_CYCLES` | 63 | completion-timeout tick: 1 µs at 62.5 MHz |
 
 The TL's FIFOs are first-word-fall-through with an asynchronous read, so they
@@ -100,11 +100,11 @@ files are unchanged.
 ## Why 62.5 MHz
 
 The TL moves 4 bytes per cycle. PCIe Gen1 x1 carries 250 MB/s after 8b/10b
-coding, which is 62.5 MHz. This is the rate of the TLP interface. Inside the
-SoC data moves more slowly: the IP writes inbound data to the bus one word at a
-time and waits for each answer, and the CPU sends one word per TLP. Using the
-full link rate for payload would need bursts on the inbound side and a DMA
-engine on the outbound side.
+coding, which is 62.5 MHz. This is the rate of the TLP interface. Host writes
+into SRAM keep up with a Gen1 x1 link while the CPU uses other SRAM banks. Host reads get about half of it, because the IP
+collects a whole completion before it sends it. What the CPU sends is one word
+per TLP; using the link for more would need a DMA engine
+(`docs/verification/bandwidth.md`).
 
 ## Bridges
 

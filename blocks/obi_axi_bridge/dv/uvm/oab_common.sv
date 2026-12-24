@@ -197,6 +197,10 @@ class oab_axi_cfg extends uvm_object;
   int unsigned           bready_pct = 100;
   int unsigned           rready_pct = 100;
   int unsigned           max_out    = 4;  // outstanding bursts per direction
+  bit                    aw_w_pair  = 0;  // manager: single-beat writes, AW and W raised together,
+                                          //   the next write only when both are taken (as the PCIe
+                                          //   endpoint's M_AXI does); change it only
+                                          //   while no write is on its way
   // subordinate behaviour
   int unsigned           awready_pct = 100;
   int unsigned           wready_pct  = 100;

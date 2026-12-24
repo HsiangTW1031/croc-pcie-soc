@@ -33,6 +33,13 @@ All rows are after placement, clock tree and timing repair, except where noted.
   logs, not kept.
 - The 14 and 12.5 ns runs start from the clock tree of the 16 ns run.
 
+The version signed off now is newer: `axi4_to_obi` was rewritten for bandwidth
+(`docs/verification/bandwidth.md`). At 16 ns it closes with +1.027 ns setup,
++0.031 ns hold and 2.27 mm². The gain does not come from the bridge: the same
+netlist had +0.548 ns until slew and capacitance were repaired with a margin of
+20 %, which puts stronger cells on the long nets. The variants in the table were
+not repeated with it.
+
 ## Step 1: is it the constraint, or the design?
 
 The first run changed only the clock period, 25 to 16 ns. The worst slack went

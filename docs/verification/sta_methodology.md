@@ -55,51 +55,56 @@ The constraints are derived from Croc's SDC, with the PCIe ports added.
 
 | corner | setup WNS (all checks) | setup WNS, flip-flop D pins only | hold WNS |
 |---|---|---|---|
-| tt | −136.43 ns | **+0.45 ns** | −0.42 ns |
-| ff | −87.13 ns | +3.73 ns | −0.30 ns |
+| tt | −140.08 ns | **+0.48 ns** | −0.42 ns |
+| ff | −89.54 ns | +3.76 ns | −0.30 ns |
 
 - **All checks.** Before placement one net drives every reset pin directly, so
   the reset recovery checks fail by over 100 ns. Buffering builds the
   reset tree in the placement-based run; recovery then has 11.2 ns of slack.
-- **D pins only.** This is the logic itself: the worst path is 9.35 ns, inside
+- **D pins only.** This is the logic itself: the worst path is 9.32 ns, inside
   the CVE2 core.
 - **Hold** is a matter of the clock tree and is repaired after it is built.
 
 ## Placement-based STA (sign-off, clk_sys 16 ns)
 
 Flow:
-1. **Floorplan:** 55 % utilisation, a 1.98 × 1.98 mm core. The six SRAM macros
+1. **Floorplan:** 55 % utilisation, a 1.99 × 1.99 mm core. The six SRAM macros
    sit in rows from the top edge.
-2. **Placement:** tie cells; the netlist's 9,586 buffers are removed;
+2. **Placement:** tie cells; the netlist's 9,689 buffers are removed;
    timing-driven global placement at density 0.65. It buffers the long and
-   high-fanout nets on the way, the reset tree among them: 3,280 buffers in
-   1,458 nets, then 374 in 364.
-3. **`repair_design`** on the placed design: 261 more buffers in 259 nets.
+   high-fanout nets on the way, the reset tree among them: 3,217 buffers in
+   1,422 nets, then 476 in 448.
+3. **`repair_design`** on the placed design: 594 more buffers in 533 nets. It
+   repairs slew and capacitance to 20 % below their limits, because the
+   legalization after it moves cells and makes nets longer. Without that margin
+   eight SRAM pins ended up to 0.05 ns over the slew limit.
    `BUFX1` and the delay cells are excluded here: `BUFX1` has the area of
    `BUFX3` and a third of its drive. Which of the other sizes is used follows
    from the load and the slack of each net.
-4. **Clock tree synthesis:** 1,277 clock buffers; `clk_sys` insertion delay
-   0.92–1.58 ns, skew 0.66 ns.
+4. **Clock tree synthesis:** 1,301 clock buffers; `clk_sys` insertion delay
+   0.94–1.62 ns. One more buffer sits at the TCK pin and drives the long wire
+   to the start of its tree.
 5. **Timing repair:** no setup violation was left to repair.
-   `repair_timing -hold` (0.05 ns margin) inserted 2,261 buffers, most of them
+   `repair_timing -hold` (0.05 ns margin) inserted 2,292 buffers, most of them
    on the paths from `clk_sys` to `clk_apb`, whose edges come later. This is
    the price of a real divided clock.
 6. **Detailed placement:** the result is legal.
 
-Run time is 10 min with 4 threads; peak memory is 1.7 GB.
+Run time is 13 min with 4 threads; peak memory is 1.7 GB.
 
 | check | scene | worst slack | TNS |
 |---|---|---|---|
-| setup, `clk_sys` | tt | **+0.615 ns** | 0 |
+| setup, `clk_sys` | tt | **+1.027 ns** | 0 |
 | setup, `clk_apb` | tt | +11.5 ns | 0 |
-| setup, `clk_jtg` (`jtag_tdo_o`) | tt | +5.33 ns | 0 |
-| JTAG CDC maximum delay (5 ns) | tt | +4.27 ns | 0 |
+| setup, `clk_jtg` (`jtag_tdo_o`) | tt | +5.48 ns | 0 |
+| JTAG CDC maximum delay (5 ns) | tt | +4.20 ns | 0 |
 | recovery (resets) | tt | +11.2 ns | 0 |
-| hold, all clocks | ff | **+0.051 ns** | 0 |
+| hold, all clocks | tt | **+0.031 ns** | 0 |
+| hold, all clocks | ff | +0.052 ns | 0 |
 | max slew, capacitance, fan-out | both | no violation | |
 
 The worst path is inside CVE2: from the instruction register to
-`crash_dump_o`. Design area after placement is 2.225 mm² (57 % utilisation).
+`crash_dump_o`. Design area after placement is 2.265 mm² (57 % utilisation).
 Reports: `placed_summary.rpt`, `placed_setup_tt.rpt`, `placed_hold_tt.rpt`,
 `placed_hold_ff.rpt`, `placed_checks.rpt`, `placed_area.rpt`.
 

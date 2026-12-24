@@ -33,6 +33,6 @@ no_isolate   caught  ERROR @3001474 request 08e6a03529e not expected (tck 106.80
 no_clear     caught  ERROR @550164487 traffic hangs: 12 to send, 0 / 0 / 0 in flight (tck 106.803 ns, clk 23.872 ns)
 
 ## SoC: firmware loaded over JTAG, PCIe smoke test, metastability in every synchronizer
-equal      system 50 ns, TCK 50 ns            PASS  samples settled at random: 3132
-fast_tck   system 50 ns, TCK 17 ns            PASS  samples settled at random: 107
-slow_tck   system 25 ns, TCK 131 ns           PASS  samples settled at random: 147
+equal      system 50 ns, TCK 50 ns            PASS  samples settled at random: 3168
+fast_tck   system 50 ns, TCK 17 ns            PASS  samples settled at random: 105
+slow_tck   system 25 ns, TCK 131 ns           PASS  samples settled at random: 150

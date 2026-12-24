@@ -3,15 +3,15 @@
 # tool    : Yosys 0.69 (git sha1 9f75ca1f9, Release, GNU /usr/bin/c++ 13.3.0)
 # library : EZ130 8T tt 1.20 V 25 C, IHP SRAM macros typ
 
-Elapsed (wall clock) time (h:mm:ss or m:ss): 10:12.37
-Maximum resident set size (kbytes): 426896
+Elapsed (wall clock) time (h:mm:ss or m:ss): 13:37.17
+Maximum resident set size (kbytes): 423760
 
 ## area, from croc_pcie_soc_area.rpt
-Chip area for top module '\croc_pcie_soc': 2151351.171200
-of which used for sequential elements: 631788.595200 (29.37%)
+Chip area for top module '\croc_pcie_soc': 2184803.667200
+of which used for sequential elements: 649676.966400 (29.74%)
 
 ## area of each kept module, its own cells only (um^2), largest first
-      395449.3  pcie_axi_ram$croc_pcie_soc.i_user.i_pcie.u_ob_rd.u_rbuf
+      395502.9  pcie_axi_ram$croc_pcie_soc.i_user.i_pcie.u_ob_rd.u_rbuf
       263954.6  tc_sram_impl$croc_pcie_soc.i_user.i_pcie.u_tl.u_rx.u_rx_fifo.gen_sram.i_fifo.i_ram_data
       134583.3  pcie_tl_fifo$croc_pcie_soc.i_user.i_pcie.u_tl.u_rx.u_len_fifo
       127413.0  pcie_tl_fifo$croc_pcie_soc.i_user.i_pcie.u_tl.u_requester.u_p_data
@@ -22,30 +22,31 @@ of which used for sequential elements: 631788.595200 (29.37%)
        79728.4  tc_sram_impl$croc_pcie_soc.i_croc.gen_sram_bank[0].i_sram
        62171.8  cve2_register_file_ff$croc_pcie_soc.i_croc.i_core_wrap.i_core.register_file_i
        50497.6  tc_sram_impl$croc_pcie_soc.i_user.i_pcie.u_tl.u_rx.u_rx_fifo.gen_sram.i_fifo.i_ram_flags
-       49627.7  dm_top$croc_pcie_soc.i_croc.i_dm_top.i_dm_top
+       49891.6  dm_top$croc_pcie_soc.i_croc.i_dm_top.i_dm_top
        48608.8  pcie_tl_fifo$croc_pcie_soc.i_user.i_pcie.u_tl.u_completer.u_cpl_buf
        48608.8  pcie_tl_fifo$croc_pcie_soc.i_user.i_pcie.u_ob_wr.u_wbuf
        47186.3  core_wrap$croc_pcie_soc.i_croc.i_core_wrap
+       43092.4  axi4_to_obi$croc_pcie_soc.i_user.i_axi4_to_obi
        41732.0  croc_domain$croc_pcie_soc.i_croc
        40744.2  pcie_axi_regs$croc_pcie_soc.i_user.i_pcie.u_regs
-       37487.1  pcie_axi_ob_rd$croc_pcie_soc.i_user.i_pcie.u_ob_rd
-       35757.0  cve2_cs_registers$croc_pcie_soc.i_croc.i_core_wrap.i_core.cs_registers_i
-       35282.8  pcie_tl_rx$croc_pcie_soc.i_user.i_pcie.u_tl.u_rx
-       29286.6  axi4_to_obi$croc_pcie_soc.i_user.i_axi4_to_obi
+       37934.5  pcie_axi_ob_rd$croc_pcie_soc.i_user.i_pcie.u_ob_rd
+       35367.5  cve2_cs_registers$croc_pcie_soc.i_croc.i_core_wrap.i_core.cs_registers_i
+       34983.6  pcie_tl_rx$croc_pcie_soc.i_user.i_pcie.u_tl.u_rx
        28589.5  obi_uart$croc_pcie_soc.i_croc.i_uart
-       23403.3  pcie_tl_tx$croc_pcie_soc.i_user.i_pcie.u_tl.u_tx
+       23107.0  pcie_tl_tx$croc_pcie_soc.i_user.i_pcie.u_tl.u_tx
        21574.4  pcie_rx_fifo_sram$croc_pcie_soc.i_user.i_pcie.u_tl.u_rx.u_rx_fifo.gen_sram.i_fifo
+       20394.7  pcie_axi_ib$croc_pcie_soc.i_user.i_pcie.u_ib
        18677.2  pcie_axi_ob_wr$croc_pcie_soc.i_user.i_pcie.u_ob_wr
        16594.3  pcie_tl_fifo$croc_pcie_soc.i_user.i_pcie.u_tl.u_requester.u_p_hdr
        16594.3  pcie_tl_fifo$croc_pcie_soc.i_user.i_pcie.u_tl.u_requester.u_np
        16065.1  pcie_tl_completer$croc_pcie_soc.i_user.i_pcie.u_tl.u_completer
        12789.7  pcie_axi_atu$croc_pcie_soc.i_user.i_pcie.u_atu_wr
        12789.7  pcie_axi_atu$croc_pcie_soc.i_user.i_pcie.u_atu_rd
+       12271.8  pcie_tl_fifo$croc_pcie_soc.i_user.i_pcie.u_ib.u_wq
        11159.8  dmi_jtag$croc_pcie_soc.i_croc.i_dmi_jtag
        10404.8  pcie_tl_fifo$croc_pcie_soc.i_user.i_pcie.u_ob_rd.u_ar_q
         9882.6  clint$croc_pcie_soc.i_croc.i_clint
         9795.1  croc_pcie_user_domain$croc_pcie_soc.i_user
-        9762.7  pcie_axi_ib$croc_pcie_soc.i_user.i_pcie.u_ib
         7971.9  gpio$croc_pcie_soc.i_croc.i_gpio
         7454.0  pcie_tl_fifo$croc_pcie_soc.i_user.i_pcie.u_ob_wr.u_seg_q
         6818.9  pcie_tl_fifo$croc_pcie_soc.i_user.i_pcie.u_ob_rd.u_rq
@@ -58,7 +59,6 @@ of which used for sequential elements: 631788.595200 (29.37%)
         3765.1  cdc_2phase_dst_clearable$croc_pcie_soc.i_croc.i_dmi_jtag.i_dmi_cdc.i_cdc_req.i_dst
         3329.0  bootrom$croc_pcie_soc.i_croc.i_bootrom
         3080.6  cdc_2phase_dst_clearable$croc_pcie_soc.i_croc.i_dmi_jtag.i_dmi_cdc.i_cdc_resp.i_dst
-        3036.9  pcie_tl_fifo$croc_pcie_soc.i_user.i_pcie.u_ib.u_wq
         2667.2  pcie_axi_ob_arb$croc_pcie_soc.i_user.i_pcie.u_ob_arb
         2235.3  cdc_2phase_src_clearable$croc_pcie_soc.i_croc.i_dmi_jtag.i_dmi_cdc.i_cdc_req.i_src
         1810.6  cdc_2phase_src_clearable$croc_pcie_soc.i_croc.i_dmi_jtag.i_dmi_cdc.i_cdc_resp.i_src

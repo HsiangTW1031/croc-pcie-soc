@@ -21,7 +21,8 @@ FW        ?= $(ROOT)/fw/bin/pcie_soc_test.hex
 RUN_TIMEOUT ?= 3600
 PLUSARGS  ?=
 
-TESTS := soc_smoke_test soc_backpressure_test soc_fast_link_test soc_ib_single_dw_test soc_rand_test
+TESTS := soc_smoke_test soc_backpressure_test soc_fast_link_test soc_ib_single_dw_test soc_perf_test soc_order_test \
+         soc_rand_test
 
 DV := $(abspath .)
 # replaced by the CDC simulation (blocks/soc_top/cdc/tb)
@@ -56,18 +57,12 @@ run:
 	./obj_soc/Vtb_soc +UVM_TESTNAME=$(TEST) +verilator+seed+$(SEED) +binary=$(FW) $(PLUSARGS) 2>&1 | \
 	  tee $(LOGDIR)/$(TEST)_$(SEED).log
 
-# PASS only with "TEST PASSED", firmware return value 0 and no assertion /
-# Verilator error; a run longer than RUN_TIMEOUT seconds is a FAIL.
+# One line per run, JOBS runs at a time (scripts/lib/regress.sh). The firmware
+# must also have returned 0.
 regress:
-	@mkdir -p $(LOGDIR)
-	@: > $(LOGDIR)/regress.txt
-	@for s in $(SEEDS); do for t in $(TESTS); do \
-	  timeout $(RUN_TIMEOUT) ./obj_soc/Vtb_soc +UVM_TESTNAME=$$t +verilator+seed+$$s +binary=$(FW) \
-	    > $(LOGDIR)/$${t}_$$s.log 2>&1; \
-	  if grep -q "TEST PASSED" $(LOGDIR)/$${t}_$$s.log && grep -q "end of code, return value 0x0$$" $(LOGDIR)/$${t}_$$s.log && \
-	     ! grep -q -E "\[SVA\]|%Error|Assertion failed" $(LOGDIR)/$${t}_$$s.log; then r=PASS; else r=FAIL; fi; \
-	  printf "%-26s seed=%-3s %s\n" $$t $$s $$r | tee -a $(LOGDIR)/regress.txt; \
-	done; done
+	@SIM=./obj_soc/Vtb_soc TESTS="$(TESTS)" SEEDS="$(SEEDS)" LOGDIR=$(LOGDIR) \
+	  RUN_TIMEOUT=$(RUN_TIMEOUT) ARGS="+binary=$(FW) $(PLUSARGS)" \
+	  NEED="end of code, return value 0x0$$" bash $(ROOT)/scripts/lib/regress.sh
 
 clean:
 	rm -rf obj_soc logs

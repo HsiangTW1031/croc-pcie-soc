@@ -144,9 +144,13 @@ int main(void) {
     while (*bar0_32(BAR0_MAGIC_OFF) != BAR0_MAGIC && polls < POLL_MAX) polls++;
     check(0x50, polls < POLL_MAX, polls);
     if (first_fail) return first_fail;
+    // the words sent just before the magic, at once: they must be there already
+    uint32_t sum_rc = *bar0_32(BAR0_SUM_OFF);
+    uint32_t last   = *bar0_32(BAR0_DATA_OFF + 4 * (BAR0_DATA_WORDS - 1));
     uint32_t sum = 0;
     for (uint32_t i = 0; i < BAR0_DATA_WORDS; i++) sum += *bar0_32(BAR0_DATA_OFF + 4 * i);
-    check(0x51, sum == *bar0_32(BAR0_SUM_OFF), sum);
+    check(0x51, sum == sum_rc, sum);
+    check(0x52, last == *bar0_32(BAR0_DATA_OFF + 4 * (BAR0_DATA_WORDS - 1)), last);
     volatile uint32_t *ca = host32(HOST_COPY_AREA);
     for (uint32_t i = 0; i < BAR0_DATA_WORDS; i++) ca[i] = *bar0_32(BAR0_DATA_OFF + 4 * i);
     mbox(STEP_COPY_DONE);

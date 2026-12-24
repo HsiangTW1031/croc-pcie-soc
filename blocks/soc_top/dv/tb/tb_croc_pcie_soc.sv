@@ -97,7 +97,46 @@ module tb_croc_pcie_soc;
     .pcie_err_o               ()
   );
 
-  assign ctl_if.irq = i_dut.i_user.interrupts_o[0];
+  assign ctl_if.irq     = i_dut.i_user.interrupts_o[0];
+  assign ctl_if.ib_beat = i_dut.i_user.user_mgr_obi_req_o.req && i_dut.i_user.user_mgr_obi_rsp_i.gnt;
+
+  assign ctl_if.ib_we    = i_dut.i_user.user_mgr_obi_req_o.a.we;
+  assign ctl_if.ib_addr  = i_dut.i_user.user_mgr_obi_req_o.a.addr;
+  assign ctl_if.ib_wdata = i_dut.i_user.user_mgr_obi_req_o.a.wdata;
+  assign ctl_if.ib_be    = i_dut.i_user.user_mgr_obi_req_o.a.be;
+
+  // Order across the crossbar: the endpoint has several posted writes on their way
+  // and relies on them being done in order (IB_WR_MAX in croc_pcie_user_domain.sv).
+  // For SRAM this holds because every bank answers in the cycle after the grant,
+  // so no bank can overtake another. A slower bank would need obi_demux to hold
+  // the next beat back; it does, but nothing here exercises that.
+  localparam logic [31:0] SramBase = 32'h1000_0000, SramMask = 32'hFFFF_E000;
+  int unsigned ib_wr_out = 0, ib_obi_out = 0;
+  logic        ib_sram_q = 1'b0;
+  logic [31:0] ib_last_addr = '0;
+  logic        ib_rvalid;
+  assign ib_rvalid = i_dut.i_user.user_mgr_obi_rsp_i.rvalid;
+  always @(posedge sys_clk) if (rst_n) begin
+    logic [31:0] a;
+    int unsigned n;
+    a = i_dut.i_user.user_mgr_obi_req_o.a.addr;
+    if (ib_sram_q && !ib_rvalid)
+      $error("[SVA] SRAM did not answer the inbound beat to %08h in the next cycle", ib_last_addr);
+    ib_sram_q <= ctl_if.ib_beat && (a & SramMask) == SramBase;
+    if (ctl_if.ib_beat) begin
+      if ((a & SramMask) == SramBase && (ib_last_addr & SramMask) == SramBase &&
+          a[31:11] != ib_last_addr[31:11] && ib_obi_out != 0)
+        ctl_if.n_bank_sw <= ctl_if.n_bank_sw + 1;
+      ib_last_addr <= a;
+    end
+    ib_obi_out <= ib_obi_out + int'(ctl_if.ib_beat) - int'(ib_rvalid);
+    n = ib_wr_out + int'(i_dut.i_user.m_awvalid && i_dut.i_user.m_awready)
+                  - int'(i_dut.i_user.m_bvalid && i_dut.i_user.m_bready);
+    ib_wr_out <= n;
+    if (n > ctl_if.max_ib_wr) ctl_if.max_ib_wr <= n;
+    if (int'(i_dut.i_user.i_pcie.u_ib.wr_ahead) > ctl_if.max_wr_ahead)
+      ctl_if.max_wr_ahead <= int'(i_dut.i_user.i_pcie.u_ib.wr_ahead);
+  end
 
   // ---------------------------------------------------------------------------
   // Firmware: load over JTAG, start the core, watch CORESTATUS
@@ -148,6 +187,19 @@ module tb_croc_pcie_soc;
       $display("@%0t RXTRACE v=%b r=%b sop=%b eop=%b d=%08h | lim pd=%0d alloc pd=%0d", $time,
                link_if.rx_valid, link_if.rx_ready, link_if.rx_sop, link_if.rx_eop, link_if.rx_data,
                link_if.fc_pd_limit, link_if.fc_pd_alloc);
+  // +ib_trace_from=<ns> +ib_trace_to=<ns>: the inbound path, AXI and OBI (debug)
+  longint ib_trace_from = -1, ib_trace_to = -1;
+  initial begin
+    void'($value$plusargs("ib_trace_from=%d", ib_trace_from));
+    void'($value$plusargs("ib_trace_to=%d", ib_trace_to));
+  end
+  always @(posedge sys_clk)
+    if (ib_trace_from >= 0 && $time >= ib_trace_from && $time <= ib_trace_to)
+      $display("@%0t IBTRACE aw=%b%b b=%b ar=%b%b r=%b%b | req=%b gnt=%b we=%b rvalid=%b", $time,
+               i_dut.i_user.m_awvalid, i_dut.i_user.m_awready, i_dut.i_user.m_bvalid,
+               i_dut.i_user.m_arvalid, i_dut.i_user.m_arready, i_dut.i_user.m_rvalid, i_dut.i_user.m_rready,
+               i_dut.i_user.user_mgr_obi_req_o.req, i_dut.i_user.user_mgr_obi_rsp_i.gnt,
+               i_dut.i_user.user_mgr_obi_req_o.a.we, i_dut.i_user.user_mgr_obi_rsp_i.rvalid);
 
 `ifdef TRACE_WAVE
   initial begin

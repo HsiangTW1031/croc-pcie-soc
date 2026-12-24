@@ -41,4 +41,11 @@ fi
 cp "$STA"/reports/*.rpt "$OUT/" 2>/dev/null || true
 cp "$ROOT/blocks/soc_top/constraints/croc_pcie_soc.sdc" "$OUT/"
 echo "STA reports: $OUT"
+# slack is judged by run_signoff.sh; slew and capacitance limits here
+if [ "$what" != post_syn ]; then
+  [ -f "$STA/reports/placed_checks.rpt" ] || { echo "no placed_checks.rpt" >&2; exit 1; }
+  drv=$(grep -c VIOLATED "$STA/reports/placed_checks.rpt" || true)
+  echo "slew / capacitance violations, placed: $drv"
+  [ "$drv" -eq 0 ]
+fi
 ls "$OUT"

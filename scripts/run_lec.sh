@@ -21,7 +21,7 @@
 #      induction; ABC PDR and SBY k-induction as fall-backs). After each run the bulky partition
 #      database is deleted; the per-partition results are kept.
 #
-#   scripts/run_lec.sh            all of it (three to four hours)
+#   scripts/run_lec.sh            all of it (two to four hours)
 #   scripts/run_lec.sh --collect  only summarize the last EQY runs
 #   LEC_JOBS=n                    parallel EQY jobs (default 4)
 # Reports: reports/sign_off/lec/
@@ -49,6 +49,11 @@ if [ "${1:-}" != "--collect" ]; then
       work/gold.il work/gate.il work/lec_names.txt work/gold_opt.il"
   for c in $CECS; do
     "$ROOT/scripts/eda.sh" "cd blocks/soc_top/lec && scripts/lec_cec.sh ${c#*:} work/lec_cec_${c%%:*}.txt" || true
+  done
+  # no result of an earlier run may stand in for one that did not start
+  for r in $RUNS; do
+    for f in PASS FAIL ERROR UNKNOWN; do rm -f "$LEC/work/eqy_$r/$f"; done
+    rm -f "$LEC/work/eqy_$r.out" "$LEC/work/eqy_${r}_c.out"
   done
   for r in $RUNS; do
     "$ROOT/scripts/eda.sh" "cd blocks/soc_top/lec && \

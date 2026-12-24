@@ -251,6 +251,23 @@ module tb_oab #(
     .obi_rsp_i     ( a2o_rsp           )
   );
 
+  // pipeline states, for coverage
+  oab_a2o_int_if a2o_int (.clk, .rst_n);
+  assign a2o_int.load       = i_a2o.awf_pop || i_a2o.arf_pop;
+  assign a2o_int.load_we    = i_a2o.awf_pop;
+  assign a2o_int.both       = !i_a2o.awf_empty && !i_a2o.arf_empty;
+  assign a2o_int.b2b        = i_a2o.cur_v_q;
+  assign a2o_int.prev_we    = i_a2o.cur_we_q;
+  assign a2o_int.wr_blocked = i_a2o.cur_v_q &&  i_a2o.cur_we_q && !i_a2o.wf_empty &&
+                              !i_a2o.wr_room && (i_a2o.bf_count != '0);
+  assign a2o_int.rd_blocked = i_a2o.cur_v_q && !i_a2o.cur_we_q &&
+                              !i_a2o.rd_room && (i_a2o.rf_count != '0);
+  assign a2o_int.wide_waits = i_a2o.beat_ok && i_a2o.cur_bad_q && !i_a2o.mf_empty;
+  assign a2o_int.rq_full    = i_a2o.rq_full;
+  assign a2o_int.wf_full    = i_a2o.wf_full;
+  assign a2o_int.aw_full    = i_a2o.awf_full;
+  assign a2o_int.ar_full    = i_a2o.arf_full;
+
   // ---------------------------------------------------------------------------
   // DUT 3: obi_to_apb4
   // ---------------------------------------------------------------------------
@@ -348,6 +365,7 @@ module tb_oab #(
     uvm_config_db #(virtual oab_axi_if)::set(null, "uvm_test_top", "o2a_axi_vif", o2a_axi);
     uvm_config_db #(virtual oab_axi_if)::set(null, "uvm_test_top", "a2o_axi_vif", a2o_axi);
     uvm_config_db #(virtual oab_obi_if)::set(null, "uvm_test_top", "a2o_obi_vif", a2o_obi);
+    uvm_config_db #(virtual oab_a2o_int_if)::set(null, "uvm_test_top.*", "a2o_int_vif", a2o_int);
     uvm_config_db #(int unsigned)::set(null, "uvm_test_top", "o2a_max_trans", O2A_MAX);
     uvm_config_db #(int unsigned)::set(null, "uvm_test_top", "a2o_max_trans", A2O_MAX);
     run_test();

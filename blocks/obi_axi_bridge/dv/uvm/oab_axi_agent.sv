@@ -40,6 +40,7 @@ class oab_axi_mgr_driver extends uvm_driver #(oab_axi_item);
       get_items();
       drive_aw();
       drive_w();
+      drive_aw_w_pair();
       drive_ar();
       drive_ready();
     join_none
@@ -66,7 +67,7 @@ class oab_axi_mgr_driver extends uvm_driver #(oab_axi_item);
   protected task drive_aw();
     oab_axi_item t;
     forever begin
-      while (aw_q.size() == 0) @(vif.mgr_cb);
+      while (aw_q.size() == 0 || cfg.aw_w_pair) @(vif.mgr_cb);
       t = aw_q.pop_front();
       repeat (t.a_dly) @(vif.mgr_cb);
       vif.mgr_cb.awid    <= t.id & 8'((1 << cfg.id_w) - 1);
@@ -84,11 +85,45 @@ class oab_axi_mgr_driver extends uvm_driver #(oab_axi_item);
     end
   endtask
 
+  int unsigned n_pairs;               // writes driven this way
+
+  protected task drive_aw_w_pair();
+    oab_axi_item t;
+    forever begin
+      bit aw_v, w_v;
+      while (aw_q.size() == 0 || !cfg.aw_w_pair) @(vif.mgr_cb);
+      n_pairs++;
+      t = aw_q.pop_front();
+      void'(w_q.pop_front());
+      vif.mgr_cb.awid    <= t.id & 8'((1 << cfg.id_w) - 1);
+      vif.mgr_cb.awaddr  <= t.addr;
+      vif.mgr_cb.awlen   <= t.len;
+      vif.mgr_cb.awsize  <= t.size;
+      vif.mgr_cb.awburst <= t.burst;
+      vif.mgr_cb.awlock  <= t.lock;
+      vif.mgr_cb.awcache <= t.cache;
+      vif.mgr_cb.awprot  <= t.prot;
+      vif.mgr_cb.wdata   <= t.data[0];
+      vif.mgr_cb.wstrb   <= t.strb[0];
+      vif.mgr_cb.wlast   <= 1'b1;
+      aw_v = 1; w_v = 1;
+      while (aw_v || w_v) begin
+        vif.mgr_cb.awvalid <= aw_v;
+        vif.mgr_cb.wvalid  <= w_v;
+        @(vif.mgr_cb);
+        if (vif.mgr_cb.awready === 1'b1) aw_v = 0;
+        if (vif.mgr_cb.wready  === 1'b1) w_v  = 0;
+      end
+      vif.mgr_cb.awvalid <= 1'b0;
+      vif.mgr_cb.wvalid  <= 1'b0;
+    end
+  endtask
+
   // W beats may go out before their AW (A3.3.1): the DUT is allowed to wait.
   protected task drive_w();
     oab_axi_item t;
     forever begin
-      while (w_q.size() == 0) @(vif.mgr_cb);
+      while (w_q.size() == 0 || cfg.aw_w_pair) @(vif.mgr_cb);
       t = w_q.pop_front();
       for (int unsigned k = 0; k < t.beats(); k++) begin
         if (t.w_dly[k] != 0) begin

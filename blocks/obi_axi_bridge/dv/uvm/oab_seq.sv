@@ -46,6 +46,7 @@ class oab_axi_seq extends uvm_sequence #(oab_axi_item);
   int unsigned wide_pct   = 0;               // chance of a size wider than the bus
   bit          zero_dly   = 0;
   bit          single     = 0;               // len 0 only
+  bit          fixed_len  = 0;               // every burst len_max long
 
   function new(string name = "oab_axi_seq");
     super.new(name);
@@ -80,7 +81,7 @@ class oab_axi_seq extends uvm_sequence #(oab_axi_item);
       bit        we   = ($urandom_range(1, 100) <= wr_pct);
       bit [1:0]  bt   = 2'(bursts[$urandom_range(0, bursts.size() - 1)]);
       int unsigned lm = single ? 0 : len_max;
-      bit [7:0]  ln   = pick_len(lm, bt);
+      bit [7:0]  ln   = fixed_len ? 8'(lm) : pick_len(lm, bt);
       start_item(t);
       t.wide_ok = ($urandom_range(1, 100) <= wide_pct);
       if (!t.randomize() with {

@@ -31,9 +31,11 @@ for f in $flows; do
 done
 
 line() { printf '%-11s %-5s %s\n' "$1" "$2" "$3"; }
-# timing passes when the placed run's worst setup and hold slack are >= 0
+# timing passes when the placed run's worst setup and hold slack are >= 0 and
+# no slew or capacitance limit is broken
 if awk '/^worst slack (max|min)/ && $4 < 0 {bad=1} END {exit bad}' "$OUT"/timing/placed_summary.rpt 2>/dev/null \
-   && [ -f "$OUT"/timing/placed_summary.rpt ]; then rc[sta]=${rc[sta]}; else rc[sta]=1; fi
+   && [ -f "$OUT"/timing/placed_summary.rpt ] \
+   && [ -f "$OUT"/timing/placed_checks.rpt ] && ! grep -q VIOLATED "$OUT"/timing/placed_checks.rpt; then rc[sta]=${rc[sta]}; else rc[sta]=1; fi
 {
   echo "# croc_pcie_soc sign-off summary (scripts/run_signoff.sh)"
   echo

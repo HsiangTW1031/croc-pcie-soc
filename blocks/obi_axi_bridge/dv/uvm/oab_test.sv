@@ -240,6 +240,36 @@ class oab_a2o_backpressure_test extends oab_base_test;
   endtask
 endclass
 
+// Single beats without a gap, the traffic of the PCIe endpoint, against slow
+// B / R channels, a slow OBI and errors: responses pile up behind short bursts.
+class oab_a2o_short_test extends oab_base_test;
+  `uvm_component_utils(oab_a2o_short_test)
+  function new(string name, uvm_component parent); super.new(name, parent); endfunction
+  function void configure();
+    cfg.a2o_obi.gnt_pct = 60; cfg.a2o_obi.lat_min = 1; cfg.a2o_obi.lat_max = 5;
+    cfg.a2o_obi.err_pct = 5;
+    cfg.a2o_axi.bready_pct = 15; cfg.a2o_axi.rready_pct = 15;
+    cfg.a2o_axi.max_out = 32;
+  endfunction
+  protected task singles(int unsigned wr_pct, int unsigned wide_pct);
+    oab_axi_seq a = oab_axi_seq::type_id::create("a");
+    a.n = 250; a.wr_pct = wr_pct; a.wide_pct = wide_pct; a.single = 1; a.zero_dly = 1;
+    a.bursts = '{3'd1};
+    run_a2o(a);
+    while (!env.idle()) @(cfg.a2o_obi.vif.mon_cb);
+  endtask
+  task stimulus();
+    for (int unsigned pair = 0; pair < 2; pair++) begin
+      cfg.a2o_axi.aw_w_pair = (pair == 1);
+      singles(100, 0);
+      singles(0, 0);
+      singles(50, 0);
+      singles(50, 20);
+    end
+    if (env.a2o_axi.drv.n_pairs < 300) `uvm_error("TEST", "AW and W were not driven together")
+  endtask
+endclass
+
 // Long bursts (up to 256 beats) back to back, no delays.
 class oab_a2o_long_test extends oab_base_test;
   `uvm_component_utils(oab_a2o_long_test)
@@ -252,6 +282,69 @@ class oab_a2o_long_test extends oab_base_test;
     a.n = 80; a.bursts = '{3'd1}; a.size_min = 2; a.zero_dly = 1;
     a.base = 32'h1000_0000; a.span = 32'h1000;
     run_a2o(a);
+  endtask
+endclass
+
+// Throughput: streams without delays against an OBI subordinate that always
+// grants and answers in the next cycle. A beat holds one of the MaxTrans
+// places for four cycles (request queue, OBI, response FIFO), so the bridge
+// must move min(1, MaxTrans / 4) words per cycle, single beats as fast as
+// bursts.
+class oab_a2o_stream_test extends oab_base_test;
+  `uvm_component_utils(oab_a2o_stream_test)
+  function new(string name, uvm_component parent); super.new(name, parent); endfunction
+  function void configure();
+    cfg.a2o_axi.max_out = 32;
+  endfunction
+
+  protected task stream(string what, int unsigned wr_pct, int unsigned len, int unsigned n);
+    oab_axi_seq      a = oab_axi_seq::type_id::create("a");
+    longint unsigned cyc = 0, first = 0, last = 0;
+    int unsigned     beats = 0, total = n * (len + 1), limit;
+    a.n = n; a.wr_pct = wr_pct; a.zero_dly = 1; a.size_min = 2; a.bursts = '{3'd1};
+    a.len_max = len; a.single = (len == 0); a.fixed_len = 1;
+    fork
+      run_a2o(a);
+      while (beats < total) begin
+        @(cfg.a2o_obi.vif.mon_cb);
+        cyc++;
+        if (cfg.a2o_obi.vif.mon_cb.req === 1'b1 && cfg.a2o_obi.vif.mon_cb.gnt === 1'b1) begin
+          if (beats == 0) first = cyc;
+          last = cyc;
+          beats++;
+        end
+      end
+    join
+    while (!env.idle()) @(cfg.a2o_obi.vif.mon_cb);
+    limit = (cfg.a2o_max_trans >= 4) ? total : (total * 4 + cfg.a2o_max_trans - 1) / cfg.a2o_max_trans;
+    limit += limit / 50 + 8;
+    `uvm_info("STREAM", $sformatf("%-22s %0d words in %0d cycles (limit %0d)", what, total, last - first + 1, limit), UVM_LOW)
+    if (last - first + 1 > limit)
+      `uvm_error("STREAM", $sformatf("%s: %0d words took %0d cycles, limit %0d", what, total, last - first + 1, limit))
+  endtask
+
+  task stimulus();
+    stream("single-beat writes", 100, 0, 512);
+    stream("single-beat reads",    0, 0, 512);
+    stream("single beats, mixed", 50, 0, 512);
+    stream("16-beat writes",     100, 15, 32);
+    stream("16-beat reads",        0, 15, 32);
+  endtask
+endclass
+
+// The same with AW and W raised together, as pcie_axi_ib does: a stall of one
+// channel then stops the other too.
+class oab_a2o_stream_pair_test extends oab_a2o_stream_test;
+  `uvm_component_utils(oab_a2o_stream_pair_test)
+  function new(string name, uvm_component parent); super.new(name, parent); endfunction
+  function void configure();
+    super.configure();
+    cfg.a2o_axi.aw_w_pair = 1;
+  endfunction
+  task stimulus();
+    stream("AW + W together",       100, 0, 512);
+    stream("AW + W together, mixed", 50, 0, 512);
+    if (env.a2o_axi.drv.n_pairs < 600) `uvm_error("TEST", "AW and W were not driven together")
   endtask
 endclass
 

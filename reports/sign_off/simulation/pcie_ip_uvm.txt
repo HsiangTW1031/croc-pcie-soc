@@ -1,4 +1,4 @@
-# UVM environment of the PCIe IP (pcie-tl-uvm 71083fa, sim/Makefile.verilator), run on the IP with the SoC's
+# 1. Transaction Layer: UVM environment of the PCIe IP (pcie-tl-uvm 71083fa, sim/Makefile.verilator), run on the IP with the SoC's
 # receive FIFO: blocks/soc_top/rtl/pcie_tl_fifo.sv + pcie_rx_fifo_sram.sv in place of rtl/pcie_tl_fifo.sv
 # Verilator 5.055 devel (that environment does not work with 5.052: vendored_patches.md, clocking blocks), seed 1
 
@@ -27,3 +27,64 @@ pcie_adv_link_raw_test TEST PASSED
 pcie_adv_cto_test TEST PASSED
 
 unmodified IP, same tests: 23 / 23 PASSED
+
+# 2. AXI bridge of the endpoint: its UVM environment (sim/Makefile.axi.verilator), same IP and receive FIFO,
+# with the inbound settings of the SoC: GPARAMS="-GIB_WR_MAX=8 -GIB_RD_MAX=8" (its default is 1 and 8), seed 1
+
+pcie_axi_reg_test TEST PASSED
+pcie_axi_smoke_test TEST PASSED
+pcie_axi_wr_smoke_test TEST PASSED
+pcie_axi_rd_smoke_test TEST PASSED
+pcie_axi_wr_burst_test TEST PASSED
+pcie_axi_wr_mps128_test TEST PASSED
+pcie_axi_wr_strb_test TEST PASSED
+pcie_axi_wr_zero_strb_test TEST PASSED
+pcie_axi_wr_unaligned_test TEST PASSED
+pcie_axi_hs_test TEST PASSED
+pcie_axi_rd_burst_test TEST PASSED
+pcie_axi_rd_mrrs_test TEST PASSED
+pcie_axi_rd_split_test TEST PASSED
+pcie_axi_rd_multi_id_test TEST PASSED
+pcie_axi_rd_backpressure_test TEST PASSED
+pcie_axi_rd_unaligned_test TEST PASSED
+pcie_axi_wr_then_rd_test TEST PASSED
+pcie_axi_atu_test TEST PASSED
+pcie_axi_4k_test TEST PASSED
+pcie_axi_ib_wr_test TEST PASSED
+pcie_axi_ib_rd_test TEST PASSED
+pcie_axi_ib_order_test TEST PASSED
+pcie_axi_ib_attr_test TEST PASSED
+pcie_axi_atu_miss_test TEST PASSED
+pcie_axi_unsup_test TEST PASSED
+pcie_axi_4k_cross_test TEST PASSED
+pcie_axi_bme_test TEST PASSED
+pcie_axi_rd_ur_test TEST PASSED
+pcie_axi_rd_ca_crs_test TEST PASSED
+pcie_axi_rd_poison_test TEST PASSED
+pcie_axi_rd_cto_test TEST PASSED
+pcie_axi_link_down_wr_test TEST PASSED
+pcie_axi_link_down_rd_test TEST PASSED
+pcie_axi_link_down_idle_test TEST PASSED
+pcie_axi_cpl_len_test TEST PASSED
+pcie_axi_ib_err_test TEST PASSED
+pcie_axi_mps_change_test TEST PASSED
+pcie_axi_irq_test TEST PASSED
+pcie_axi_ib_en_toggle_test TEST PASSED
+pcie_axi_link_pulse_test TEST PASSED
+pcie_axi_mrrs_neg_test TEST PASSED
+pcie_axi_reset_test TEST PASSED
+pcie_axi_proto_viol_test TEST PASSED
+pcie_axi_ob_rand_test TEST PASSED
+pcie_axi_ib_rand_test TEST PASSED
+pcie_axi_mixed_rand_test TEST PASSED
+pcie_axi_fc_stress_test TEST PASSED
+pcie_axi_err_rand_test TEST PASSED
+pcie_axi_link_flap_rand_test TEST PASSED
+
+49 / 49 PASSED
+
+# 3. The same environment with one fault in pcie_axi_ib.sv: a read does not wait for the B of earlier writes
+# ("wr_ahead == 0" removed from tgt_rd_ready). Both tests stop with the assertion of rule IB-1.
+
+pcie_axi_ib_order_test  [1462000] %Error: pcie_axi_int_chk.sv:45: Assertion failed in tb_axi_top.dut.u_ib.u_ib_chk.a_ib1_wr_ahead: [SVA] tgt_rd accepted while 2 earlier writes wait for
+pcie_axi_ib_rand_test  [2346000] %Error: pcie_axi_int_chk.sv:45: Assertion failed in tb_axi_top.dut.u_ib.u_ib_chk.a_ib1_wr_ahead: [SVA] tgt_rd accepted while 1 earlier writes wait for

@@ -127,13 +127,13 @@ problems:
   optimisation passes on a copy of the RTL side, on multi-bit registers as
   synthesis does. Registers whose nets end up connected, directly or
   through an RTL alias, were merged. The copy is used only for this; EQY
-  proves against the unoptimised RTL. The design has 42 twins.
+  proves against the unoptimised RTL. The design has 43 twins.
 
 The pairing report is `reports/sign_off/lec/lec_ff_pairing.txt`. Gold has
-26,408 flip-flops and gate has 25,909; the RTL side still has registers
+27,165 flip-flops and gate has 26,650; the RTL side still has registers
 that synthesis merged, found constant, or found unused and removed. Of
-these, 25,901 are paired, 609 of them through an
-alias. Another 42 RTL registers are twins paired with a merged survivor.
+these, 26,642 are paired, 618 of them through an
+alias. Another 43 RTL registers are twins paired with a merged survivor.
 Any other unpaired flip-flop is not a cut point. It stays inside the partition that reads it,
 so its logic is still compared, as sequential logic.
 
@@ -236,17 +236,15 @@ was done for it still keeps the check small:
 |---|---|---|
 | `u_atu_rd`, `u_atu_wr` | ABC `iprove` | UNSAT in 0.3 s each, self-check SAT: PASS |
 | `pcie_tl_rx` | EQY | 1,484 / 1,484 partitions proved: PASS |
-| rest of the SoC | EQY | 16,739 / 16,739 partitions proved: PASS |
+| rest of the SoC | EQY | 16,909 / 16,909 partitions proved: PASS |
 
-- **Total:** 18,223 / 18,223 partitions proved, 18,207 by SAT and 16 by PDR.
-- **The 16:** eight bits of the requester's sum of reservations (`rsv_total`,
+- **Total:** 18,393 / 18,393 partitions proved, 18,376 by SAT and 17 by PDR.
+- **The 17:** seven bits of the requester's sum of reservations (`rsv_total`,
   three operands added to and subtracted from a 16-bit register), four signals
-  of the outbound write bridge, and four response bits of the OBI ports.
-- **Time:** 4 min for `pcie_tl_rx`, 2 h 45 min for the rest with 3 jobs while
-  simulations ran on the same 4 cores. Peak memory of EQY: 2.5 GB.
-- **Continued once:** two bits of `rsv_total` ran out of the 600 s that PDR had
-  in the SoC run at first. The limit is now 7,200 s; `eqy -c` ran these two
-  again and PDR proved them in 8 and 11 min. The other results are from the
-  first run.
+  of the outbound write bridge, two bits of the inbound error address, and four
+  response bits of the OBI ports.
+- **Time:** 2 min for `pcie_tl_rx`, 1 h 32 min for the rest with 4 jobs on 4
+  cores. Peak memory of EQY: 3.5 GB. PDR has 7,200 s per partition; two bits of
+  `rsv_total` ran out of the 600 s it had at first.
 
 Per-partition results are in `lec_partitions.txt`.

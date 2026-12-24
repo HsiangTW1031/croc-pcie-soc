@@ -10,10 +10,11 @@
 //   (OBI err = resp[1]). From the AXI handshakes it also checks that reads
 //   and writes are never outstanding together and that at most MaxTrans are.
 //
-// oab_a2o_sb (axi4_to_obi): the bridge handles one burst at a time in AW/AR
-//   acceptance order, so the OBI transactions belong to the accepted bursts
-//   in that order: len+1 each, none for a burst whose size is wider than the
-//   bus. When a burst completes on AXI (B, or its last R beat) its OBI beats
+// oab_a2o_sb (axi4_to_obi): writes reach OBI in AW order and reads in AR
+//   order, so the OBI writes belong to the accepted write bursts in that
+//   order, and the OBI reads to the read bursts: len+1 each, none for a burst
+//   whose size is wider than the bus. How the two directions mix is free, but
+//   the beats of one burst stay together. When a burst completes on AXI (B, or its last R beat) its OBI beats
 //   are compared with the beats AXI4 says it has (address, byte enables,
 //   data), and the AXI response with the OBI err bits.
 
@@ -153,8 +154,9 @@ class oab_a2o_sb extends uvm_scoreboard;
   int unsigned    max_seen;
 
   typedef oab_obi_item obi_list_t[$];
-  protected oab_axi_item acc_q[$];            // accepted, OBI beats still to come
-  protected obi_list_t   cur_beats;           // OBI beats of acc_q[0] so far
+  // one queue per direction, index = OBI we
+  protected oab_axi_item acc_q[2][$];         // accepted, OBI beats still to come
+  protected obi_list_t   cur_beats[2];        // OBI beats of acc_q[d][0] so far
   protected obi_list_t   beats_of[int unsigned];   // serial -> its OBI beats (complete)
   int unsigned n_bursts, n_beats, n_wr, n_rd, n_bad, n_err_bursts;
 
@@ -180,25 +182,28 @@ class oab_a2o_sb extends uvm_scoreboard;
 
   // Close the head burst(s) whose OBI beats are all in.
   protected function void settle();
-    while (acc_q.size() != 0 && cur_beats.size() == exp_beats(acc_q[0])) begin
-      beats_of[acc_q[0].serial] = cur_beats;
-      cur_beats.delete();
-      void'(acc_q.pop_front());
-    end
+    for (int d = 0; d < 2; d++)
+      while (acc_q[d].size() != 0 && cur_beats[d].size() == exp_beats(acc_q[d][0])) begin
+        beats_of[acc_q[d][0].serial] = cur_beats[d];
+        cur_beats[d].delete();
+        void'(acc_q[d].pop_front());
+      end
   endfunction
 
   function void write_acc(oab_axi_item t);
-    acc_q.push_back(t);
+    acc_q[t.dir == OAB_WRITE].push_back(t);
     settle();
   endfunction
 
   function void write_obi(oab_obi_item t);
     settle();
-    if (acc_q.size() == 0) begin
+    if (acc_q[t.we].size() == 0) begin
       `uvm_error("A2O_SB", {"OBI transaction that no accepted AXI burst explains: ", t.convert2string()})
       return;
     end
-    cur_beats.push_back(t);
+    if (cur_beats[!t.we].size() != 0)
+      `uvm_error("A2O_SB", {"OBI transaction in the middle of a burst of the other direction: ", t.convert2string()})
+    cur_beats[t.we].push_back(t);
     settle();
   endfunction
 
@@ -258,9 +263,9 @@ class oab_a2o_sb extends uvm_scoreboard;
 
   function void check_phase(uvm_phase phase);
     settle();
-    if (acc_q.size() || cur_beats.size() || beats_of.num())
+    if (acc_q[0].size() || acc_q[1].size() || cur_beats[0].size() || cur_beats[1].size() || beats_of.num())
       `uvm_error("A2O_SB", $sformatf("left at end: %0d bursts waiting for OBI beats, %0d loose beats, %0d bursts not completed on AXI",
-                                     acc_q.size(), cur_beats.size(), beats_of.num()))
+                                     acc_q[0].size() + acc_q[1].size(), cur_beats[0].size() + cur_beats[1].size(), beats_of.num()))
   endfunction
 
   function void report_phase(uvm_phase phase);

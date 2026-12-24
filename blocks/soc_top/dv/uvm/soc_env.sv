@@ -16,6 +16,9 @@ class soc_env_cfg extends uvm_object;
   int unsigned mbox_poll    = 40;      // cycles between mailbox polls
   int unsigned ib_max_dw    = 32;      // longest RC MWr / MRd into BAR0
   bit          ib_bubbles   = 1;       // RC inserts valid gaps inside TLPs
+  // soc_perf_test: smallest inbound bandwidth accepted (MB/s at 62.5 MHz),
+  // 0 = not set, which the sequence refuses
+  int unsigned min_wr_mbps, min_wr_mbps_shared, min_rd_mbps, min_rd_mbps_shared;
 
   function new(string name = "soc_env_cfg");
     super.new(name);
@@ -46,9 +49,14 @@ endclass : soc_env_cfg
 //   the ID the RC gave the function, TC 0.
 //   DUT -> RC completions: completer ID, successful status except for the
 //   reads the test expects to fail.
+//   RC -> DUT writes to BAR0: every word reaches the crossbar once, in the order
+//   sent, with its data and byte enables. The offset in BAR0 is compared; the
+//   upper address bits are IB_BASE, which the firmware changes.
 // -----------------------------------------------------------------------------
 `uvm_analysis_imp_decl(_dut)
 `uvm_analysis_imp_decl(_rc)
+
+typedef struct { bit [31:0] addr, data; bit [3:0] be; } soc_ctl_if_wr_t;
 
 class soc_tlp_sb extends uvm_component;
   `uvm_component_utils(soc_tlp_sb)
@@ -60,6 +68,9 @@ class soc_tlp_sb extends uvm_component;
 
   int unsigned n_dut_mwr, n_dut_mrd, n_dut_cpl, n_rc_req, n_rc_cpl, n_win1, n_err;
   protected pcie_tlp_kind_e rc_req_kind[bit [7:0]];   // tag -> kind of the RC request
+
+  protected soc_ctl_if_wr_t exp_wr_q[$];              // words of the RC's writes
+  int unsigned n_ib_wr;
 
   // coverage
   pcie_tlp_item cov_t;
@@ -148,12 +159,48 @@ class soc_tlp_sb extends uvm_component;
       n_rc_req++;
       rc_req_kind[t.tag] = t.kind;
     end
+    if (t.kind == TLP_MWR) begin
+      foreach (t.payload[k]) begin
+        soc_ctl_if_wr_t w;
+        w.addr = (t.addr[31:0] & ((1 << cfg.rc.bar0_size_log2) - 1)) + 4 * k;
+        w.data = t.payload[k];
+        w.be   = (k == 0) ? t.first_be : (k == t.len - 1) ? t.last_be : 4'hF;
+        exp_wr_q.push_back(w);
+      end
+    end
+  endfunction
+
+  protected function void compare_ib_wr();
+    while (exp_wr_q.size() != 0 && cfg.ctl.ib_wr_q.size() != 0) begin
+      soc_ctl_if_wr_t e = exp_wr_q.pop_front();
+      soc_ctl_if_wr_t g;
+      g.addr = cfg.ctl.ib_wr_q[0].addr; g.data = cfg.ctl.ib_wr_q[0].data; g.be = cfg.ctl.ib_wr_q[0].be;
+      void'(cfg.ctl.ib_wr_q.pop_front());
+      n_ib_wr++;
+      if ((g.addr & ((1 << cfg.rc.bar0_size_log2) - 1)) != e.addr || g.data != e.data || g.be != e.be)
+        fail($sformatf("inbound write %0d at the crossbar is %08h <- %08h/%h, the RC sent offset %03h <- %08h/%h",
+                       n_ib_wr, g.addr, g.data, g.be, e.addr, e.data, e.be));
+    end
+  endfunction
+
+  task run_phase(uvm_phase phase);
+    forever begin
+      @(negedge cfg.ctl.clk);
+      compare_ib_wr();
+    end
+  endtask
+
+  function void check_phase(uvm_phase phase);
+    compare_ib_wr();
+    if (exp_wr_q.size() != 0 || cfg.ctl.ib_wr_q.size() != 0)
+      fail($sformatf("inbound writes at the end: %0d words of the RC never reached the crossbar, %0d were not sent",
+                     exp_wr_q.size(), cfg.ctl.ib_wr_q.size()));
   endfunction
 
   function void report_phase(uvm_phase phase);
     `uvm_info("SOC_SB", $sformatf(
-      "DUT->RC: %0d MWr, %0d MRd (%0d through window 1, 64-bit), %0d Cpl | RC->DUT: %0d requests, %0d Cpl | TLP coverage %0.2f%%",
-      n_dut_mwr, n_dut_mrd, n_win1, n_dut_cpl, n_rc_req, n_rc_cpl, cg_tlp.get_inst_coverage()), UVM_LOW)
+      "DUT->RC: %0d MWr, %0d MRd (%0d through window 1, 64-bit), %0d Cpl | RC->DUT: %0d requests, %0d Cpl | %0d inbound words in order | TLP coverage %0.2f%%",
+      n_dut_mwr, n_dut_mrd, n_win1, n_dut_cpl, n_rc_req, n_rc_cpl, n_ib_wr, cg_tlp.get_inst_coverage()), UVM_LOW)
   endfunction
 endclass : soc_tlp_sb
 

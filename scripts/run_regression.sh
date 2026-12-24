@@ -4,10 +4,10 @@
 #
 #   rx_fifo  blocks/soc_top/dv/rx_fifo: random test x 10 seeds of the SRAM
 #            receive FIFO                          -> rx_fifo.txt
-#   bridges  blocks/obi_axi_bridge/dv: 13 tests x 5 seeds on three builds
-#            (MaxTrans 4, 2, 1; APB clock)         -> oab_regression.txt
+#   bridges  blocks/obi_axi_bridge/dv: 16 tests x 5 seeds on three builds
+#            (MaxTrans, APB clock)                -> oab_regression.txt
 #   soc      blocks/soc_top/dv: firmware on CVE2 + PCIe root-complex model,
-#            5 tests x SOC_SEEDS seeds              -> soc_regression.txt
+#            7 tests x SOC_SEEDS seeds              -> soc_regression.txt
 #
 #   scripts/run_regression.sh            build and run all
 #   scripts/run_regression.sh --collect  only summarize the existing logs
@@ -24,7 +24,12 @@ SOC_SEEDS=${SOC_SEEDS:-"1 2 3 4 5 6 7 8 9 10"}
 mkdir -p "$OUT"
 cd "$ROOT"
 
+RESULTS="$ROOT/blocks/soc_top/dv/rx_fifo/logs/regress.txt $OAB/logs/m4/regress.txt
+         $OAB/logs/m2/regress.txt $OAB/logs/m1/regress.txt $SOC/logs/regress.txt"
+
 if [ "${1:-}" != "--collect" ]; then
+  # shellcheck disable=SC2086
+  rm -f $RESULTS                    # nothing of an earlier run may be counted
   "$ROOT/scripts/gen_flists.sh" >/dev/null
   "$ROOT/scripts/eda.sh" 'make -s -C blocks/soc_top/dv/rx_fifo regress'
   "$ROOT/scripts/eda.sh" 'make -s -C blocks/obi_axi_bridge/dv regress_all'
@@ -40,7 +45,9 @@ ver=$("$ROOT/scripts/eda.sh" 'verilator --version')
   echo "# PASS = \"TEST PASSED\" and no assertion / Verilator error in the log"
   for v in m4 m2 m1; do
     f=$OAB/logs/$v/regress.txt
-    case $v in m4) d="MaxTrans 4 (default)";; m2) d="MaxTrans 2 (SoC value)";; m1) d="MaxTrans 1";; esac
+    case $v in m4) d="MaxTrans 4 (obi_to_axi4), 2 (axi4_to_obi)";;
+      m2) d="MaxTrans 2 (obi_to_axi4), 4 (axi4_to_obi), as in the SoC";;
+      m1) d="MaxTrans 1, 1";; esac
     echo
     echo "## build $v: $d"
     if [ -f "$f" ]; then
@@ -52,7 +59,7 @@ ver=$("$ROOT/scripts/eda.sh" 'verilator --version')
   done
   echo
   echo "## functional coverage, oab_rand_all_test seed 1, build m4"
-  grep -A6 "functional coverage" "$OAB/logs/m4/oab_rand_all_test_1.log" | sed 's/^UVM_INFO @ [0-9]*: //' || echo "no log"
+  grep -A7 "functional coverage" "$OAB/logs/m4/oab_rand_all_test_1.log" | sed 's/^UVM_INFO @ [0-9]*: //' || echo "no log"
   echo
   echo "## scoreboards, oab_rand_all_test seed 1, build m4"
   grep -h -E "^UVM_INFO.*\[(O2A_SB|A2O_SB|O2P_SB)\]" "$OAB/logs/m4/oab_rand_all_test_1.log" | sed 's/^UVM_INFO @ [0-9]*: //' || true
@@ -82,12 +89,25 @@ RXF=$ROOT/blocks/soc_top/dv/rx_fifo
     echo "no results"
   fi
   echo
+  echo "## inbound bandwidth, soc_perf_test: lowest and highest of all seeds, MB/s at 62.5 MHz"
+  for s in $(sed -n 's/^soc_perf_test .*seed=\([0-9]*\).*/\1/p' "$SOC/logs/regress.txt" 2>/dev/null); do
+    cat "$SOC/logs/soc_perf_test_$s.log" 2>/dev/null || true
+  done |
+    sed -n -E 's/.*\[PERF\] (.*[^ ]) +[0-9]+ bytes in [0-9]+ cycles: ([0-9]+) MB.*/\1|\2/p' |
+    awk -F'|' '{ if (!($1 in n)) { o[++k] = $1; lo[$1] = $2; hi[$1] = $2 } n[$1]++
+                 if ($2 < lo[$1]) lo[$1] = $2; if ($2 > hi[$1]) hi[$1] = $2 }
+               END { for (i = 1; i <= k; i++) printf "%-28s %4d .. %d  (%d seeds)\n", o[i], lo[o[i]], hi[o[i]], n[o[i]] }'
+  echo
   echo "## one run in detail: soc_smoke_test seed 1"
   grep -h -E "\[TEST\]|\[RC_FW\]|\[SOC_SB\]|\[LINK_MON\] TLPs|\[UART\] [a-z]|end of code|walltime" \
     "$SOC/logs/soc_smoke_test_1.log" | grep -v "raw:" | sed 's/^UVM_INFO @ [0-9]*: //' || echo "no log"
 } > "$OUT/soc_regression.txt"
 
-fails=$(cat "$RXF/logs/regress.txt" "$OAB"/logs/m*/regress.txt "$SOC/logs/regress.txt" 2>/dev/null | grep -c ' FAIL$' || true)
-total=$(cat "$RXF/logs/regress.txt" "$OAB"/logs/m*/regress.txt "$SOC/logs/regress.txt" 2>/dev/null | grep -c -E ' (PASS|FAIL)$' || true)
+missing=0
+for f in $RESULTS; do [ -s "$f" ] || { echo "no results: $f"; missing=1; }; done
+# shellcheck disable=SC2086
+fails=$(cat $RESULTS 2>/dev/null | grep -c ' FAIL$' || true)
+# shellcheck disable=SC2086
+total=$(cat $RESULTS 2>/dev/null | grep -c -E ' (PASS|FAIL)$' || true)
 echo "regression: $((total - fails))/$total PASS ($OUT)"
-[ "$fails" -eq 0 ]
+[ "$fails" -eq 0 ] && [ "$missing" -eq 0 ]

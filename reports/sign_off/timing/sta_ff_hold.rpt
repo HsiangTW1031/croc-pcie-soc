@@ -11,22 +11,22 @@ Path Type: min
    0.000    0.000   clock network delay (ideal)
    0.000    0.000 ^ i_rstgen.i_rstgen_bypass.synch_regs_q_3__reg/CK (DFFRQX1)
    0.225    0.225 ^ i_rstgen.i_rstgen_bypass.synch_regs_q_3__reg/Q (DFFRQX1)
-  45.813   46.037 ^ i_rstgen.i_rstgen_bypass.i_tc_clk_mux2_rst_no/i_mux/Y (MUX2X2)
-   0.000   46.037 ^ i_croc/all_periph_obi_rsp_316__reg/RB (DFFRQX1)
-           46.037   data arrival time
+  46.974   47.199 ^ i_rstgen.i_rstgen_bypass.i_tc_clk_mux2_rst_no/i_mux/Y (MUX2X2)
+   0.000   47.199 ^ i_croc/all_periph_obi_rsp_316__reg/RB (DFFRQX1)
+           47.199   data arrival time
 
    0.000    0.000   clock clk_sys (rise edge)
    0.000    0.000   clock network delay (ideal)
    0.100    0.100   clock uncertainty
    0.000    0.100   clock reconvergence pessimism
             0.100 ^ i_croc/all_periph_obi_rsp_316__reg/CK (DFFRQX1)
-  -5.137   -5.037   library removal time
-           -5.037   data required time
+  -5.265   -5.165   library removal time
+           -5.165   data required time
 -----------------------------------------------------------
-           -5.037   data required time
-          -46.037   data arrival time
+           -5.165   data required time
+          -47.199   data arrival time
 -----------------------------------------------------------
-           51.074   slack (MET)
+           52.364   slack (MET)
 
 
 Startpoint: i_rstgen.i_rstgen_bypass.synch_regs_q_3__reg
@@ -42,22 +42,22 @@ Path Type: min
    0.000    0.000   clock network delay (ideal)
    0.000    0.000 ^ i_rstgen.i_rstgen_bypass.synch_regs_q_3__reg/CK (DFFRQX1)
    0.225    0.225 ^ i_rstgen.i_rstgen_bypass.synch_regs_q_3__reg/Q (DFFRQX1)
-  45.813   46.037 ^ i_rstgen.i_rstgen_bypass.i_tc_clk_mux2_rst_no/i_mux/Y (MUX2X2)
-   0.000   46.037 ^ i_croc/all_periph_obi_rsp_43__reg/RB (DFFRQX1)
-           46.037   data arrival time
+  46.974   47.199 ^ i_rstgen.i_rstgen_bypass.i_tc_clk_mux2_rst_no/i_mux/Y (MUX2X2)
+   0.000   47.199 ^ i_croc/all_periph_obi_rsp_43__reg/RB (DFFRQX1)
+           47.199   data arrival time
 
    0.000    0.000   clock clk_sys (rise edge)
    0.000    0.000   clock network delay (ideal)
    0.100    0.100   clock uncertainty
    0.000    0.100   clock reconvergence pessimism
             0.100 ^ i_croc/all_periph_obi_rsp_43__reg/CK (DFFRQX1)
-  -5.137   -5.037   library removal time
-           -5.037   data required time
+  -5.265   -5.165   library removal time
+           -5.165   data required time
 -----------------------------------------------------------
-           -5.037   data required time
-          -46.037   data arrival time
+           -5.165   data required time
+          -47.199   data arrival time
 -----------------------------------------------------------
-           51.074   slack (MET)
+           52.364   slack (MET)
 
 
 Startpoint: i_rstgen.i_rstgen_bypass.synch_regs_q_3__reg
@@ -73,22 +73,22 @@ Path Type: min
    0.000    0.000   clock network delay (ideal)
    0.000    0.000 ^ i_rstgen.i_rstgen_bypass.synch_regs_q_3__reg/CK (DFFRQX1)
    0.225    0.225 ^ i_rstgen.i_rstgen_bypass.synch_regs_q_3__reg/Q (DFFRQX1)
-  45.813   46.037 ^ i_rstgen.i_rstgen_bypass.i_tc_clk_mux2_rst_no/i_mux/Y (MUX2X2)
-   0.000   46.037 ^ i_croc/all_periph_obi_rsp_4__reg/RB (DFFRQX1)
-           46.037   data arrival time
+  46.974   47.199 ^ i_rstgen.i_rstgen_bypass.i_tc_clk_mux2_rst_no/i_mux/Y (MUX2X2)
+   0.000   47.199 ^ i_croc/all_periph_obi_rsp_4__reg/RB (DFFRQX1)
+           47.199   data arrival time
 
    0.000    0.000   clock clk_sys (rise edge)
    0.000    0.000   clock network delay (ideal)
    0.100    0.100   clock uncertainty
    0.000    0.100   clock reconvergence pessimism
             0.100 ^ i_croc/all_periph_obi_rsp_4__reg/CK (DFFRQX1)
-  -5.137   -5.037   library removal time
-           -5.037   data required time
+  -5.265   -5.165   library removal time
+           -5.165   data required time
 -----------------------------------------------------------
-           -5.037   data required time
-          -46.037   data arrival time
+           -5.165   data required time
+          -47.199   data arrival time
 -----------------------------------------------------------
-           51.074   slack (MET)
+           52.364   slack (MET)
 
 
 Startpoint: i_rstgen.i_rstgen_bypass.synch_regs_q_3__reg
@@ -104,22 +104,22 @@ Path Type: min
    0.000    0.000   clock network delay (ideal)
    0.000    0.000 ^ i_rstgen.i_rstgen_bypass.synch_regs_q_3__reg/CK (DFFRQX1)
    0.225    0.225 ^ i_rstgen.i_rstgen_bypass.synch_regs_q_3__reg/Q (DFFRQX1)
-  45.813   46.037 ^ i_rstgen.i_rstgen_bypass.i_tc_clk_mux2_rst_no/i_mux/Y (MUX2X2)
-   0.000   46.037 ^ i_croc/all_sbr_obi_rsp_121__reg/RB (DFFRQX1)
-           46.037   data arrival time
+  46.974   47.199 ^ i_rstgen.i_rstgen_bypass.i_tc_clk_mux2_rst_no/i_mux/Y (MUX2X2)
+   0.000   47.199 ^ i_croc/all_sbr_obi_rsp_121__reg/RB (DFFRQX1)
+           47.199   data arrival time
 
    0.000    0.000   clock clk_sys (rise edge)
    0.000    0.000   clock network delay (ideal)
    0.100    0.100   clock uncertainty
    0.000    0.100   clock reconvergence pessimism
             0.100 ^ i_croc/all_sbr_obi_rsp_121__reg/CK (DFFRQX1)
-  -5.137   -5.037   library removal time
-           -5.037   data required time
+  -5.265   -5.165   library removal time
+           -5.165   data required time
 -----------------------------------------------------------
-           -5.037   data required time
-          -46.037   data arrival time
+           -5.165   data required time
+          -47.199   data arrival time
 -----------------------------------------------------------
-           51.074   slack (MET)
+           52.364   slack (MET)
 
 
 Startpoint: i_rstgen.i_rstgen_bypass.synch_regs_q_3__reg
@@ -135,22 +135,22 @@ Path Type: min
    0.000    0.000   clock network delay (ideal)
    0.000    0.000 ^ i_rstgen.i_rstgen_bypass.synch_regs_q_3__reg/CK (DFFRQX1)
    0.225    0.225 ^ i_rstgen.i_rstgen_bypass.synch_regs_q_3__reg/Q (DFFRQX1)
-  45.813   46.037 ^ i_rstgen.i_rstgen_bypass.i_tc_clk_mux2_rst_no/i_mux/Y (MUX2X2)
-   0.000   46.037 ^ i_croc/all_sbr_obi_rsp_160__reg/RB (DFFRQX1)
-           46.037   data arrival time
+  46.974   47.199 ^ i_rstgen.i_rstgen_bypass.i_tc_clk_mux2_rst_no/i_mux/Y (MUX2X2)
+   0.000   47.199 ^ i_croc/all_sbr_obi_rsp_160__reg/RB (DFFRQX1)
+           47.199   data arrival time
 
    0.000    0.000   clock clk_sys (rise edge)
    0.000    0.000   clock network delay (ideal)
    0.100    0.100   clock uncertainty
    0.000    0.100   clock reconvergence pessimism
             0.100 ^ i_croc/all_sbr_obi_rsp_160__reg/CK (DFFRQX1)
-  -5.137   -5.037   library removal time
-           -5.037   data required time
+  -5.265   -5.165   library removal time
+           -5.165   data required time
 -----------------------------------------------------------
-           -5.037   data required time
-          -46.037   data arrival time
+           -5.165   data required time
+          -47.199   data arrival time
 -----------------------------------------------------------
-           51.074   slack (MET)
+           52.364   slack (MET)
 
 
 Startpoint: i_rstgen.i_rstgen_bypass.synch_regs_q_3__reg
@@ -166,22 +166,22 @@ Path Type: min
    0.000    0.000   clock network delay (ideal)
    0.000    0.000 ^ i_rstgen.i_rstgen_bypass.synch_regs_q_3__reg/CK (DFFRQX1)
    0.225    0.225 ^ i_rstgen.i_rstgen_bypass.synch_regs_q_3__reg/Q (DFFRQX1)
-  45.813   46.037 ^ i_rstgen.i_rstgen_bypass.i_tc_clk_mux2_rst_no/i_mux/Y (MUX2X2)
-   0.000   46.037 ^ i_croc/all_sbr_obi_rsp_199__reg/RB (DFFRQX1)
-           46.037   data arrival time
+  46.974   47.199 ^ i_rstgen.i_rstgen_bypass.i_tc_clk_mux2_rst_no/i_mux/Y (MUX2X2)
+   0.000   47.199 ^ i_croc/all_sbr_obi_rsp_199__reg/RB (DFFRQX1)
+           47.199   data arrival time
 
    0.000    0.000   clock clk_sys (rise edge)
    0.000    0.000   clock network delay (ideal)
    0.100    0.100   clock uncertainty
    0.000    0.100   clock reconvergence pessimism
             0.100 ^ i_croc/all_sbr_obi_rsp_199__reg/CK (DFFRQX1)
-  -5.137   -5.037   library removal time
-           -5.037   data required time
+  -5.265   -5.165   library removal time
+           -5.165   data required time
 -----------------------------------------------------------
-           -5.037   data required time
-          -46.037   data arrival time
+           -5.165   data required time
+          -47.199   data arrival time
 -----------------------------------------------------------
-           51.074   slack (MET)
+           52.364   slack (MET)
 
 
 Startpoint: i_rstgen.i_rstgen_bypass.synch_regs_q_3__reg
@@ -197,22 +197,22 @@ Path Type: min
    0.000    0.000   clock network delay (ideal)
    0.000    0.000 ^ i_rstgen.i_rstgen_bypass.synch_regs_q_3__reg/CK (DFFRQX1)
    0.225    0.225 ^ i_rstgen.i_rstgen_bypass.synch_regs_q_3__reg/Q (DFFRQX1)
-  45.813   46.037 ^ i_rstgen.i_rstgen_bypass.i_tc_clk_mux2_rst_no/i_mux/Y (MUX2X2)
-   0.000   46.037 ^ i_croc/all_sbr_obi_rsp_238__reg/RB (DFFRQX1)
-           46.037   data arrival time
+  46.974   47.199 ^ i_rstgen.i_rstgen_bypass.i_tc_clk_mux2_rst_no/i_mux/Y (MUX2X2)
+   0.000   47.199 ^ i_croc/all_sbr_obi_rsp_238__reg/RB (DFFRQX1)
+           47.199   data arrival time
 
    0.000    0.000   clock clk_sys (rise edge)
    0.000    0.000   clock network delay (ideal)
    0.100    0.100   clock uncertainty
    0.000    0.100   clock reconvergence pessimism
             0.100 ^ i_croc/all_sbr_obi_rsp_238__reg/CK (DFFRQX1)
-  -5.137   -5.037   library removal time
-           -5.037   data required time
+  -5.265   -5.165   library removal time
+           -5.165   data required time
 -----------------------------------------------------------
-           -5.037   data required time
-          -46.037   data arrival time
+           -5.165   data required time
+          -47.199   data arrival time
 -----------------------------------------------------------
-           51.074   slack (MET)
+           52.364   slack (MET)
 
 
 Startpoint: i_rstgen.i_rstgen_bypass.synch_regs_q_3__reg
@@ -228,22 +228,22 @@ Path Type: min
    0.000    0.000   clock network delay (ideal)
    0.000    0.000 ^ i_rstgen.i_rstgen_bypass.synch_regs_q_3__reg/CK (DFFRQX1)
    0.225    0.225 ^ i_rstgen.i_rstgen_bypass.synch_regs_q_3__reg/Q (DFFRQX1)
-  45.813   46.037 ^ i_rstgen.i_rstgen_bypass.i_tc_clk_mux2_rst_no/i_mux/Y (MUX2X2)
-   0.000   46.037 ^ i_croc/all_sbr_obi_rsp_4__reg/RB (DFFRQX1)
-           46.037   data arrival time
+  46.974   47.199 ^ i_rstgen.i_rstgen_bypass.i_tc_clk_mux2_rst_no/i_mux/Y (MUX2X2)
+   0.000   47.199 ^ i_croc/all_sbr_obi_rsp_4__reg/RB (DFFRQX1)
+           47.199   data arrival time
 
    0.000    0.000   clock clk_sys (rise edge)
    0.000    0.000   clock network delay (ideal)
    0.100    0.100   clock uncertainty
    0.000    0.100   clock reconvergence pessimism
             0.100 ^ i_croc/all_sbr_obi_rsp_4__reg/CK (DFFRQX1)
-  -5.137   -5.037   library removal time
-           -5.037   data required time
+  -5.265   -5.165   library removal time
+           -5.165   data required time
 -----------------------------------------------------------
-           -5.037   data required time
-          -46.037   data arrival time
+           -5.165   data required time
+          -47.199   data arrival time
 -----------------------------------------------------------
-           51.074   slack (MET)
+           52.364   slack (MET)
 
 
 Startpoint: i_rstgen.i_rstgen_bypass.synch_regs_q_3__reg
@@ -259,22 +259,22 @@ Path Type: min
    0.000    0.000   clock network delay (ideal)
    0.000    0.000 ^ i_rstgen.i_rstgen_bypass.synch_regs_q_3__reg/CK (DFFRQX1)
    0.225    0.225 ^ i_rstgen.i_rstgen_bypass.synch_regs_q_3__reg/Q (DFFRQX1)
-  45.813   46.037 ^ i_rstgen.i_rstgen_bypass.i_tc_clk_mux2_rst_no/i_mux/Y (MUX2X2)
-   0.000   46.037 ^ i_croc/gen_no_dma.i_obi_err_sbr_idma_cfg.i_id_fifo.status_cnt_q_1__reg/RB (DFFRQX1)
-           46.037   data arrival time
+  46.974   47.199 ^ i_rstgen.i_rstgen_bypass.i_tc_clk_mux2_rst_no/i_mux/Y (MUX2X2)
+   0.000   47.199 ^ i_croc/gen_no_dma.i_obi_err_sbr_idma_cfg.i_id_fifo.status_cnt_q_1__reg/RB (DFFRQX1)
+           47.199   data arrival time
 
    0.000    0.000   clock clk_sys (rise edge)
    0.000    0.000   clock network delay (ideal)
    0.100    0.100   clock uncertainty
    0.000    0.100   clock reconvergence pessimism
             0.100 ^ i_croc/gen_no_dma.i_obi_err_sbr_idma_cfg.i_id_fifo.status_cnt_q_1__reg/CK (DFFRQX1)
-  -5.137   -5.037   library removal time
-           -5.037   data required time
+  -5.265   -5.165   library removal time
+           -5.165   data required time
 -----------------------------------------------------------
-           -5.037   data required time
-          -46.037   data arrival time
+           -5.165   data required time
+          -47.199   data arrival time
 -----------------------------------------------------------
-           51.074   slack (MET)
+           52.364   slack (MET)
 
 
 Startpoint: i_rstgen.i_rstgen_bypass.synch_regs_q_3__reg
@@ -290,22 +290,22 @@ Path Type: min
    0.000    0.000   clock network delay (ideal)
    0.000    0.000 ^ i_rstgen.i_rstgen_bypass.synch_regs_q_3__reg/CK (DFFRQX1)
    0.225    0.225 ^ i_rstgen.i_rstgen_bypass.synch_regs_q_3__reg/Q (DFFRQX1)
-  45.813   46.037 ^ i_rstgen.i_rstgen_bypass.i_tc_clk_mux2_rst_no/i_mux/Y (MUX2X2)
-   0.000   46.037 ^ i_croc/gen_no_dma.i_obi_err_sbr_idma_cfg.i_id_fifo.usage_o_reg/RB (DFFRQX1)
-           46.037   data arrival time
+  46.974   47.199 ^ i_rstgen.i_rstgen_bypass.i_tc_clk_mux2_rst_no/i_mux/Y (MUX2X2)
+   0.000   47.199 ^ i_croc/gen_no_dma.i_obi_err_sbr_idma_cfg.i_id_fifo.usage_o_reg/RB (DFFRQX1)
+           47.199   data arrival time
 
    0.000    0.000   clock clk_sys (rise edge)
    0.000    0.000   clock network delay (ideal)
    0.100    0.100   clock uncertainty
    0.000    0.100   clock reconvergence pessimism
             0.100 ^ i_croc/gen_no_dma.i_obi_err_sbr_idma_cfg.i_id_fifo.usage_o_reg/CK (DFFRQX1)
-  -5.137   -5.037   library removal time
-           -5.037   data required time
+  -5.265   -5.165   library removal time
+           -5.165   data required time
 -----------------------------------------------------------
-           -5.037   data required time
-          -46.037   data arrival time
+           -5.165   data required time
+          -47.199   data arrival time
 -----------------------------------------------------------
-           51.074   slack (MET)
+           52.364   slack (MET)
 
 
 Startpoint: i_user/i_obi_to_apb4/paddr_o[0]_reg

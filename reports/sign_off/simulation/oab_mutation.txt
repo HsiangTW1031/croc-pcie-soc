@@ -1,13 +1,14 @@
-# Mutation test: OBI <-> AXI4 / APB4 bridges (M1-M12) and the SRAM receive FIFO (F1-F3)
+# Mutation test: the bridges (M1-M18), the SRAM receive FIFO (F1-F3) and the inbound path of the SoC (S1-S3)
 # each mutant: one deliberate bug in a copy of the RTL, the targeted tests run (seed 1);
-# KILLED = a test failed (scoreboard, SVA or RTL assertion). The bridge mutants run in the SoC
-# configuration (build m2), M7 in the default build (m4); F1-F3 run blocks/soc_top/dv/rx_fifo.
+# KILLED = a test failed (scoreboard, SVA, RTL assertion or a rate limit).
+# Bridge tests, MaxTrans of obi_to_axi4 / axi4_to_obi: M1-M6, M8-M12 2/2; M7 4/2; M13-M18 4/4. APB clock as
+# in the SoC, except M7 (build m4). F1-F3 run blocks/soc_top/dv/rx_fifo, S1-S3 the SoC tests.
 # The mutants are listed in docs/verification/bridge_verification.md.
 
 M1_wrap_as_incr: KILLED
-    oab_a2o_fixed_wrap_test FAIL: UVM_ERROR @ 277000: uvm_test_top.env.a2o_sb [A2O_SB] beat 1: OBI RD addr=10001898 be=3, expected RD addr=10001894 be=3
+    oab_a2o_fixed_wrap_test FAIL: UVM_ERROR @ 227000: uvm_test_top.env.a2o_sb [A2O_SB] beat 1: OBI RD addr=10001898 be=3, expected RD addr=10001894 be=3
 M2_no_fifo_reserve: KILLED
-    oab_a2o_backpressure_test FAIL: [2817000] %Error: axi4_to_obi.sv:455: Assertion failed in tb_oab.i_a2o.a_rf_room: axi4_to_obi: read data FIFO overflow
+    oab_a2o_backpressure_test FAIL: [1337000] %Error: axi4_to_obi.sv:505: Assertion failed in tb_oab.i_a2o.a_rf_room: axi4_to_obi: read data FIFO overflow
     oab_a2o_long_test PASS
 M3_err_bit0: KILLED
     oab_o2a_err_test FAIL: UVM_ERROR @ 597000: uvm_test_top.env.o2a_sb [O2A_SB] OBI err 0 for AXI resp 2
@@ -17,11 +18,11 @@ M4_mixed_dir: KILLED
 M5_apb_rd_strb: KILLED
     oab_o2p_rand_test FAIL: [607000] %Error: oab_apb_if.sv:60: Assertion failed in tb_oab.o2p_pclk.a_rd_strb: [SVA] APB pstrb not 0 on a read
 M6_narrow_be_full: KILLED
-    oab_a2o_narrow_test FAIL: UVM_ERROR @ 167000: uvm_test_top.env.a2o_sb [A2O_SB] beat 0: OBI RD addr=10000e0c be=f, expected RD addr=10000e0c be=3
+    oab_a2o_narrow_test FAIL: UVM_ERROR @ 177000: uvm_test_top.env.a2o_sb [A2O_SB] beat 0: OBI RD addr=10000e0c be=f, expected RD addr=10000e0c be=3
 M7_apb_ready_in_setup: KILLED
     oab_o2p_rand_test FAIL: [258000] %Error: oab_apb_if.sv:40: Assertion failed in tb_oab.o2p_apb.a_setup_access: [SVA] APB setup phase not followed by its access phase
 M8_bresp_ignore_err: KILLED
-    oab_a2o_err_test FAIL: UVM_ERROR @ 867000: uvm_test_top.env.a2o_sb [A2O_SB] bresp 0, expected 2 (bad size 0, OBI err 1)
+    oab_a2o_err_test FAIL: UVM_ERROR @ 5247000: uvm_test_top.env.a2o_sb [A2O_SB] bresp 0, expected 2 (bad size 0, OBI err 1)
 M9_no_pclk_to_clk: KILLED
     oab_o2p_rand_test FAIL: [302000] %Error: oab_apb_if.sv:40: Assertion failed in tb_oab.o2p_apb.a_setup_access: [SVA] APB setup phase not followed by its access phase
 M10_busy_not_held: KILLED
@@ -29,7 +30,22 @@ M10_busy_not_held: KILLED
 M11_ready_too_early: KILLED
     oab_o2p_rand_test FAIL: [1032000] %Error: oab_apb_if.sv:57: Assertion failed in tb_oab.o2p_apb.a_no_penable_alone: [SVA] APB penable without psel
 M12_queue_pop_without_gnt: KILLED
-    oab_a2o_backpressure_test FAIL: [152000] %Error: oab_obi_if.sv:51: Assertion failed in tb_oab.a2o_obi.a_req_hold: [SVA] OBI request withdrawn or changed before gnt
+    oab_a2o_backpressure_test FAIL: [162000] %Error: oab_obi_if.sv:51: Assertion failed in tb_oab.a2o_obi.a_req_hold: [SVA] OBI request withdrawn or changed before gnt
+M13_no_bresp_reserve: KILLED
+    oab_a2o_backpressure_test PASS
+    oab_a2o_short_test FAIL: [297000] %Error: axi4_to_obi.sv:508: Assertion failed in tb_oab.i_a2o.a_bf_room: axi4_to_obi: write response FIFO overflow
+M14_bad_beat_overtakes: KILLED
+    oab_a2o_bad_size_test FAIL: [437000] %Error: axi4_to_obi.sv:519: Assertion failed in tb_oab.i_a2o.a_one_done: axi4_to_obi: OBI response while a too wide beat completes
+M15_err_leaks_to_next: KILLED
+    oab_a2o_err_test FAIL: UVM_ERROR @ 1127000: uvm_test_top.env.a2o_sb [A2O_SB] bresp 2, expected 0 (bad size 0, OBI err 0)
+M16_wfifo_two_deep: KILLED
+    oab_a2o_stream_test PASS
+    oab_a2o_stream_pair_test FAIL: UVM_ERROR @ 6987000: uvm_test_top [STREAM] AW + W together: 512 words took 682 cycles, limit 530
+M17_one_side_first: KILLED
+    oab_a2o_stream_test FAIL: [10507000] %Error: axi4_to_obi.sv:515: Assertion failed in tb_oab.i_a2o.a_alternate: axi4_to_obi: same direction twice while the other one waits
+M18_newer_first: KILLED
+    oab_a2o_incr_test FAIL: [167000] %Error: axi4_to_obi.sv:493: Assertion failed in tb_oab.i_a2o.a_wlast: axi4_to_obi: wlast does not match awlen
+    oab_a2o_stream_pair_test FAIL: UVM_ERROR @ 177000: uvm_test_top.env.a2o_sb [A2O_SB] AXI burst completed before all its OBI beats were seen
 F1_half_overtakes: KILLED
     tb_rx_fifo                 seed=1   FAIL
     ERROR @232616000 dout 2cb43ed92, expected 3e5191b24
@@ -39,5 +55,11 @@ F2_queue_room: KILLED
 F3_flag_group: KILLED
     tb_rx_fifo                 seed=1   FAIL
     ERROR @112216000 dout 1b784deee, expected 3b784deee
+S1_newer_first: KILLED
+    soc_order_test FAIL: UVM_ERROR @ 5629525000: uvm_test_top.env.sb [SOC_SB] inbound write 1 at the crossbar is 100017c8 <- 2d7d928c/f, the RC sent offset 7c8 <- 4cdeaaab/f
+S2_sram_answers_writes_later: KILLED
+    soc_order_test FAIL: [5629550000] %Error: tb_croc_pcie_soc.sv:124: Assertion failed in tb_croc_pcie_soc.unnamedblk1: [SVA] SRAM did not answer the inbound beat to 100017c8 in the next cycle
+S3_one_write_at_a_time: KILLED
+    soc_perf_test FAIL: UVM_ERROR @ 6346300000: uvm_test_top.env.rc.seqr@@fw_s [PERF] write, SRAM bank idle: 35 MB/s, at least 216 expected
 
-mutants: 15, killed: 15, survived: 0
+mutants: 24, killed: 24, survived: 0

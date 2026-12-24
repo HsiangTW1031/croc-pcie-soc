@@ -1,8 +1,0 @@
-max capacitance
-
-Pin i_user/i_pcie/u_tl/u_rx/_3167_/Y ^ (corner ff)
-max capacitance    0.09
-capacitance        0.10
------------------------
-Slack             -0.00 (VIOLATED)
-

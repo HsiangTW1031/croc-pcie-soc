@@ -2,7 +2,7 @@
 # (scripts/run_cdc.sh, blocks/soc_top/cdc/scripts/cdc_check.py)
 
 == clock domains
-sys      clk_i          25708 flip-flops, 6 SRAM macros
+sys      clk_i          26445 flip-flops, 6 SRAM macros
          of these 83 on i_user.i_pclk_gen.pclk_q_reg: the APB clock clk_apb = clk_i / 6, synchronous to clk_i
 jtag     jtag_tck_i       289 flip-flops (1 on the falling edge), 0 SRAM macros
 ref      ref_clk_i          0 flip-flops, 0 SRAM macros
@@ -89,11 +89,11 @@ buses with a synchronized qualifier:
   6 synchronizers, 4 combinations, at 83 pins: clear sequence and data handshake of dmi_cdc: the clear phases go in lock step, and a channel is isolated on both sides before it is cleared
 
 == resets
-  sys: 8194 flip-flops, from i_rstgen.i_rstgen_bypass.synch_regs_q_3__reg, a 4-stage reset synchronizer
+  sys: 8411 flip-flops, from i_rstgen.i_rstgen_bypass.synch_regs_q_3__reg, a 4-stage reset synchronizer
   jtag: 214 flip-flops, directly from jtag_trst_ni: IEEE 1149.1 test reset: the probe holds TMS at 1 while it releases TRST
   sys: 4 flip-flops, directly from rst_ni: the reset synchronizer itself
   jtag: 75 flip-flops without reset
-  sys: 17510 flip-flops without reset
+  sys: 18030 flip-flops without reset
   registers that can change at the first edge after an unsynchronized reset release: 11
       6  i_croc.i_dmi_jtag.i_dmi_cdc.i_cdc_req.i_cdc_reset_ctrlr.i_cdc_reset_ctrlr_half_a.i_state_transition_cdc_dst.i_sync.reg_q_0__reg ...: first stage of a synchronizer: made for a violated setup or hold time
       2  i_croc.i_dmi_jtag.i_dmi_cdc.i_cdc_req.i_cdc_reset_ctrlr.i_cdc_reset_ctrlr_half_a.i_state_transition_cdc_src.state_q_0__reg ...: one bit; if it is late, the sender starts to wait for the acknowledge one TCK cycle later; the first clear phase is on the wires already, request and phase reset to it

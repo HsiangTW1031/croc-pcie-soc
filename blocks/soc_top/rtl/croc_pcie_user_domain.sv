@@ -300,7 +300,7 @@ module croc_pcie_user_domain import croc_pkg::*; import pcie_soc_pkg::*; #(
     .obi_req_t  ( mgr_obi_req_t ),
     .obi_rsp_t  ( mgr_obi_rsp_t ),
     .AxiIdWidth ( PcieMAxiIdW   ),
-    .MaxTrans   ( 2             )
+    .MaxTrans   ( 4             )    // one word per cycle with SRAM
   ) i_axi4_to_obi (
     .clk_i,
     .rst_ni,
@@ -341,8 +341,14 @@ module croc_pcie_user_domain import croc_pkg::*; import pcie_soc_pkg::*; #(
     .OB_RBUF_DW      ( 256          ),
     .OB_RSEG_MAX     ( 2            ),
     .OB_AR_DEPTH     ( 2            ),
-    .IB_RD_MAX       ( 2            ),
-    .IB_WR_MAX       ( 1            )
+    // One word per cycle needs as many transactions in flight as the round
+    // trip through axi4_to_obi has cycles (7). More than one write in flight
+    // keeps the order of posted writes only if the slaves behind M_AXI keep
+    // it: here all of them are behind one OBI port, axi4_to_obi writes in AW
+    // order, and all SRAM banks answer in the next cycle (else the crossbar's
+    // demux holds the beat to another subordinate back).
+    .IB_RD_MAX       ( 8            ),
+    .IB_WR_MAX       ( 8            )
   ) i_pcie (
     .clk           ( clk_i                  ),
     .rst_n         ( rst_ni                 ),

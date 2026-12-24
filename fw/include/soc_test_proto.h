@@ -46,7 +46,7 @@ static inline uint32_t host_init_val(uint64_t byte_addr) {
 #define STEP_IB_READY      0x00000001u   // firmware set up, RC may write BAR0
 #define STEP_COPY_DONE     0x00000002u   // BAR0 block copied to HOST_COPY_AREA
 #define STEP_IB_ERR_READY  0x00000003u   // IB_BASE points at an error target: RC sends
-                                         //   one MWr + one MRd to BAR0_ERR_OFF
+                                         //   MWr(s) and one MRd to BAR0_ERR_OFF
 #define STEP_IB_RESTORED   0x00000004u   // IB_BASE restored
 #define STEP_PASS          0x00000005u   // firmware checks passed (main returns 0)
 #define STEP_FAIL          0xFA110000u   // | check number; MBOX_ARG holds a detail

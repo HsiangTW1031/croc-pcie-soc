@@ -145,6 +145,33 @@ class soc_ib_single_dw_test extends soc_base_test;
   endfunction
 endclass
 
+// Inbound bandwidth: streams of 128-byte writes and reads on a fast link.
+class soc_perf_test extends soc_fast_link_test;
+  `uvm_component_utils(soc_perf_test)
+  function new(string name, uvm_component parent); super.new(name, parent); endfunction
+  function void build_phase(uvm_phase phase);
+    set_type_override_by_type(soc_rc_fw_seq::get_type(), soc_rc_perf_seq::get_type());
+    super.build_phase(phase);
+  endfunction
+  function void configure();
+    super.configure();
+    cfg.min_wr_mbps        = 216;     // payload rate of a Gen1 x1 link, 128-byte TLPs
+    cfg.min_wr_mbps_shared = 190;
+    cfg.min_rd_mbps        = 98;
+    cfg.min_rd_mbps_shared = 90;
+  endfunction
+endclass
+
+// Order of reads and writes with several posted writes on their way.
+class soc_order_test extends soc_fast_link_test;
+  `uvm_component_utils(soc_order_test)
+  function new(string name, uvm_component parent); super.new(name, parent); endfunction
+  function void build_phase(uvm_phase phase);
+    set_type_override_by_type(soc_rc_fw_seq::get_type(), soc_rc_order_seq::get_type());
+    super.build_phase(phase);
+  endfunction
+endclass
+
 // All RC knobs drawn from the seed.
 class soc_rand_test extends soc_base_test;
   `uvm_component_utils(soc_rand_test)

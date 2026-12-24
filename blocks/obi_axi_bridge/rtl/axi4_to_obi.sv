@@ -3,12 +3,7 @@
 //
 // axi4_to_obi -- AXI4 subordinate port in, OBI manager port out.
 //
-// One AXI burst at a time, write or read; when both an AW and an AR wait,
-// the direction alternates. Restriction that follows: once an AW is taken,
-// no AR is taken until all its W beats have arrived, so a manager must be
-// able to send the W data of an accepted AW without waiting for read data
-// (the PCIe endpoint's M_AXI takes its write data from the received TLP).
-// Each beat of the burst becomes one OBI transaction on the word that holds
+// Each beat of an AXI burst becomes one OBI transaction on the word that holds
 // it:
 //   burst   FIXED, INCR and WRAP (len 1, 3, 7, 15) are supported
 //   size    1, 2 or 4 bytes (up to the bus width); a larger size is
@@ -21,18 +16,37 @@
 //   lock    exclusive accesses are not supported: they are done as normal
 //           ones and answered OKAY (AXI4: OKAY to an exclusive = failed)
 //
-// OBI requests are pipelined, one beat per cycle, up to MaxTrans outstanding.
-// They leave through a two-entry queue, and a beat is issued when the queue
-// has room at the start of the cycle. gnt therefore only moves the queue: it
-// comes from the arbiter of a crossbar, late in the cycle, and must not reach
-// the address counter and the beat logic behind it. The OBI port has no
-// rready (UseRReady = 0, as in Croc), so a read beat is issued only if the
-// read data FIFO has room for its response -- the R channel can then stall
-// without loss.
+//   AW FIFO --+                                    +-- B FIFO --> B
+//   AR FIFO --+--> burst --> request queue --> OBI |
+//   W  FIFO ------ (one beat per cycle)      rsp --+-- R FIFO --> R
+//                    \--> in-flight queue ---------^
 //
-// Timing. wready comes from registers (a two-beat W FIFO); awready / arready
-// are the arbitration of awvalid / arvalid in the idle state. The OBI
-// a-channel comes from registers (stable until gnt, as OBI requires).
+// Bursts go through a pipeline: the next one is loaded in the cycle the last
+// beat of the current one leaves, and it does not wait for responses. A
+// stream of single-beat writes or reads therefore moves one word per cycle,
+// as fast as one long burst. The PCIe endpoint's M_AXI sends such streams.
+//
+// Order. Writes reach OBI in AW order and reads in AR order. When both a
+// write and a read wait, the direction alternates; AXI gives no order between
+// the two, and a B is sent only after OBI has answered the write. Once a
+// write burst is loaded, no read is started until all its beats have left; no
+// other burst is started either while a loaded write waits for room in the B
+// FIFO or a loaded read for room in the R FIFO. So a manager must send its W
+// data, take B and take R without waiting for the other direction. The PCIe
+// endpoint does (W data from the received TLP, bready = 1, R waits for no write).
+//
+// At most MaxTrans beats are on their way (request queue plus OBI). OBI
+// responses cannot be stalled (UseRReady = 0, as in Croc), so a beat is
+// issued only if its response is sure to find room: beats in flight plus
+// entries of the B FIFO (writes) or of the R FIFO (reads) stay within
+// MaxTrans. With a subordinate that answers in the next cycle, MaxTrans = 4
+// is what one word per cycle needs.
+//
+// Timing. Every ready and every OBI a-channel signal comes from registers.
+// OBI requests leave through a two-entry queue, and a beat is issued when the
+// queue has room at the start of the cycle: gnt, which comes from the arbiter
+// of a crossbar late in the cycle, only moves the queue and does not reach
+// the address counter and the beat logic behind it.
 module axi4_to_obi #(
   parameter obi_pkg::obi_cfg_t ObiCfg     = obi_pkg::ObiDefaultConfig,
   parameter type               obi_req_t  = logic,
@@ -146,70 +160,79 @@ module axi4_to_obi #(
   endfunction
 
   // ---------------------------------------------------------------------------
-  // Burst state
+  // AW and AR FIFOs
   // ---------------------------------------------------------------------------
-  typedef enum logic [1:0] { Idle, Write, Read, WrResp } state_e;
-  state_e state_q;
+  typedef struct packed {
+    logic [AxiIdWidth-1:0] id;
+    logic [AW-1:0]         addr;
+    logic [7:0]            len;
+    logic [2:0]            size;
+    logic [1:0]            burst;
+  } burst_t;
+  burst_t awf_in, awf_out, arf_in, arf_out;
+  logic   awf_full, awf_empty, awf_pop, arf_full, arf_empty, arf_pop;
 
-  logic [AxiIdWidth-1:0] id_q;
-  logic [AW-1:0]         addr_q;         // address of the next beat to issue
-  logic [7:0]            len_q;
-  logic [2:0]            size_q;
-  logic [1:0]            burst_q;
-  logic                  bad_q;          // size > bus width: SLVERR, no OBI
-  logic [8:0]            issue_left_q;   // beats still to issue
-  logic [8:0]            rsp_left_q;     // beats whose response is still due
-  logic [8:0]            w_left_q;       // W beats still to accept
-  logic                  wr_err_q;       // some write beat had OBI err
-  logic                  prio_rd_q;      // next arbitration favours reads
+  assign awf_in = '{id: s_axi_awid, addr: s_axi_awaddr, len: s_axi_awlen,
+                    size: s_axi_awsize, burst: s_axi_awburst};
+  assign arf_in = '{id: s_axi_arid, addr: s_axi_araddr, len: s_axi_arlen,
+                    size: s_axi_arsize, burst: s_axi_arburst};
+  assign s_axi_awready = !awf_full;
+  assign s_axi_arready = !arf_full;
 
-  // AW / AR are accepted only in Idle. When both wait, the direction that
-  // did not go last goes first. (ready depends on valid here, which AXI4
-  // allows; valid never depends on ready.)
-  logic aw_take, ar_take;
-  always_comb begin
-    aw_take = 1'b0;
-    ar_take = 1'b0;
-    if (state_q == Idle) begin
-      if (s_axi_awvalid && s_axi_arvalid) begin
-        ar_take =  prio_rd_q;
-        aw_take = !prio_rd_q;
-      end else begin
-        aw_take = s_axi_awvalid;
-        ar_take = s_axi_arvalid;
-      end
-    end
-  end
-  assign s_axi_awready = aw_take;
-  assign s_axi_arready = ar_take;
+  oab_fifo #(
+    .DEPTH ( 2       ),
+    .dtype ( burst_t )
+  ) i_aw_fifo (
+    .clk_i,
+    .rst_ni,
+    .push_i  ( s_axi_awvalid && s_axi_awready ),
+    .data_i  ( awf_in    ),
+    .pop_i   ( awf_pop   ),
+    .data_o  ( awf_out   ),
+    .full_o  ( awf_full  ),
+    .empty_o ( awf_empty ),
+    .count_o (           )
+  );
 
-  logic bad_size_aw, bad_size_ar;
-  assign bad_size_aw = (s_axi_awsize > 3'(LaneW));
-  assign bad_size_ar = (s_axi_arsize > 3'(LaneW));
+  oab_fifo #(
+    .DEPTH ( 2       ),
+    .dtype ( burst_t )
+  ) i_ar_fifo (
+    .clk_i,
+    .rst_ni,
+    .push_i  ( s_axi_arvalid && s_axi_arready ),
+    .data_i  ( arf_in    ),
+    .pop_i   ( arf_pop   ),
+    .data_o  ( arf_out   ),
+    .full_o  ( arf_full  ),
+    .empty_o ( arf_empty ),
+    .count_o (           )
+  );
 
   // ---------------------------------------------------------------------------
-  // Write data FIFO (two beats: wready comes from a register and W can
-  // stream one beat per cycle)
+  // Write data FIFO. W beats are taken as they come, also before their AW.
+  // Four entries: a beat taken together with its AW waits here for two cycles
+  // (AW FIFO, burst load), and with a full flag from registers a two-entry
+  // FIFO would then stall every fourth cycle.
   // ---------------------------------------------------------------------------
   typedef struct packed {
     logic [DW-1:0] data;
     logic [NB-1:0] strb;
+    logic          last;       // for the assertion only
   } wbeat_t;
   wbeat_t wf_in, wf_out;
-  logic   wf_push, wf_pop, wf_full, wf_empty;
+  logic   wf_pop, wf_full, wf_empty;
 
-  assign s_axi_wready = (state_q == Write) && !wf_full && (w_left_q != '0);
-  assign wf_push      = s_axi_wvalid && s_axi_wready;
-  assign wf_in.data   = s_axi_wdata;
-  assign wf_in.strb   = s_axi_wstrb;
+  assign s_axi_wready = !wf_full;
+  assign wf_in        = '{data: s_axi_wdata, strb: s_axi_wstrb, last: s_axi_wlast};
 
   oab_fifo #(
-    .DEPTH ( 2       ),
+    .DEPTH ( 4       ),
     .dtype ( wbeat_t )
   ) i_wdata_fifo (
     .clk_i,
     .rst_ni,
-    .push_i  ( wf_push  ),
+    .push_i  ( s_axi_wvalid && s_axi_wready ),
     .data_i  ( wf_in    ),
     .pop_i   ( wf_pop   ),
     .data_o  ( wf_out   ),
@@ -219,20 +242,34 @@ module axi4_to_obi #(
   );
 
   // ---------------------------------------------------------------------------
-  // Read data FIFO (R channel)
+  // Current burst
   // ---------------------------------------------------------------------------
-  typedef struct packed {
-    logic [AxiIdWidth-1:0] id;
-    logic [DW-1:0]         data;
-    logic [1:0]            resp;
-    logic                  last;
-  } rbeat_t;
-  rbeat_t rf_in, rf_out;
-  logic   rf_push, rf_pop, rf_empty;
-  logic [$clog2(MaxTrans+1)-1:0] rf_count;
+  logic                  cur_v_q;
+  logic                  cur_we_q;
+  logic                  cur_bad_q;      // size > bus width: SLVERR, no OBI
+  logic [AxiIdWidth-1:0] cur_id_q;
+  logic [AW-1:0]         cur_addr_q;     // address of the next beat
+  logic [7:0]            cur_len_q;
+  logic [2:0]            cur_size_q;
+  logic [1:0]            cur_burst_q;
+  logic [7:0]            cur_left_q;     // beats after the next one
+  logic                  prio_rd_q;      // next arbitration favours reads
+
+  logic   beat;                          // the next beat leaves this cycle
+  logic   beat_last;
+  logic   load;
+  burst_t load_burst;
+
+  assign beat_last = (cur_left_q == '0);
+  assign load      = !cur_v_q || (beat && beat_last);
+
+  // When both directions wait, the one that did not go last goes first.
+  assign arf_pop    = load && !arf_empty && (awf_empty ||  prio_rd_q);
+  assign awf_pop    = load && !awf_empty && (arf_empty || !prio_rd_q);
+  assign load_burst = arf_pop ? arf_out : awf_out;
 
   // ---------------------------------------------------------------------------
-  // OBI request queue
+  // Queues of the beats issued and of the responses
   // ---------------------------------------------------------------------------
   typedef struct packed {
     logic [AW-1:0] addr;
@@ -240,34 +277,62 @@ module axi4_to_obi #(
     logic [NB-1:0] be;
     logic [DW-1:0] wdata;
   } req_t;
-  req_t            rq_in, rq_out;
+  typedef struct packed {
+    logic                  we;
+    logic [AxiIdWidth-1:0] id;
+    logic                  last;
+  } meta_t;
+  typedef struct packed {
+    logic [AxiIdWidth-1:0] id;
+    logic                  err;
+  } bresp_t;
+  typedef struct packed {
+    logic [AxiIdWidth-1:0] id;
+    logic [DW-1:0]         data;
+    logic                  err;
+    logic                  last;
+  } rbeat_t;
+
+  req_t            rq_in, rq_out;        // OBI requests waiting for gnt
   logic            rq_full, rq_empty;
   logic [1:0]      rq_count;
-  logic [CntW-1:0] obi_out_q;        // OBI requests granted, response not back
+  meta_t           cur_meta, mf_out;     // beats in flight: request queue + OBI
+  logic            mf_empty;
+  logic [CntW-1:0] mf_count;
+  bresp_t          bf_in, bf_out;
+  logic            bf_push, bf_empty;
+  logic [CntW-1:0] bf_count;
+  rbeat_t          rf_in, rf_out;
+  logic            rf_push, rf_empty;
+  logic [CntW-1:0] rf_count;
 
   logic obi_gnt, obi_rvalid;
   assign obi_gnt    = !rq_empty && obi_rsp_i.gnt;
   assign obi_rvalid = obi_rsp_i.rvalid;
 
-  // In flight = in the request queue (granted this cycle or not) plus
-  // granted and not yet answered. For reads also count the beats waiting in
-  // the read data FIFO: OBI responses cannot be stalled, so a read is issued
-  // only when its response is sure to find room.
-  logic [CntW+1:0] wr_inflight, rd_reserved;
-  assign wr_inflight = (CntW+2)'(obi_out_q) + (CntW+2)'(rq_count);
-  assign rd_reserved = wr_inflight + (CntW+2)'(rf_count);
+  // ---------------------------------------------------------------------------
+  // Issue a beat
+  // ---------------------------------------------------------------------------
+  // Room for the response: see the header.
+  logic wr_room, rd_room;
+  assign wr_room = ((CntW+1)'(mf_count) + (CntW+1)'(bf_count)) < (CntW+1)'(MaxTrans);
+  assign rd_room = ((CntW+1)'(mf_count) + (CntW+1)'(rf_count)) < (CntW+1)'(MaxTrans);
 
-  logic issue_wr, issue_rd, issue;
-  assign issue_wr = (state_q == Write) && !bad_q && !wf_empty && (issue_left_q != '0)
-                 && !rq_full && (wr_inflight < (CntW+2)'(MaxTrans));
-  assign issue_rd = (state_q == Read)  && !bad_q && (issue_left_q != '0)
-                 && !rq_full && (rd_reserved < (CntW+2)'(MaxTrans));
-  assign issue    = issue_wr || issue_rd;
+  logic beat_ok, issue, bad_done;
+  assign beat_ok  = cur_v_q && (cur_we_q ? (!wf_empty && wr_room) : rd_room);
+  assign issue    = beat_ok && !cur_bad_q && !rq_full;
+  // A beat that is too wide never reaches OBI. It completes at once, when no
+  // beat is in flight: the responses stay in order, and no OBI response can
+  // come in the same cycle.
+  assign bad_done = beat_ok &&  cur_bad_q && mf_empty;
+  assign beat     = issue || bad_done;
+  assign wf_pop   = beat && cur_we_q;
 
-  assign rq_in.addr  = {addr_q[AW-1:LaneW], {LaneW{1'b0}}};
-  assign rq_in.we    = issue_wr;
-  assign rq_in.be    = issue_wr ? wf_out.strb : size_lanes(addr_q[LaneW-1:0], size_q);
-  assign rq_in.wdata = issue_wr ? wf_out.data : '0;
+  assign cur_meta    = '{we: cur_we_q, id: cur_id_q, last: beat_last};
+  assign rq_in.addr  = {cur_addr_q[AW-1:LaneW], {LaneW{1'b0}}};
+  assign rq_in.we    = cur_we_q;
+  assign rq_in.be    = cur_we_q ? wf_out.strb : size_lanes(cur_addr_q[LaneW-1:0], cur_size_q);
+  assign rq_in.wdata = cur_we_q ? wf_out.data : '0;
 
   oab_fifo #(
     .DEPTH ( 2     ),
@@ -284,106 +349,94 @@ module axi4_to_obi #(
     .count_o ( rq_count )
   );
 
-  // Bad-size bursts never reach OBI: write beats are dropped as they come,
-  // read beats are pushed as SLVERR while the FIFO has room.
-  logic bad_wr_drop, bad_rd_push;
-  assign bad_wr_drop = (state_q == Write) && bad_q && !wf_empty;
-  assign bad_rd_push = (state_q == Read)  && bad_q && (issue_left_q != '0)
-                    && (rf_count < ($clog2(MaxTrans+1))'(MaxTrans));
+  oab_fifo #(
+    .DEPTH ( MaxTrans ),
+    .dtype ( meta_t   )
+  ) i_inflight_queue (
+    .clk_i,
+    .rst_ni,
+    .push_i  ( issue      ),
+    .data_i  ( cur_meta   ),
+    .pop_i   ( obi_rvalid ),
+    .data_o  ( mf_out     ),
+    .full_o  (            ),
+    .empty_o ( mf_empty   ),
+    .count_o ( mf_count   )
+  );
 
-  assign wf_pop = issue_wr || bad_wr_drop;
-
-  // ---------------------------------------------------------------------------
-  // Sequential logic
-  // ---------------------------------------------------------------------------
   always_ff @(posedge clk_i or negedge rst_ni) begin
     if (!rst_ni) begin
-      state_q      <= Idle;
-      id_q         <= '0;
-      addr_q       <= '0;
-      len_q        <= '0;
-      size_q       <= '0;
-      burst_q      <= '0;
-      bad_q        <= 1'b0;
-      issue_left_q <= '0;
-      rsp_left_q   <= '0;
-      w_left_q     <= '0;
-      wr_err_q     <= 1'b0;
-      prio_rd_q    <= 1'b0;
-      obi_out_q    <= '0;
-    end else begin
-      // ---- accept a burst ---------------------------------------------------
-      if (aw_take) begin
-        id_q         <= s_axi_awid;
-        addr_q       <= s_axi_awaddr;
-        len_q        <= s_axi_awlen;
-        size_q       <= s_axi_awsize;
-        burst_q      <= s_axi_awburst;
-        bad_q        <= bad_size_aw;
-        issue_left_q <= 9'(s_axi_awlen) + 9'd1;
-        rsp_left_q   <= 9'(s_axi_awlen) + 9'd1;
-        w_left_q     <= 9'(s_axi_awlen) + 9'd1;
-        wr_err_q     <= 1'b0;
-        prio_rd_q    <= 1'b1;
-        state_q      <= Write;
+      cur_v_q     <= 1'b0;
+      cur_we_q    <= 1'b0;
+      cur_bad_q   <= 1'b0;
+      cur_id_q    <= '0;
+      cur_addr_q  <= '0;
+      cur_len_q   <= '0;
+      cur_size_q  <= '0;
+      cur_burst_q <= '0;
+      cur_left_q  <= '0;
+      prio_rd_q   <= 1'b0;
+    end else if (load) begin
+      cur_v_q <= awf_pop || arf_pop;
+      if (awf_pop || arf_pop) begin
+        cur_we_q    <= awf_pop;
+        cur_bad_q   <= (load_burst.size > 3'(LaneW));
+        cur_id_q    <= load_burst.id;
+        cur_addr_q  <= load_burst.addr;
+        cur_len_q   <= load_burst.len;
+        cur_size_q  <= load_burst.size;
+        cur_burst_q <= load_burst.burst;
+        cur_left_q  <= load_burst.len;
+        prio_rd_q   <= awf_pop;
       end
-      if (ar_take) begin
-        id_q         <= s_axi_arid;
-        addr_q       <= s_axi_araddr;
-        len_q        <= s_axi_arlen;
-        size_q       <= s_axi_arsize;
-        burst_q      <= s_axi_arburst;
-        bad_q        <= bad_size_ar;
-        issue_left_q <= 9'(s_axi_arlen) + 9'd1;
-        rsp_left_q   <= 9'(s_axi_arlen) + 9'd1;
-        prio_rd_q    <= 1'b0;
-        state_q      <= Read;
-      end
-
-      if (wf_push) w_left_q <= w_left_q - 1'b1;
-
-      // ---- beat put into the request queue --------------------------------
-      if (issue) begin
-        addr_q       <= next_addr(addr_q, size_q, len_q, burst_q);
-        issue_left_q <= issue_left_q - 1'b1;
-      end
-
-      case ({obi_gnt, obi_rvalid})
-        2'b10:   obi_out_q <= obi_out_q + 1'b1;
-        2'b01:   obi_out_q <= obi_out_q - 1'b1;
-        default: ;
-      endcase
-
-      // ---- beats completed --------------------------------------------------
-      // A beat completes with its OBI response, or, in a bad-size burst, when
-      // it is dropped (write) or pushed as SLVERR (read).
-      if (bad_wr_drop || bad_rd_push) begin
-        issue_left_q <= issue_left_q - 1'b1;
-      end
-      if ((obi_rvalid && !bad_q) || bad_wr_drop || bad_rd_push) begin
-        rsp_left_q <= rsp_left_q - 1'b1;
-        if (state_q == Write && (bad_wr_drop || obi_rsp_i.r.err)) wr_err_q <= 1'b1;
-        if (rsp_left_q == 9'd1) state_q <= (state_q == Write) ? WrResp : Idle;
-      end
-
-      // ---- write response ---------------------------------------------------
-      if (state_q == WrResp && s_axi_bready) begin
-        state_q <= Idle;
-      end
+    end else if (beat) begin
+      cur_addr_q <= next_addr(cur_addr_q, cur_size_q, cur_len_q, cur_burst_q);
+      cur_left_q <= cur_left_q - 1'b1;
     end
   end
 
   // ---------------------------------------------------------------------------
-  // R channel
+  // A beat completes: with its OBI response, or at once if it is too wide
   // ---------------------------------------------------------------------------
-  // Beats of a finished read burst may still drain while the next burst
-  // runs, so the ID travels with each beat.
-  assign rf_push    = (state_q == Read) && ((obi_rvalid && !bad_q) || bad_rd_push);
-  assign rf_in.id   = id_q;
-  assign rf_in.data = bad_q ? '0 : obi_rsp_i.r.rdata;
-  assign rf_in.resp = (bad_q || obi_rsp_i.r.err) ? RespSlverr : RespOkay;
-  assign rf_in.last = (rsp_left_q == 9'd1);
-  assign rf_pop     = s_axi_rvalid && s_axi_rready;
+  logic  done, done_err;
+  meta_t done_meta;
+  logic  wr_err_q;                       // an earlier beat of this write failed
+
+  assign done      = obi_rvalid || bad_done;
+  assign done_meta = bad_done ? cur_meta : mf_out;
+  assign done_err  = bad_done || obi_rsp_i.r.err;
+
+  always_ff @(posedge clk_i or negedge rst_ni) begin
+    if (!rst_ni) begin
+      wr_err_q <= 1'b0;
+    end else if (done && done_meta.we) begin
+      wr_err_q <= !done_meta.last && (wr_err_q || done_err);
+    end
+  end
+
+  assign bf_push = done && done_meta.we && done_meta.last;
+  assign bf_in   = '{id: done_meta.id, err: wr_err_q || done_err};
+  assign rf_push = done && !done_meta.we;
+  assign rf_in   = '{id: done_meta.id, data: bad_done ? '0 : obi_rsp_i.r.rdata,
+                     err: done_err, last: done_meta.last};
+
+  // ---------------------------------------------------------------------------
+  // B and R channels
+  // ---------------------------------------------------------------------------
+  oab_fifo #(
+    .DEPTH ( MaxTrans ),
+    .dtype ( bresp_t  )
+  ) i_bresp_fifo (
+    .clk_i,
+    .rst_ni,
+    .push_i  ( bf_push  ),
+    .data_i  ( bf_in    ),
+    .pop_i   ( s_axi_bvalid && s_axi_bready ),
+    .data_o  ( bf_out   ),
+    .full_o  (          ),
+    .empty_o ( bf_empty ),
+    .count_o ( bf_count )
+  );
 
   oab_fifo #(
     .DEPTH ( MaxTrans ),
@@ -393,25 +446,22 @@ module axi4_to_obi #(
     .rst_ni,
     .push_i  ( rf_push  ),
     .data_i  ( rf_in    ),
-    .pop_i   ( rf_pop   ),
+    .pop_i   ( s_axi_rvalid && s_axi_rready ),
     .data_o  ( rf_out   ),
     .full_o  (          ),
     .empty_o ( rf_empty ),
     .count_o ( rf_count )
   );
 
+  assign s_axi_bvalid = !bf_empty;
+  assign s_axi_bid    = bf_out.id;
+  assign s_axi_bresp  = bf_out.err ? RespSlverr : RespOkay;
+
   assign s_axi_rvalid = !rf_empty;
   assign s_axi_rid    = rf_out.id;
   assign s_axi_rdata  = rf_out.data;
-  assign s_axi_rresp  = rf_out.resp;
+  assign s_axi_rresp  = rf_out.err ? RespSlverr : RespOkay;
   assign s_axi_rlast  = rf_out.last;
-
-  // ---------------------------------------------------------------------------
-  // B channel
-  // ---------------------------------------------------------------------------
-  assign s_axi_bvalid = (state_q == WrResp);
-  assign s_axi_bid    = id_q;
-  assign s_axi_bresp  = wr_err_q ? RespSlverr : RespOkay;
 
   // ---------------------------------------------------------------------------
   // OBI request
@@ -430,7 +480,7 @@ module axi4_to_obi #(
   logic unused;
   assign unused = ^{s_axi_awlock, s_axi_awcache, s_axi_awprot, s_axi_awqos,
                     s_axi_arlock, s_axi_arcache, s_axi_arprot, s_axi_arqos,
-                    s_axi_wlast, obi_rsp_i.r.rid};
+                    wf_out.last, rq_count, obi_rsp_i.r.rid};
 
   // ---------------------------------------------------------------------------
   // Assertions (simulation only)
@@ -439,32 +489,42 @@ module axi4_to_obi #(
 `ifndef OAB_NO_ASSERT
   // The manager sends exactly len + 1 W beats, wlast on the last one only.
   a_wlast : assert property (@(posedge clk_i) disable iff (!rst_ni)
-    (s_axi_wvalid && s_axi_wready) |-> (s_axi_wlast == (w_left_q == 9'd1)))
+    wf_pop |-> (wf_out.last == beat_last))
     else $error("axi4_to_obi: wlast does not match awlen");
   // OBI: a pending request stays stable until granted.
   a_obi_stable : assert property (@(posedge clk_i) disable iff (!rst_ni)
     (obi_req_o.req && !obi_rsp_i.gnt) |=> (obi_req_o.req && $stable(obi_req_o.a)))
     else $error("axi4_to_obi: OBI request changed before gnt");
-  // No OBI response without an outstanding request.
+  // No OBI response without a granted request.
   a_obi_rsp : assert property (@(posedge clk_i) disable iff (!rst_ni)
-    obi_rvalid |-> (obi_out_q != '0))
+    obi_rvalid |-> (mf_count > CntW'(rq_count)))
     else $error("axi4_to_obi: OBI rvalid without an outstanding request");
-  // The read data FIFO never overflows (OBI responses cannot be stalled).
+  // Responses always find room (OBI responses cannot be stalled).
   a_rf_room : assert property (@(posedge clk_i) disable iff (!rst_ni)
-    rf_push |-> (rf_count < ($clog2(MaxTrans+1))'(MaxTrans)))
+    rf_push |-> (rf_count < CntW'(MaxTrans)))
     else $error("axi4_to_obi: read data FIFO overflow");
-  // A write burst never completes before all its W beats were taken.
-  a_w_done : assert property (@(posedge clk_i) disable iff (!rst_ni)
-    (state_q == WrResp) |-> (w_left_q == '0 && wf_empty))
-    else $error("axi4_to_obi: write response before every W beat");
+  a_bf_room : assert property (@(posedge clk_i) disable iff (!rst_ni)
+    bf_push |-> (bf_count < CntW'(MaxTrans)))
+    else $error("axi4_to_obi: write response FIFO overflow");
+  a_mf_room : assert property (@(posedge clk_i) disable iff (!rst_ni)
+    issue |-> (mf_count < CntW'(MaxTrans)))
+    else $error("axi4_to_obi: in-flight queue overflow");
+  // When both directions wait, they alternate: none is starved.
+  a_alternate : assert property (@(posedge clk_i) disable iff (!rst_ni)
+    (load && !awf_empty && !arf_empty) |-> (cur_we_q ? arf_pop : awf_pop))
+    else $error("axi4_to_obi: same direction twice while the other one waits");
+  // One beat completes per cycle, whatever its kind.
+  a_one_done : assert property (@(posedge clk_i) disable iff (!rst_ni)
+    !(bad_done && obi_rvalid))
+    else $error("axi4_to_obi: OBI response while a too wide beat completes");
   // WRAP bursts must have len 1, 3, 7 or 15 and an aligned start (A3.4.1).
   a_wrap_len : assert property (@(posedge clk_i) disable iff (!rst_ni)
-    (aw_take && s_axi_awburst == BurstWrap) |->
+    (s_axi_awvalid && s_axi_awready && s_axi_awburst == BurstWrap) |->
       (s_axi_awlen inside {8'd1, 8'd3, 8'd7, 8'd15}) &&
       ((s_axi_awaddr & ((AW'(1) << s_axi_awsize) - 1'b1)) == '0))
     else $error("axi4_to_obi: illegal WRAP write burst");
   a_wrap_len_rd : assert property (@(posedge clk_i) disable iff (!rst_ni)
-    (ar_take && s_axi_arburst == BurstWrap) |->
+    (s_axi_arvalid && s_axi_arready && s_axi_arburst == BurstWrap) |->
       (s_axi_arlen inside {8'd1, 8'd3, 8'd7, 8'd15}) &&
       ((s_axi_araddr & ((AW'(1) << s_axi_arsize) - 1'b1)) == '0))
     else $error("axi4_to_obi: illegal WRAP read burst");

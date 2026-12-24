@@ -42,6 +42,9 @@ foreach f [concat $libs_tt $libs_ff] { read_liberty $f }
 
 proc stage {msg} { utl::report "==== $msg ([clock format [clock seconds] -format %T])" }
 file mkdir work
+# Slew and capacitance are repaired to this much below their limits (percent),
+# because the legalization that follows moves cells and makes nets longer.
+set drv_margin 20
 # PLACED_FROM=cts: resume from the checkpoint written after clock tree
 # synthesis (work/croc_pcie_soc_cts.odb), to try timing repair settings
 set from_cts [expr {[info exists ::env(PLACED_FROM)] && $::env(PLACED_FROM) eq "cts"}]
@@ -148,13 +151,18 @@ stage "global placement"
 if {$timing_driven} { global_placement -timing_driven -density 0.65 } else { global_placement -density 0.65 }
 estimate_parasitics -placement
 stage "repair design"
-repair_design
+repair_design -slew_margin $drv_margin -cap_margin $drv_margin
 detailed_placement
 
 # ---- clock tree ----
 stage "clock tree synthesis"
 clock_tree_synthesis -buf_list {BUFX24 BUFX16 BUFX12 BUFX8} -root_buf BUFX24 -sink_clustering_enable -repair_clock_nets
 set_propagated_clock [all_clocks]
+# The tree starts in the middle of its registers, more than 1 mm from the TCK
+# pin: a buffer at the pin drives that wire, not the pin.
+set pin [[[ord::get_db_block] findBTerm jtag_tck_i] getBBox]
+insert_buffer -buffer_cell BUFX8 -net jtag_tck_i -buffer_name tck_pin_buf \
+  -location [list [ord::dbu_to_microns [$pin xMin]] [ord::dbu_to_microns [$pin yMin]]]
 detailed_placement
 estimate_parasitics -placement
 write_db work/croc_pcie_soc_cts.odb
@@ -169,7 +177,7 @@ write_reports cts "after CTS, before timing repair"
 # ---- timing repair ----
 stage "repair timing"
 if {$from_cts} { foreach c {BUFX1 DLY*} { set_dont_use $c } ; set weak_cells {BUFX1 DLY*} }
-repair_design
+repair_design -slew_margin $drv_margin -cap_margin $drv_margin
 repair_timing -setup -max_passes $setup_passes -repair_tns $repair_tns
 foreach c $weak_cells { unset_dont_use $c }      ;# delay is what a hold fix needs
 repair_timing -hold -hold_margin 0.05

@@ -2,76 +2,102 @@
 # command: scripts/run_regression.sh (make -C blocks/soc_top/dv regress SEEDS="1 2 3 4 5 6 7 8 9 10")
 # PASS = "TEST PASSED", firmware return value 0 (CORESTATUS), no assertion / Verilator error
 
-soc_smoke_test             seed=1   PASS
-soc_backpressure_test      seed=1   PASS
-soc_fast_link_test         seed=1   PASS
-soc_ib_single_dw_test      seed=1   PASS
-soc_rand_test              seed=1   PASS
-soc_smoke_test             seed=2   PASS
-soc_backpressure_test      seed=2   PASS
-soc_fast_link_test         seed=2   PASS
-soc_ib_single_dw_test      seed=2   PASS
-soc_rand_test              seed=2   PASS
-soc_smoke_test             seed=3   PASS
-soc_backpressure_test      seed=3   PASS
-soc_fast_link_test         seed=3   PASS
-soc_ib_single_dw_test      seed=3   PASS
-soc_rand_test              seed=3   PASS
-soc_smoke_test             seed=4   PASS
-soc_backpressure_test      seed=4   PASS
-soc_fast_link_test         seed=4   PASS
-soc_ib_single_dw_test      seed=4   PASS
-soc_rand_test              seed=4   PASS
-soc_smoke_test             seed=5   PASS
-soc_backpressure_test      seed=5   PASS
-soc_fast_link_test         seed=5   PASS
-soc_ib_single_dw_test      seed=5   PASS
-soc_rand_test              seed=5   PASS
-soc_smoke_test             seed=6   PASS
-soc_backpressure_test      seed=6   PASS
-soc_fast_link_test         seed=6   PASS
-soc_ib_single_dw_test      seed=6   PASS
-soc_rand_test              seed=6   PASS
-soc_smoke_test             seed=7   PASS
-soc_backpressure_test      seed=7   PASS
-soc_fast_link_test         seed=7   PASS
-soc_ib_single_dw_test      seed=7   PASS
-soc_rand_test              seed=7   PASS
-soc_smoke_test             seed=8   PASS
-soc_backpressure_test      seed=8   PASS
-soc_fast_link_test         seed=8   PASS
-soc_ib_single_dw_test      seed=8   PASS
-soc_rand_test              seed=8   PASS
-soc_smoke_test             seed=9   PASS
-soc_backpressure_test      seed=9   PASS
-soc_fast_link_test         seed=9   PASS
-soc_ib_single_dw_test      seed=9   PASS
-soc_rand_test              seed=9   PASS
-soc_smoke_test             seed=10  PASS
-soc_backpressure_test      seed=10  PASS
-soc_fast_link_test         seed=10  PASS
-soc_ib_single_dw_test      seed=10  PASS
-soc_rand_test              seed=10  PASS
--> 50 PASS, 0 FAIL
+soc_smoke_test               seed=1   PASS
+soc_backpressure_test        seed=1   PASS
+soc_fast_link_test           seed=1   PASS
+soc_ib_single_dw_test        seed=1   PASS
+soc_perf_test                seed=1   PASS
+soc_order_test               seed=1   PASS
+soc_rand_test                seed=1   PASS
+soc_smoke_test               seed=2   PASS
+soc_backpressure_test        seed=2   PASS
+soc_fast_link_test           seed=2   PASS
+soc_ib_single_dw_test        seed=2   PASS
+soc_perf_test                seed=2   PASS
+soc_order_test               seed=2   PASS
+soc_rand_test                seed=2   PASS
+soc_smoke_test               seed=3   PASS
+soc_backpressure_test        seed=3   PASS
+soc_fast_link_test           seed=3   PASS
+soc_ib_single_dw_test        seed=3   PASS
+soc_perf_test                seed=3   PASS
+soc_order_test               seed=3   PASS
+soc_rand_test                seed=3   PASS
+soc_smoke_test               seed=4   PASS
+soc_backpressure_test        seed=4   PASS
+soc_fast_link_test           seed=4   PASS
+soc_ib_single_dw_test        seed=4   PASS
+soc_perf_test                seed=4   PASS
+soc_order_test               seed=4   PASS
+soc_rand_test                seed=4   PASS
+soc_smoke_test               seed=5   PASS
+soc_backpressure_test        seed=5   PASS
+soc_fast_link_test           seed=5   PASS
+soc_ib_single_dw_test        seed=5   PASS
+soc_perf_test                seed=5   PASS
+soc_order_test               seed=5   PASS
+soc_rand_test                seed=5   PASS
+soc_smoke_test               seed=6   PASS
+soc_backpressure_test        seed=6   PASS
+soc_fast_link_test           seed=6   PASS
+soc_ib_single_dw_test        seed=6   PASS
+soc_perf_test                seed=6   PASS
+soc_order_test               seed=6   PASS
+soc_rand_test                seed=6   PASS
+soc_smoke_test               seed=7   PASS
+soc_backpressure_test        seed=7   PASS
+soc_fast_link_test           seed=7   PASS
+soc_ib_single_dw_test        seed=7   PASS
+soc_perf_test                seed=7   PASS
+soc_order_test               seed=7   PASS
+soc_rand_test                seed=7   PASS
+soc_smoke_test               seed=8   PASS
+soc_backpressure_test        seed=8   PASS
+soc_fast_link_test           seed=8   PASS
+soc_ib_single_dw_test        seed=8   PASS
+soc_perf_test                seed=8   PASS
+soc_order_test               seed=8   PASS
+soc_rand_test                seed=8   PASS
+soc_smoke_test               seed=9   PASS
+soc_backpressure_test        seed=9   PASS
+soc_fast_link_test           seed=9   PASS
+soc_ib_single_dw_test        seed=9   PASS
+soc_perf_test                seed=9   PASS
+soc_order_test               seed=9   PASS
+soc_rand_test                seed=9   PASS
+soc_smoke_test               seed=10  PASS
+soc_backpressure_test        seed=10  PASS
+soc_fast_link_test           seed=10  PASS
+soc_ib_single_dw_test        seed=10  PASS
+soc_perf_test                seed=10  PASS
+soc_order_test               seed=10  PASS
+soc_rand_test                seed=10  PASS
+-> 70 PASS, 0 FAIL
+
+## inbound bandwidth, soc_perf_test: lowest and highest of all seeds, MB/s at 62.5 MHz
+write, SRAM bank idle         222 .. 222  (10 seeds)
+read, SRAM bank idle          103 .. 103  (10 seeds)
+write, CPU polls the bank     205 .. 205  (10 seeds)
+read, CPU polls the bank       98 .. 99  (10 seeds)
 
 ## one run in detail: soc_smoke_test seed 1
 uvm_test_top [TEST] RC: tx_ready 80%, completions 2..40 cycles, split 50% at 64 B, credits PH 32 PD 256 NPH 16 NPD 16 (inf 110000), return 2..20 cycles, BAR0 TLPs <= 32 DW
-@          3164400000 | [UART] pcie_soc_test
-@          5487600000 | [UART] enabled, status 1000307
+@          3182800000 | [UART] pcie_soc_test
+@          5506000000 | [UART] enabled, status 1000307
 uvm_test_top.env.rc.seqr@@fw_s [RC_FW] firmware step 1
 uvm_test_top.env.rc.seqr@@fw_s [RC_FW] firmware step 2
 uvm_test_top.env.rc.seqr@@fw_s [RC_FW] firmware step 3
 uvm_test_top.env.rc.seqr@@fw_s [RC_FW] firmware step 4
 uvm_test_top.env.rc.seqr@@fw_s [RC_FW] firmware step 5
-@          7881200000 | [UART] inbound block ok
-@          9333200000 | [UART] pcie_soc_test 
-@          9339450000 | [CORE] end of code, return value 0x0
+@          7802800000 | [UART] inbound block ok
+@          9254800000 | [UART] pcie_soc_test 
+@          9261150000 | [CORE] end of code, return value 0x0
 uvm_test_top [TEST] firmware returned 0
-uvm_test_top [TEST] BAR0: 21 MWr TLPs (260 DW), 14 MRd TLPs
+uvm_test_top [TEST] BAR0: 21 MWr TLPs (263 DW), 14 MRd TLPs
 uvm_test_top.env.rc.mon [LINK_MON] TLPs RC->DUT: 164   DUT->RC: 493   FC violations: 0
-uvm_test_top.env.sb [SOC_SB] DUT->RC: 344 MWr, 119 MRd (33 through window 1, 64-bit), 30 Cpl | RC->DUT: 45 requests, 119 Cpl | TLP coverage 76.09%
+uvm_test_top.env.sb [SOC_SB] DUT->RC: 344 MWr, 119 MRd (33 through window 1, 64-bit), 30 Cpl | RC->DUT: 45 requests, 119 Cpl | 263 inbound words in order | TLP coverage 76.09%
 uvm_test_top [TEST] *** TEST PASSED ***
 [RC_FW]     5
 [SOC_SB]     1
 [TEST]     4
-- Verilator: $finish at 9ms; walltime 8.629 s; speed 1.082 ms/s
+- Verilator: $finish at 9ms; walltime 11.301 s; speed 819.617 us/s

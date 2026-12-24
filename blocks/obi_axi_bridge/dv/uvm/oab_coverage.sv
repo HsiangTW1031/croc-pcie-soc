@@ -11,9 +11,13 @@
 //   cg_a2o_burst axi4_to_obi: burst type x length x size, unaligned start,
 //                WRAP lengths, response
 //   cg_o2p       obi_to_apb4: direction x pslverr x wait states
-//   cg_a2o_hs    axi4_to_obi, per cycle: AW and AR waiting together, W
-//                before its AW, R / B back-pressure, OBI gnt stall, OBI
+//   cg_a2o_hs    axi4_to_obi, per cycle: AW and AR waiting together, a W beat
+//                taken before its AW, R / B back-pressure, OBI gnt stall, OBI
 //                requests back to back
+//   cg_a2o_pipe  axi4_to_obi, inside: bursts loaded without a gap in all
+//                direction changes, each direction going first when both wait,
+//                beats held for room in the B or R FIFO, a too wide beat
+//                waiting for the beats in flight, every queue full
 
 `uvm_analysis_imp_decl(_cv_o2a_req)
 `uvm_analysis_imp_decl(_cv_o2a_txn)
@@ -29,6 +33,7 @@ class oab_coverage extends uvm_component;
 
   virtual oab_axi_if a2o_axi_vif;     // axi4_to_obi S_AXI port
   virtual oab_obi_if a2o_obi_vif;     // axi4_to_obi OBI port
+  virtual oab_a2o_int_if a2o_int_vif; // states of its pipeline
   oab_obi_monitor    o2a_obi_mon;     // for the outstanding count
 
   // sample values
@@ -102,8 +107,27 @@ class oab_coverage extends uvm_component;
     cp_b2b:    coverpoint obi_b2b    { bins hit = {1}; }
   endgroup
 
+  covergroup cg_a2o_pipe with function sample(bit load, bit we, bit prev_we, bit b2b, bit both,
+                                              bit wr_blocked, bit rd_blocked, bit wide_waits,
+                                              bit rq_full, bit wf_full, bit aw_full, bit ar_full);
+    option.per_instance = 1;
+    // previous direction, this one (1 = write), loaded back to back
+    cp_change: coverpoint {prev_we, we} iff (load && b2b) { bins rd_rd = {0}; bins rd_wr = {1};
+                                                            bins wr_rd = {2}; bins wr_wr = {3}; }
+    cp_wins:   coverpoint we iff (load && both) { bins rd = {0}; bins wr = {1}; }
+    cp_wr_blk: coverpoint wr_blocked { bins hit = {1}; }
+    cp_rd_blk: coverpoint rd_blocked { bins hit = {1}; }
+    cp_wide:   coverpoint wide_waits { bins hit = {1}; }
+    cp_rq:     coverpoint rq_full    { bins hit = {1}; }
+    cp_wf:     coverpoint wf_full    { bins hit = {1}; }
+    cp_aw:     coverpoint aw_full    { bins hit = {1}; }
+    cp_ar:     coverpoint ar_full    { bins hit = {1}; }
+  endgroup
+
   function new(string name, uvm_component parent);
     super.new(name, parent);
+    if (!uvm_config_db #(virtual oab_a2o_int_if)::get(this, "", "a2o_int_vif", a2o_int_vif))
+      `uvm_fatal("CFG", "a2o_int_vif not found")
     o2a_req_imp   = new("o2a_req_imp", this);
     o2a_txn_imp   = new("o2a_txn_imp", this);
     a2o_burst_imp = new("a2o_burst_imp", this);
@@ -113,6 +137,7 @@ class oab_coverage extends uvm_component;
     cg_o2a_req   = new();
     cg_a2o_burst = new();
     cg_a2o_hs    = new();
+    cg_a2o_pipe  = new();
   endfunction
 
   function void write_cv_o2a_req(oab_obi_item t);
@@ -159,14 +184,16 @@ class oab_coverage extends uvm_component;
 
   task run_phase(uvm_phase phase);
     bit prev_obi_hs;
+    int w_ahead = 0;                  // W beats taken minus beats of the AWs taken
     if (a2o_axi_vif == null || a2o_obi_vif == null) return;
     forever begin
       bit aw_ar, w_first, r_bp, b_bp, gstall, b2b, obi_hs;
       @(a2o_axi_vif.mon_cb);
       if (a2o_axi_vif.rst_n !== 1'b1) continue;
       aw_ar   = a2o_axi_vif.mon_cb.awvalid && a2o_axi_vif.mon_cb.arvalid;
-      // a W beat valid while its AW is still waiting
-      w_first = a2o_axi_vif.mon_cb.wvalid && a2o_axi_vif.mon_cb.awvalid && !a2o_axi_vif.mon_cb.awready;
+      if (a2o_axi_vif.mon_cb.awvalid && a2o_axi_vif.mon_cb.awready) w_ahead -= int'(a2o_axi_vif.mon_cb.awlen) + 1;
+      if (a2o_axi_vif.mon_cb.wvalid && a2o_axi_vif.mon_cb.wready)   w_ahead += 1;
+      w_first = (w_ahead > 0);
       r_bp    = a2o_axi_vif.mon_cb.rvalid && !a2o_axi_vif.mon_cb.rready;
       b_bp    = a2o_axi_vif.mon_cb.bvalid && !a2o_axi_vif.mon_cb.bready;
       gstall  = a2o_obi_vif.mon_cb.req && !a2o_obi_vif.mon_cb.gnt;
@@ -174,22 +201,27 @@ class oab_coverage extends uvm_component;
       b2b     = obi_hs && prev_obi_hs;
       prev_obi_hs = obi_hs;
       cg_a2o_hs.sample(aw_ar, w_first, r_bp, b_bp, gstall, b2b);
+      cg_a2o_pipe.sample(a2o_int_vif.mon_cb.load, a2o_int_vif.mon_cb.load_we, a2o_int_vif.mon_cb.prev_we,
+                         a2o_int_vif.mon_cb.b2b, a2o_int_vif.mon_cb.both, a2o_int_vif.mon_cb.wr_blocked,
+                         a2o_int_vif.mon_cb.rd_blocked, a2o_int_vif.mon_cb.wide_waits,
+                         a2o_int_vif.mon_cb.rq_full, a2o_int_vif.mon_cb.wf_full,
+                         a2o_int_vif.mon_cb.aw_full, a2o_int_vif.mon_cb.ar_full);
     end
   endtask
 
   function real total();
     return (cg_o2a_txn.get_inst_coverage() + cg_o2a_req.get_inst_coverage() +
             cg_a2o_burst.get_inst_coverage() + cg_a2o_hs.get_inst_coverage() +
-            cg_o2p.get_inst_coverage()) / 5.0;
+            cg_a2o_pipe.get_inst_coverage() + cg_o2p.get_inst_coverage()) / 6.0;
   endfunction
 
   function void report_phase(uvm_phase phase);
     `uvm_info("COV", $sformatf({"functional coverage",
                                 "\n  cg_o2a_txn   %6.2f %%", "\n  cg_o2a_req   %6.2f %%",
                                 "\n  cg_a2o_burst %6.2f %%", "\n  cg_a2o_hs    %6.2f %%",
-                                "\n  cg_o2p       %6.2f %%"},
+                                "\n  cg_a2o_pipe  %6.2f %%", "\n  cg_o2p       %6.2f %%"},
                                cg_o2a_txn.get_inst_coverage(), cg_o2a_req.get_inst_coverage(),
                                cg_a2o_burst.get_inst_coverage(), cg_a2o_hs.get_inst_coverage(),
-                               cg_o2p.get_inst_coverage()), UVM_LOW)
+                               cg_a2o_pipe.get_inst_coverage(), cg_o2p.get_inst_coverage()), UVM_LOW)
   endfunction
 endclass
