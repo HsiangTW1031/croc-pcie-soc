@@ -1,0 +1,13 @@
+# Delay of the clock domain crossings, placed design after clock tree synthesis, tt corner
+# (scripts/run_cdc.sh, blocks/soc_top/cdc/scripts/sta_cdc.tcl; JTAG 25 ns, system 16 ns)
+# allowed: synchronizer stages of the request x capture clock period
+crossing                                                       sources   sinks constrained  delay ns   allowed  result
+requests and acknowledges sys -> jtag                                6       6           6      0.42     25.00  ok
+requests and acknowledges jtag -> sys                                6       6           6      0.66     16.00  ok
+DMI request data (2-phase)                                          41      41          41      0.72     48.00  ok
+DMI request channel, clear phase half a -> b (4-phase)               2     598         598      3.86     32.00  ok
+DMI request channel, clear phase half b -> a (4-phase)               2      52          52      2.64     50.00  ok
+DMI response data (2-phase)                                         34      34          34      0.73     75.00  ok
+DMI response channel, clear phase half a -> b (4-phase)              2      86          86      3.28     50.00  ok
+DMI response channel, clear phase half b -> a (4-phase)              2      45          45      2.65     32.00  ok
+result: PASS

@@ -4,8 +4,6 @@
 # Logic equivalence check of pcie_tl_rx (croc_pcie_soc.i_user.i_pcie.u_tl.u_rx):
 # RTL (gold) against the synthesized netlist (gate), with Yosys EQY. Second
 # half of the hierarchical check; croc_pcie_soc.eqy has the rest of the SoC.
-# The 2048-word receive FIFO inside (u_rx_fifo) is a black box here: it is
-# proved by scripts/lec_cec.sh (ABC), see that script for why.
 # Inputs are prepared by scripts/prep_gold.tcl, scripts/prep_gate.tcl and
 # scripts/lec_names.py (scripts/run_lec.sh runs all of it). Both sides are
 # cut only at ports and at flip-flops, every flip-flop named after its
@@ -21,12 +19,10 @@ insbuf off
 
 [gold]
 read_rtlil work/gold.il
-blackbox pcie_tl_fifo__i_user_i_pcie_u_tl_u_rx_u_rx_fifo
 hierarchy -top pcie_tl_rx__i_user_i_pcie_u_tl_u_rx
 
 [gate]
 read_rtlil work/gate.il
-blackbox pcie_tl_fifo__i_user_i_pcie_u_tl_u_rx_u_rx_fifo
 hierarchy -top pcie_tl_rx__i_user_i_pcie_u_tl_u_rx
 
 [partition *]

@@ -1,7 +1,8 @@
 # croc_pcie_soc sign-off summary (scripts/run_signoff.sh)
 
-lint        PASS  warnings + errors: 0 messages in total: 16; in files of this project, not waived: 0 
-simulation  PASS  245 runs PASS; mutation mutants: 8, killed: 8, survived: 0
-synthesis   PASS  area 5.02 mm^2; no warnings (croc_pcie_soc_check.rpt)
-timing      PASS  placed, clk_sys 25 ns: setup WNS 0.016 hold WNS 0.052 
-lec         PASS  17784 / 17784 EQY partitions proved; ABC modules: 3 / 3 PASS
+lint        PASS  warnings + errors: 0 messages in total: 15; in files of this project, not waived: 0 
+simulation  PASS  255 runs PASS; mutation mutants: 15, killed: 15, survived: 0
+synthesis   PASS  area 2.15 mm^2; no warnings (croc_pcie_soc_check.rpt)
+timing      PASS  placed, clk_sys 16 ns: setup WNS 0.615 hold WNS 0.051 
+lec         PASS  18223 / 18223 EQY partitions proved; ABC modules: 2 / 2 PASS
+cdc         PASS  synchronizers 30, 6 buses; 0 violations; self-test 16 / 16; 20 simulations PASS

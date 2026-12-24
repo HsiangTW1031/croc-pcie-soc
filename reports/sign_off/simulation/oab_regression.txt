@@ -218,4 +218,4 @@ uvm_test_top.env.o2a_axi.sub [AXI_SUB] uvm_test_top.env.o2a_axi.sub: 1533 writes
 ## scoreboards, oab_rand_all_test seed 1, build m4
 uvm_test_top.env.a2o_sb [A2O_SB] axi4_to_obi: 500 bursts (273 writes, 227 reads, 28 bad size, 154 with error), 12740 OBI beats, at most 4 OBI outstanding (MaxTrans 4)
 uvm_test_top.env.o2a_sb [O2A_SB] obi_to_axi4: 3000 transactions matched (1533 writes, 1467 reads of which 542 narrow, 192 error responses)
-uvm_test_top.env.o2p_sb [O2P_SB] obi_to_apb4: 1000 transfers matched (50 pslverr, 1932 wait states)
+uvm_test_top.env.o2p_sb [O2P_SB] obi_to_apb4: 1000 transfers matched (47 pslverr, 2084 wait states)

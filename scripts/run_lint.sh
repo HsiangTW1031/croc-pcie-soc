@@ -3,7 +3,7 @@
 # run_lint.sh -- Verilator lint of this project's RTL.
 #
 #   1. Bridges, -Wall, with blocks/obi_axi_bridge/lint/waiver.vlt
-#      (blocks/obi_axi_bridge/lint/oab_lint_top.sv instantiates all three).
+#      (blocks/obi_axi_bridge/lint/oab_lint_top.sv instantiates them all).
 #      Pass: no warning, no error.
 #   2. SoC top croc_pcie_soc with Croc's Verilator warning set
 #      (verilator/run_verilator.sh). Pass: no error and no warning in a file

@@ -1,134 +1,165 @@
 
 48. Printing statistics.
 
+=== apb4_pclk_to_clk$croc_pcie_soc.i_user.i_apb4_pclk_to_clk ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+      222        - wires
+      222        - wire bits
+      180        - public wires
+      180        - public wire bits
+      178        - ports
+      178        - port bits
+       80 1.54E+03 cells
+        1    8.467   AND3BX2
+        1    8.467   AOI211X1
+        1    7.056   AOI21X1
+        1   15.523   BUFX16
+        3   67.738   BUFX24
+       35   987.84   DFFRQX1
+        1    4.234   INVX1
+       33  419.126   MUX2X1
+        1    7.056   NAND2BX3
+        1    5.645   NAND2X1P5
+        2    11.29   NOR2X1
+
+   Chip area for module '\apb4_pclk_to_clk$croc_pcie_soc.i_user.i_apb4_pclk_to_clk': 1542.441600
+     of which used for sequential elements: 987.840000 (64.04%)
+
 === axi4_to_obi$croc_pcie_soc.i_user.i_axi4_to_obi ===
 
         +----------Local Count, excluding submodules.
         |        +-Local Area, excluding submodules.
         |        | 
-     2519        - wires
-     2519        - wire bits
-      548        - public wires
-      548        - public wire bits
+     2840        - wires
+     2840        - wire bits
+      689        - public wires
+      689        - public wire bits
       313        - ports
       313        - port bits
-     2317 2.53E+04 cells
-       32  225.792   AND2X1
-        1    7.056   AND2X1P5
+     2640 2.93E+04 cells
+       43  303.408   AND2X1
+        4   28.224   AND2X1P5
+        2   14.112   AND2X2
         1    7.056   AND2X3
-       17  143.942   AND3BX1
-        4   33.869   AND3BX2
-        2   16.934   AND3X1
-        6   50.803   AND3X2
-        5   49.392   AND4X1
-        9   88.906   AND4X2
-        2   19.757   AO211X1
-       12  118.541   AO211X2
-       25   246.96   AO21X2
-        2   25.402   AO22X1
-        3   38.102   AO22X2
+       26  220.147   AND3BX1
+        3   25.402   AND3BX2
+        1    8.467   AND3X1
+       10   84.672   AND3X2
+        2   19.757   AND4X1
+        6    59.27   AND4X2
+        5   49.392   AO211X1
+       17  167.933   AO211X2
+       18  177.811   AO21X2
+        4   50.803   AO22X2
         1    11.29   AO31X1
-        4   45.158   AO31X2
-       52  513.677   AOAI211X1
-       12  118.541   AOAI211X2
-       33  279.418   AOI211X1
-        4   33.869   AOI211X2
-        5   42.336   AOI21BX1
+        5   56.448   AO31X2
+       72  711.245   AOAI211X1
+        9   88.906   AOAI211X2
+       36  304.819   AOI211X1
+        7    59.27   AOI211X2
+       20  169.344   AOI21BX1
         1    9.878   AOI21BX2
-       81  571.536   AOI21X1
+       77  543.312   AOI21X1
         5    35.28   AOI21X2
-       15  148.176   AOI221X1
+       17  167.933   AOI221X1
         1    11.29   AOI221X2
-        5   56.448   AOI221X3
-        9   88.906   AOI22X1
+        1    11.29   AOI221X3
+       14  138.298   AOI22X1
+        1    9.878   AOI22X1P5
         1    9.878   AOI22X2
        25   211.68   AOI2B1X1
-        1   14.112   AOI2B2BX1
-        3   33.869   AOI2B2X1
-        2   25.402   AOI2BB2X1
-       29  245.549   AOI31X1
-        2   19.757   AOI31X2
-        2   22.579   BUFX12
+        1    9.878   AOI2B1X2
+        2   28.224   AOI2B2BX1
+        6   67.738   AOI2B2X1
+        1   12.701   AOI2B2X2
+        1   12.701   AOI2BB2X1
+       32   270.95   AOI31X1
+        4   39.514   AOI31X2
+        6   67.738   BUFX12
+        1   15.523   BUFX16
+        2    11.29   BUFX2
         1   22.579   BUFX24
-      135  762.048   BUFX3
-        7   49.392   BUFX6
-      144 3.25E+03   DFFQX1
-      156  4.4E+03   DFFRQX1
-       40  169.344   INVX1
-        4   16.934   INVX2
-       21  207.446   MIN3X1
+      158  891.878   BUFX3
+        8   56.448   BUFX6
+      282 6.37E+03   DFFQX1
+       92  2.6E+03   DFFRQX1
+       37  156.643   INVX1
+        6   25.402   INVX2
+        1    4.234   INVX3
+       27  266.717   MIN3X1
         3   29.635   MIN3X1P5
-        1    9.878   MIN3X2
-      237  3010.09   MUX2X1
-        1   12.701   MUX2X2
-      108 1.22E+03   MUXI2X1
-        3   33.869   MUXI2X2
-       34  239.904   NAND2BX1
-        2   14.112   NAND2BX1P5
+        3   29.635   MIN3X2
+      395 5.02E+03   MUX2X1
+        3   38.102   MUX2X2
+      122 1.38E+03   MUXI2X1
+        4   45.158   MUXI2X2
+       28  197.568   NAND2BX1
+        1    7.056   NAND2BX1P5
         1    7.056   NAND2BX2
-        3   21.168   NAND2BX3
-      121  683.021   NAND2X1
+        1    7.056   NAND2BX3
+      117  660.442   NAND2X1
         3   16.934   NAND2X1P5
-        1    5.645   NAND2X2
-        4   22.579   NAND2X3
-        3   29.635   NAND3BX1
-        1    9.878   NAND3BX2
-        1    9.878   NAND3BX3
-       36  254.016   NAND3X1
-       14   98.784   NAND3X2
-        2   28.224   NAND4BBX1
-        1    11.29   NAND4BX1
-       10   98.784   NAND4X2
-       71  500.976   NOR2BX1
+        3   16.934   NAND2X2
+        1    5.645   NAND2X3
+        5   49.392   NAND3BX1
+        3   29.635   NAND3BX2
+       40   282.24   NAND3X1
+        8   56.448   NAND3X2
+        1   14.112   NAND4BBX1
+        5   56.448   NAND4BX1
+        7   69.149   NAND4X2
+       68  479.808   NOR2BX1
         7   49.392   NOR2BX2
-      109  615.283   NOR2X1
-        2    11.29   NOR2X2
+      133  750.758   NOR2X1
+        3   16.934   NOR2X2
         4   22.579   NOR2X3
-        7    59.27   NOR3BX1
-        2   19.757   NOR3BX3
-       34  239.904   NOR3X1
-        4   28.224   NOR3X2
+        8   67.738   NOR3BX1
+        1    8.467   NOR3BX1P5
+        1    9.878   NOR3BX3
+       47  331.632   NOR3X1
+        3   21.168   NOR3X2
+        3   38.102   NOR4BBX1
         1   14.112   NOR4BBX2
         2   22.579   NOR4BX1
-        1    11.29   NOR4BX2
-        4   39.514   NOR4X1
-        2   19.757   OA211X1
-       10   98.784   OA211X2
-       28  237.082   OA21X2
-       45  381.024   OAI211X1
-        4   33.869   OAI211X2
+        2   19.757   NOR4X1
+        6    59.27   OA211X1
+       19   187.69   OA211X2
+       15  127.008   OA21X2
+       36  304.819   OAI211X1
+        5   42.336   OAI211X2
        77  543.312   OAI21X1
-        9   63.504   OAI21X2
-       14  158.054   OAI221X1
+        7   49.392   OAI21X2
+        9  101.606   OAI221X1
         2   22.579   OAI221X2
-       14  138.298   OAI22X1
-        2   19.757   OAI22X2
-        1   14.112   OAI2B2BX1
-        1   14.112   OAI2B2BX2
-       34  431.827   OAI2BB2X2
-       11  108.662   OAI31X1
-        4   39.514   OAI31X2
-       63  622.339   OAOI211X1
-        8   79.027   OAOI211X2
-        1    7.056   OR2X1
+       10   98.784   OAI22X1
+        1    9.878   OAI22X2
+        2   28.224   OAI2B2BX1
+        4   50.803   OAI2BB2X2
+       15  148.176   OAI31X1
+        6    59.27   OAI31X2
+       52  513.677   OAOI211X1
+       11  108.662   OAOI211X2
        18  127.008   OR2X2
        22  186.278   OR3BX1
-        4   33.869   OR3BX2
-        2   16.934   OR3X1
-        2   16.934   OR3X2
-        5   49.392   OR4X1
+        3   25.402   OR3BX2
+        4   33.869   OR3X2
+        9   88.906   OR4X1
         1    9.878   OR4X2
         1    4.234   TIELO
-       96  948.326   XNOR2X1
-       13  128.419   XNOR2X2
-        2   42.336   XNOR3X1
+       91  898.934   XNOR2X1
+       15  148.176   XNOR2X2
+        7  148.176   XNOR3X1
         6  127.008   XNOR3X2
-       45  444.528   XOR2X1
-        9   88.906   XOR2X2
+       39  385.258   XOR2X1
+        5   49.392   XOR2X2
         1   21.168   XOR3X1
+        1   21.168   XOR3X2
 
-   Chip area for module '\axi4_to_obi$croc_pcie_soc.i_user.i_axi4_to_obi': 25281.648000
-     of which used for sequential elements: 7654.348800 (30.28%)
+   Chip area for module '\axi4_to_obi$croc_pcie_soc.i_user.i_axi4_to_obi': 29286.633600
+     of which used for sequential elements: 8963.942400 (30.61%)
 
 === bootrom$croc_pcie_soc.i_croc.i_bootrom ===
 
@@ -733,52 +764,58 @@
         +----------Local Count, excluding submodules.
         |        +-Local Area, excluding submodules.
         |        | 
-       82        - wires
-       82        - wire bits
+       85        - wires
+       85        - wire bits
        28        - public wires
        28        - public wire bits
        15        - ports
        15        - port bits
-       65  650.563 cells
-        3   25.402   AND3BX1
-        1    9.878   AND4X1
-        1    9.878   AO21X2
-        2   22.579   AO31X2
-        2   19.757   AOAI211X1
-        1    9.878   AOAI211X2
-        1    7.056   AOI21X1
-        2   16.934   AOI31X1
+       68  683.021 cells
+        1    7.056   AND2X2
+        1    8.467   AND3BX2
+        1    9.878   AOAI211X1
+        1    8.467   AOI211X1
+        2   14.112   AOI21X1
+        1    8.467   AOI2B1X1
+        1   12.701   AOI2BB2X1
+        2   19.757   AOI31X2
         1    11.29   BUFX12
-        1    5.645   BUFX3
-        1    7.056   BUFX6
+        3   16.934   BUFX3
         6  169.344   DFFRQX1
-        5   21.168   INVX1
-        3   38.102   MUX2X1
+        3   12.701   INVX1
+        1    4.234   INVX3
+        4   50.803   MUX2X1
         1    11.29   MUXI2X1
-        6   33.869   NAND2X1
-        1    7.056   NAND3X2
-        1    9.878   NAND4X2
-        1    7.056   NOR2BX1
-        1    7.056   NOR2BX2
-        4   22.579   NOR2X1
-        4   33.869   NOR3BX1
+        1    11.29   MUXI2X2
+        1    7.056   NAND2BX1
+        1    7.056   NAND2BX2
+        1    7.056   NAND2BX3
+        2    11.29   NAND2X1
+        1    5.645   NAND2X3
+        1    9.878   NAND3BX1
+        1    7.056   NAND3X1
+        2   14.112   NOR2BX1
+        2   14.112   NOR2BX2
+        5   28.224   NOR2X1
+        1    8.467   NOR3BX1
         1    7.056   NOR3X1
-        2   14.112   NOR3X2
-        1    9.878   NOR4X1
-        1    7.056   OAI21X1
-        1    11.29   OAI221X2
-        1    9.878   OAI31X1
-        4   39.514   OAOI211X1
-        2   16.934   OR3BX1
-        1    8.467   OR3X2
+        2   19.757   NOR4X1
+        1    8.467   OAI211X1
+        2   14.112   OAI21X1
+        1    7.056   OAI21X2
+        2   22.579   OAI221X1
+        1   14.112   OAI2B2BX1
+        3   29.635   OAOI211X1
+        4   33.869   OR3BX1
+        1    9.878   OR4X1
         1    9.878   XNOR2X1
         1    9.878   XOR2X1
         2        - submodules
         1        -   cdc_4phase_dst$croc_pcie_soc.i_croc.i_dmi_jtag.i_dmi_cdc.i_cdc_resp.i_cdc_reset_ctrlr.i_cdc_reset_ctrlr_half_a.i_state_transition_cdc_dst
         1        -   cdc_4phase_src$croc_pcie_soc.i_croc.i_dmi_jtag.i_dmi_cdc.i_cdc_resp.i_cdc_reset_ctrlr.i_cdc_reset_ctrlr_half_a.i_state_transition_cdc_src
 
-   Chip area for module '\cdc_reset_ctrlr_half$croc_pcie_soc.i_croc.i_dmi_jtag.i_dmi_cdc.i_cdc_resp.i_cdc_reset_ctrlr.i_cdc_reset_ctrlr_half_a': 650.563200
-     of which used for sequential elements: 169.344000 (26.03%)
+   Chip area for module '\cdc_reset_ctrlr_half$croc_pcie_soc.i_croc.i_dmi_jtag.i_dmi_cdc.i_cdc_resp.i_cdc_reset_ctrlr.i_cdc_reset_ctrlr_half_a': 683.020800
+     of which used for sequential elements: 169.344000 (24.79%)
 
 === cdc_reset_ctrlr_half$croc_pcie_soc.i_croc.i_dmi_jtag.i_dmi_cdc.i_cdc_resp.i_cdc_reset_ctrlr.i_cdc_reset_ctrlr_half_b ===
 
@@ -1178,59 +1215,64 @@
         +----------Local Count, excluding submodules.
         |        +-Local Area, excluding submodules.
         |        | 
-     1345        - wires
-     1345        - wire bits
-     1215        - public wires
-     1215        - public wire bits
+     1851        - wires
+     1851        - wire bits
+     1453        - public wires
+     1453        - public wire bits
       492        - ports
       492        - port bits
-      322 2.71E+03 cells
-       73  515.088   AND2X1
-       15  127.008   AND3BX1
-        1    8.467   AND3X2
-        1    9.878   AO211X2
-       20  197.568   AO21X2
-       18  203.213   AO31X2
-        2   19.757   AOAI211X1
+      739  9.8E+03 cells
+       14  118.541   AND3BX1
+       21  207.446   AO21X2
+       17  191.923   AO31X2
+        4   39.514   AOAI211X1
         1    9.878   AOAI211X2
-        2   16.934   AOI211X1
-        1    7.056   AOI21X1
+        1    9.878   AOI22X2
        20  169.344   AOI2B1X1
-       30  169.344   BUFX3
-        2   14.112   BUFX6
-        9  254.016   DFFRQX1
-        4   16.934   INVX1
-        6   76.205   MUX2X1
-        7   79.027   MUXI2X1
-        4   28.224   NAND2BX1
-        3   16.934   NAND2X1
-        1    5.645   NAND2X3
-        1    11.29   NAND4BX1
-       72  508.032   NOR2BX1
-        4   22.579   NOR2X1
+        1   14.112   AOI2B2BX1
+        1    11.29   BUFX12
+        8  180.634   BUFX24
+       47  265.306   BUFX3
+      157 4.43E+03   DFFRQX1
+        7   29.635   INVX1
+      147 1.87E+03   MUX2X1
+       78  880.589   MUXI2X1
+        7   49.392   NAND2BX1
+        7   39.514   NAND2X1
+        1    9.878   NAND3BX1
+        6   42.336   NAND3X1
+        4   28.224   NOR2BX1
+        1    7.056   NOR2BX2
+      151  852.365   NOR2X1
+        1    9.878   NOR2X4
         1    8.467   NOR3BX1
         6   42.336   NOR3X1
-        1    11.29   NOR4BX1
-        1    11.29   NOR4BX2
-        2   19.757   NOR4X1
-        1    9.878   NOR4X2
+        3   33.869   NOR4BX1
+        6    59.27   NOR4X1
+        1    9.878   OA211X2
         1    8.467   OA21X2
-        1    7.056   OAI21X1
+        1    8.467   OAI211X2
+        3   21.168   OAI21X1
         1    11.29   OAI221X2
-        1    9.878   OAOI211X1
+        2   19.757   OAI31X1
+        3   29.635   OAOI211X1
         1    9.878   OAOI211X2
-        3   29.635   OR4X1
+        1    7.056   OR2X2
+        1    8.467   OR3BX1
+        1    8.467   OR3X1
         1    4.234   TIELO
-        2   19.757   XNOR2X1
-        2   19.757   XOR2X1
-        4        - submodules
+        3   29.635   XNOR2X1
+        1    9.878   XOR2X1
+        6        - submodules
+        1        -   apb4_pclk_to_clk$croc_pcie_soc.i_user.i_apb4_pclk_to_clk
         1        -   axi4_to_obi$croc_pcie_soc.i_user.i_axi4_to_obi
         1        -   obi_to_apb4$croc_pcie_soc.i_user.i_obi_to_apb4
         1        -   obi_to_axi4$croc_pcie_soc.i_user.i_obi_to_axi4
         1        -   pcie_tl_axi_top$croc_pcie_soc.i_user.i_pcie
+        1        -   pclk_gen$croc_pcie_soc.i_user.i_pclk_gen
 
-   Chip area for module '\croc_pcie_user_domain$croc_pcie_soc.i_user': 2709.504000
-     of which used for sequential elements: 254.016000 (9.37%)
+   Chip area for module '\croc_pcie_user_domain$croc_pcie_soc.i_user': 9795.139200
+     of which used for sequential elements: 4431.168000 (45.24%)
 
 === cve2_cs_registers$croc_pcie_soc.i_croc.i_core_wrap.i_core.cs_registers_i ===
 
@@ -1448,8 +1490,8 @@
         2   19.757   AOI31X2
         1    11.29   BUFX12
         3   16.934   BUFX2
-      406 2.29E+03   BUFX3
-        2   14.112   BUFX6
+      405 2.29E+03   BUFX3
+        3   21.168   BUFX6
       665 1.88E+04   DFFRQX1
        52  220.147   INVX1
         6   25.402   INVX2
@@ -1478,8 +1520,8 @@
         4   22.579   NOR2X2
         1    5.645   NOR2X3
       110  931.392   NOR3BX1
-        9   76.205   NOR3BX1P5
-        2   19.757   NOR3BX3
+       10   84.672   NOR3BX1P5
+        1    9.878   NOR3BX3
        34  239.904   NOR3X1
         3   21.168   NOR3X2
         1   14.112   NOR4BBX2
@@ -1677,92 +1719,97 @@
         +----------Local Count, excluding submodules.
         |        +-Local Area, excluding submodules.
         |        | 
-      615        - wires
-      615        - wire bits
+      614        - wires
+      614        - wire bits
       250        - public wires
       250        - public wire bits
       117        - ports
       117        - port bits
-      537  6.8E+03 cells
+      536 6.79E+03 cells
         3   21.168   AND2X1
         1    8.467   AND3BX1
-        2   16.934   AND3X2
-       10   98.784   AND4X2
-        1    9.878   AO21X2
-        5   49.392   AOAI211X1
-        3   25.402   AOI211X1
-        1    8.467   AOI2B1X1
+        2   19.757   AND4X1
+       11  108.662   AND4X2
+        7   69.149   AOAI211X1
+        2   16.934   AOI211X1
+        1    8.467   AOI21BX1
+        2   14.112   AOI21X1
+        2   19.757   AOI221X1
+        2   16.934   AOI2B1X1
         1    11.29   AOI2B2X1
-        1   12.701   AOI2BB2X1
         1    11.29   BUFX12
         3   16.934   BUFX2
-       33  186.278   BUFX3
+       30  169.344   BUFX3
       105  2963.52   DFFRQX1
-       15   63.504   INVX1
-       15  148.176   MIN3X1
+       13   55.037   INVX1
+       11  108.662   MIN3X1
        34  431.827   MUX2X1
         1   28.224   MUX4X3
-       56  632.218   MUXI2X1
-       10    70.56   NAND2BX1
-       21  118.541   NAND2X1
+       57  643.507   MUXI2X1
+       17  119.952   NAND2BX1
+       19  107.251   NAND2X1
         3   16.934   NAND2X2
-       10    70.56   NAND3X1
-        1    7.056   NAND3X2
-        1    11.29   NAND4BX1
-        8   79.027   NAND4X2
-       14   98.784   NOR2BX1
-       34  191.923   NOR2X1
+       12   84.672   NAND3X1
+        3   33.869   NAND4BX1
+        6    59.27   NAND4X2
+       18  127.008   NOR2BX1
+       30  169.344   NOR2X1
+        1    8.467   NOR3BX1
         2   14.112   NOR3X1
         2   25.402   NOR4BBX1
         1    11.29   NOR4BX2
         8   79.027   NOR4X1
+        2   19.757   OA211X2
        19  160.877   OA21X2
-        3   25.402   OAI211X1
+        2   16.934   OAI211X1
         1    7.056   OAI21X1
        32  316.109   OAI22X1
-        3   42.336   OAI2B2BX1
-        8   79.027   OAOI211X1
-        1    9.878   OR4X1
+        1   14.112   OAI2B2BX1
+        6    59.27   OAOI211X1
+        1    7.056   OR2X2
         1    4.234   TIEHI
         1    4.234   TIELO
-       48  474.163   XNOR2X1
-       14  138.298   XOR2X1
+       39  385.258   XNOR2X1
+       20  197.568   XOR2X1
 
-   Chip area for module '\obi_timer$croc_pcie_soc.i_croc.i_obi_timer': 6800.572800
-     of which used for sequential elements: 2963.520000 (43.58%)
+   Chip area for module '\obi_timer$croc_pcie_soc.i_croc.i_obi_timer': 6792.105600
+     of which used for sequential elements: 2963.520000 (43.63%)
 
 === obi_to_apb4$croc_pcie_soc.i_user.i_obi_to_apb4 ===
 
         +----------Local Count, excluding submodules.
         |        +-Local Area, excluding submodules.
         |        | 
-      352        - wires
-      352        - wire bits
-      213        - public wires
-      213        - public wire bits
-      203        - ports
-      203        - port bits
-      238 4.17E+03 cells
+      465        - wires
+      465        - wire bits
+      263        - public wires
+      263        - public wire bits
+      204        - ports
+      204        - port bits
+      350  6.4E+03 cells
         4   28.224   AND2X1
         1    8.467   AND3BX2
-        5   56.448   BUFX12
-        3   67.738   BUFX24
+        1    11.29   BUFX12
+        1   15.523   BUFX16
+        8  180.634   BUFX24
         4   22.579   BUFX3
-        1    7.056   BUFX6
-        1    11.29   BUFX8
-       91 2.57E+03   DFFRQX1
-        1    4.234   INVX1
-       88  1117.67   MUX2X1
+        5    35.28   BUFX6
+      143 4.04E+03   DFFRQX1
+        2    8.467   INVX1
+      137  1740.01   MUX2X1
         1    11.29   MUXI2X1
-        1    7.056   NAND2BX1
+        2   14.112   NAND2BX1
        33  232.848   NOR2BX1
-        1    9.878   NOR3BX3
+        1    7.056   NOR2BX2
+        1    7.056   OAI21X1
         1    7.056   OR2X2
+        1    8.467   OR3BX2
         1    4.234   TIEHI
         1    4.234   TIELO
+        2   19.757   XOR2X1
 
-   Chip area for module '\obi_to_apb4$croc_pcie_soc.i_user.i_obi_to_apb4': 4168.684800
-     of which used for sequential elements: 2568.384000 (61.61%)
+   Chip area for module '\obi_to_apb4$croc_pcie_soc.i_user.i_obi_to_apb4': 6402.614400
+     of which used for sequential elements: 4036.032000 (63.04%)
 
 === obi_to_axi4$croc_pcie_soc.i_user.i_obi_to_axi4 ===
 
@@ -2268,206 +2315,200 @@
         +----------Local Count, excluding submodules.
         |        +-Local Area, excluding submodules.
         |        | 
-     3880        - wires
-     3880        - wire bits
+     3686        - wires
+     3686        - wire bits
      1124        - public wires
      1124        - public wire bits
       430        - ports
       430        - port bits
-     3419 3.91E+04 cells
+     3225 3.75E+04 cells
        69  486.864   AND2X1
-        1    7.056   AND2X1P5
         2   14.112   AND2X2
-       20  169.344   AND3BX1
-        1    8.467   AND3BX2
-       11   93.139   AND3X2
+       22  186.278   AND3BX1
+        3   25.402   AND3BX2
+        8   67.738   AND3X2
         2   19.757   AND4X1
-       11  108.662   AND4X2
-        3   29.635   AO211X1
-       18  177.811   AO211X2
-       10   98.784   AO21X2
+       15  148.176   AND4X2
+        2   19.757   AO211X1
+        5   49.392   AO211X2
+        9   88.906   AO21X2
         1   12.701   AO22X2
-        1    11.29   AO31X1
-        5   56.448   AO31X2
-       48  474.163   AOAI211X1
-        4   39.514   AOAI211X2
-       28  237.082   AOI211X1
+        2   22.579   AO31X1
+        3   33.869   AO31X2
+       35  345.744   AOAI211X1
+        3   29.635   AOAI211X2
+       35  296.352   AOI211X1
         3   25.402   AOI211X2
        13  110.074   AOI21BX1
-        1    9.878   AOI21BX2
-       78  550.368   AOI21X1
-        1    7.056   AOI21X2
-       16  158.054   AOI221X1
-        1    11.29   AOI221X2
-        1    11.29   AOI221X3
-       40  395.136   AOI22X1
-        1    9.878   AOI22X1P5
-       22  186.278   AOI2B1X1
-        1    9.878   AOI2B1X2
+       65   458.64   AOI21X1
+        3   21.168   AOI21X2
+        9   88.906   AOI221X1
+       37  365.501   AOI22X1
+       16  135.475   AOI2B1X1
         1   14.112   AOI2B2BX1
         3   33.869   AOI2B2X1
-        1   12.701   AOI2B2X2
-        2   25.402   AOI2BB2X2
-       65  550.368   AOI31X1
-        1    9.878   AOI31X2
-        1    5.645   BUFX1
-        6   67.738   BUFX12
-        1   15.523   BUFX16
-        1    5.645   BUFX2
-      218 1.23E+03   BUFX3
-       12   84.672   BUFX6
+       55  465.696   AOI31X1
+        2   19.757   AOI31X2
+        4   22.579   BUFX1
+        2   22.579   BUFX12
+       12  186.278   BUFX16
+        3   16.934   BUFX2
+      193 1.09E+03   BUFX3
+        3   21.168   BUFX6
       427 1.21E+04   DFFRQX1
        87  368.323   INVX1
-        6   25.402   INVX2
+        2    8.467   INVX2
         1    4.234   INVX3
-       93  918.691   MIN3X1
+       91  898.934   MIN3X1
+        3   29.635   MIN3X1P5
         2   19.757   MIN3X2
-      429 5.45E+03   MUX2X1
-        1   12.701   MUX2X2
+      419 5.32E+03   MUX2X1
        42 1.19E+03   MUX4X3
-      184 2.08E+03   MUXI2X1
-        6   67.738   MUXI2X2
-       64  451.584   NAND2BX1
-        1    7.056   NAND2BX3
-      167  942.682   NAND2X1
-        8   79.027   NAND3BX1
-       60   423.36   NAND3X1
-        2   14.112   NAND3X2
-        5   56.448   NAND4BX1
-       16  158.054   NAND4X2
+      163 1.84E+03   MUXI2X1
+        4   45.158   MUXI2X2
+       82  578.592   NAND2BX1
+        1    7.056   NAND2BX1P5
+        3   21.168   NAND2BX3
+      176  993.485   NAND2X1
+        3   16.934   NAND2X1P5
+        2    11.29   NAND2X2
+        3   16.934   NAND2X3
+        1    9.878   NAND2X4
+        6    59.27   NAND3BX1
+       40   282.24   NAND3X1
+        4   28.224   NAND3X2
+        4   45.158   NAND4BX1
+       12  118.541   NAND4X2
        55   388.08   NOR2BX1
-        4   28.224   NOR2BX2
-      208 1.17E+03   NOR2X1
-        3   16.934   NOR2X2
-        1    5.645   NOR2X3
-       14  118.541   NOR3BX1
-       58  409.248   NOR3X1
-        2   14.112   NOR3X2
-        2   25.402   NOR4BBX1
-        1    11.29   NOR4BX1
-       13  128.419   NOR4X1
-        1    9.878   NOR4X2
-        9   88.906   OA211X2
-       15  127.008   OA21X2
-       30  254.016   OAI211X1
-        5   42.336   OAI211X2
-       88  620.928   OAI21X1
-        4   28.224   OAI21X2
+      185 1.04E+03   NOR2X1
+        1    5.645   NOR2X2
+        3   16.934   NOR2X3
+        9   76.205   NOR3BX1
+       52  366.912   NOR3X1
+        5   63.504   NOR4BBX1
+        4   45.158   NOR4BX1
+        8   79.027   NOR4X1
+        1    9.878   OA211X1
+        6    59.27   OA211X2
+       13  110.074   OA21X2
+       28  237.082   OAI211X1
+        3   25.402   OAI211X2
+       86  606.816   OAI21X1
+        2   14.112   OAI21X2
        38  429.005   OAI221X1
-       11  108.662   OAI22X1
-        1    9.878   OAI22X2
-        1   14.112   OAI2B2BX1
+        2   22.579   OAI221X2
+       16  158.054   OAI22X1
+        2   28.224   OAI2B2BX1
         2   25.402   OAI2BB2X2
-       17  167.933   OAI31X1
-        3   29.635   OAI31X2
-       74  731.002   OAOI211X1
+       21  207.446   OAI31X1
+        1    9.878   OAI31X2
+       61  602.582   OAOI211X1
         5   49.392   OAOI211X2
-       23  162.288   OR2X2
-       31  262.483   OR3BX1
+       24  169.344   OR2X2
+       15  127.008   OR3BX1
         1    8.467   OR3BX2
-        8   67.738   OR3X2
-       12  118.541   OR4X1
-        1    9.878   OR4X2
+        1    8.467   OR3X1
+        6   50.803   OR3X2
+        7   69.149   OR4X1
         1    4.234   TIEHI
         1    4.234   TIELO
-      253  2.5E+03   XNOR2X1
-        2   42.336   XNOR3X2
-       94   928.57   XOR2X1
-        1    9.878   XOR2X2
+      237 2.34E+03   XNOR2X1
+        3   29.635   XNOR2X2
+        4   84.672   XNOR3X1
+        1   21.168   XNOR3X2
+       95  938.448   XOR2X1
+        2   42.336   XOR3X1
         3        - submodules
         1        -   pcie_axi_ram$croc_pcie_soc.i_user.i_pcie.u_ob_rd.u_rbuf
         1        -   pcie_tl_fifo$croc_pcie_soc.i_user.i_pcie.u_ob_rd.u_ar_q
         1        -   pcie_tl_fifo$croc_pcie_soc.i_user.i_pcie.u_ob_rd.u_rq
 
-   Chip area for module '\pcie_axi_ob_rd$croc_pcie_soc.i_user.i_pcie.u_ob_rd': 39071.894400
-     of which used for sequential elements: 12051.648000 (30.84%)
+   Chip area for module '\pcie_axi_ob_rd$croc_pcie_soc.i_user.i_pcie.u_ob_rd': 37487.116800
+     of which used for sequential elements: 12051.648000 (32.15%)
 
 === pcie_axi_ob_wr$croc_pcie_soc.i_user.i_pcie.u_ob_wr ===
 
         +----------Local Count, excluding submodules.
         |        +-Local Area, excluding submodules.
         |        | 
-     1895        - wires
-     1895        - wire bits
+     1836        - wires
+     1836        - wire bits
       847        - public wires
       847        - public wire bits
       388        - ports
       388        - port bits
-     1498 1.91E+04 cells
-       18  127.008   AND2X1
-        1    8.467   AND3BX1
-        5   42.336   AND3X2
-        1    9.878   AND4X1
-        6    59.27   AND4X2
-        1    9.878   AO211X1
+     1439 1.87E+04 cells
+       17  119.952   AND2X1
+       11   93.139   AND3BX1
+        4   33.869   AND3X2
+        8   79.027   AND4X2
         4   39.514   AO211X2
-        7   69.149   AO21X2
-        2   25.402   AO22X1
-       19  241.315   AO22X2
-        6   67.738   AO31X2
-       16  158.054   AOAI211X1
-        6   50.803   AOI211X1
-        2   16.934   AOI211X2
-        6   50.803   AOI21BX1
-       19  134.064   AOI21X1
-        3   21.168   AOI21X2
+       12  118.541   AO21X2
+       65  825.552   AO22X2
+        1    11.29   AO31X2
+       69   681.61   AOAI211X1
+        1    9.878   AOAI211X2
+        3   25.402   AOI211X1
+        4   33.869   AOI211X2
+        4   33.869   AOI21BX1
+       26  183.456   AOI21X1
+        2   14.112   AOI21X2
         2   19.757   AOI221X1
-        2   22.579   AOI221X3
+        1    11.29   AOI221X3
         6    59.27   AOI22X1
-        8   67.738   AOI2B1X1
-        2   22.579   AOI2B2X1
-        3   25.402   AOI31X1
+       12  101.606   AOI2B1X1
+        1    9.878   AOI2B1X2
+        7   79.027   AOI2B2X1
+        8   67.738   AOI31X1
+        2   31.046   BUFX16
         5  112.896   BUFX24
-       90  508.032   BUFX3
-        3   21.168   BUFX6
-        1    11.29   BUFX8
+       87  491.098   BUFX3
+        3   21.168   BUFX4
+        2   14.112   BUFX6
       305  8608.32   DFFRQX1
-       71  300.586   INVX1
-        4   39.514   MIN3X1
-      262  3327.61   MUX2X1
-       17  191.923   MUXI2X1
-        8   56.448   NAND2BX1
-        1    7.056   NAND2BX1P5
-      133  750.758   NAND2X1
-        3   16.934   NAND2X1P5
+       85  359.856   INVX1
+       10   98.784   MIN3X1
+      205  2.6E+03   MUX2X1
+        7   79.027   MUXI2X1
+        7   49.392   NAND2BX1
+       83  468.518   NAND2X1
+        2    11.29   NAND2X1P5
         2    11.29   NAND2X2
-       16  112.896   NAND3X1
-        3   21.168   NAND3X2
+        1    9.878   NAND3BX1
+       65   458.64   NAND3X1
+        2   14.112   NAND3X2
+        1   14.112   NAND4BBX2
         1    11.29   NAND4BX1
-        2   19.757   NAND4X2
-       11   77.616   NOR2BX1
-        2   14.112   NOR2BX2
-       87  491.098   NOR2X1
-        4   22.579   NOR2X2
-        8   67.738   NOR3BX1
-        1    9.878   NOR3BX2
-       11   77.616   NOR3X1
-        1    7.056   NOR3X2
+        4   39.514   NAND4X2
+        8   56.448   NOR2BX1
+       45  254.016   NOR2X1
+        2    11.29   NOR2X2
+       13  110.074   NOR3BX1
+       15   105.84   NOR3X1
         2   22.579   NOR4BX1
-        5   49.392   NOR4X1
+        1    11.29   NOR4BX2
+        1    9.878   NOR4X1
         3   29.635   NOR4X2
-        1    9.878   OA211X1
-        5   49.392   OA211X2
-       11   93.139   OA21X2
-        5   42.336   OAI211X1
-        3   25.402   OAI211X2
-       32  225.792   OAI21X1
+        2   19.757   OA211X1
+        3   29.635   OA211X2
+        9   76.205   OA21X2
+       10   84.672   OAI211X1
+        1    8.467   OAI211X2
+       28  197.568   OAI21X1
         1    7.056   OAI21X2
-        1    11.29   OAI221X1
-        1    11.29   OAI221X2
-        5   49.392   OAI22X1
-        1   14.112   OAI2B2BX1
-        1   15.523   OAI2B2BX3
-       16  203.213   OAI2BB2X2
-       26  256.838   OAI31X1
-      111  1.1E+03   OAOI211X1
-        4   39.514   OAOI211X2
-       10    70.56   OR2X2
-        3   25.402   OR3BX1
-        1    8.467   OR3X2
-        4   39.514   OR4X1
+        3   33.869   OAI221X1
+       13  128.419   OAI22X1
+        9  127.008   OAI2B2BX1
+        5   63.504   OAI2BB2X2
+       33  325.987   OAI31X1
+        8   79.027   OAOI211X1
+        2   19.757   OAOI211X2
+        8   56.448   OR2X2
+        5   42.336   OR3BX1
+        5   49.392   OR4X1
         1    4.234   TIELO
-       34  335.866   XNOR2X1
+       41  405.014   XNOR2X1
+        1    9.878   XNOR2X2
        14  138.298   XOR2X1
         4        - submodules
         1        -   pcie_tl_fifo$croc_pcie_soc.i_user.i_pcie.u_ob_wr.u_b_q
@@ -2475,8 +2516,8 @@
         1        -   pcie_tl_fifo$croc_pcie_soc.i_user.i_pcie.u_ob_wr.u_seg_q
         1        -   pcie_tl_fifo$croc_pcie_soc.i_user.i_pcie.u_ob_wr.u_wbuf
 
-   Chip area for module '\pcie_axi_ob_wr$croc_pcie_soc.i_user.i_pcie.u_ob_wr': 19120.348800
-     of which used for sequential elements: 8608.320000 (45.02%)
+   Chip area for module '\pcie_axi_ob_wr$croc_pcie_soc.i_user.i_pcie.u_ob_wr': 18677.232000
+     of which used for sequential elements: 8608.320000 (46.09%)
 
 === pcie_axi_ram$croc_pcie_soc.i_user.i_pcie.u_ob_rd.u_rbuf ===
 
@@ -2583,95 +2624,170 @@
         +----------Local Count, excluding submodules.
         |        +-Local Area, excluding submodules.
         |        | 
-     3447        - wires
-     3447        - wire bits
+     3344        - wires
+     3344        - wire bits
      1174        - public wires
      1174        - public wire bits
       503        - ports
       503        - port bits
-     3227 4.14E+04 cells
-       39  275.184   AND2X1
-        1    7.056   AND2X1P5
-        1    7.056   AND2X2
-       25   211.68   AND3BX1
+     3124 4.07E+04 cells
+       50    352.8   AND2X1
+       29  245.549   AND3BX1
         1    8.467   AND3BX2
-       40  338.688   AND3X2
-        1    9.878   AND4X1
-       74  731.002   AND4X2
-        6    59.27   AO211X2
-       22  217.325   AO21X2
-        5   63.504   AO22X2
-        3   33.869   AO31X2
-       28  276.595   AOAI211X1
-       10   84.672   AOI211X1
-        4   33.869   AOI21BX1
-       22  155.232   AOI21X1
-       44   434.65   AOI221X1
-       44   434.65   AOI22X1
-       97  821.318   AOI2B1X1
-       74   835.43   AOI2B2X1
-        1   12.701   AOI2BB2X1
-       46  389.491   AOI31X1
-        5   56.448   BUFX12
-        1   15.523   BUFX16
-        3   67.738   BUFX24
-      180 1.02E+03   BUFX3
-        1    7.056   BUFX6
+       46  389.491   AND3X2
+        3   29.635   AND4X1
+       55  543.312   AND4X2
+        1    9.878   AO211X1
+        7   69.149   AO211X2
+       70  691.488   AO21X2
+        8  101.606   AO22X2
+        8   90.317   AO31X2
+       27  266.717   AOAI211X1
+       21  177.811   AOI211X1
+       23  194.746   AOI21BX1
+       25    176.4   AOI21X1
+       43  424.771   AOI221X1
+       21  207.446   AOI22X1
+       12  101.606   AOI2B1X1
+       34  479.808   AOI2B2BX1
+       27  304.819   AOI2B2X1
+       30  254.016   AOI31X1
+        4   45.158   BUFX12
+        5  112.896   BUFX24
+      157  886.234   BUFX3
+        2   14.112   BUFX6
       673  1.9E+04   DFFRQX1
-       52  220.147   INVX1
-        2   19.757   MIN3X1
-      220 2.79E+03   MUX2X1
-       29  818.496   MUX4X3
-      150  1693.44   MUXI2X1
-       49  345.744   NAND2BX1
-        2   14.112   NAND2BX1P5
+       44  186.278   INVX1
+        2    8.467   INVX2
+        3   29.635   MIN3X1
+      229 2.91E+03   MUX2X1
+       23  649.152   MUX4X3
+      185 2.09E+03   MUXI2X1
+       23  162.288   NAND2BX1
         1    7.056   NAND2BX3
-      168  948.326   NAND2X1
-        1    5.645   NAND2X1P5
-        1    5.645   NAND2X3
-        1    9.878   NAND2X4
-        2   19.757   NAND3BX1
-       81  571.536   NAND3X1
-        3   21.168   NAND3X2
-        1    11.29   NAND4BX1
-       19   187.69   NAND4X2
-       23  162.288   NOR2BX1
-        1    7.056   NOR2BX2
-      301  1.7E+03   NOR2X1
+      194  1.1E+03   NAND2X1
+        2    11.29   NAND2X1P5
+        9   50.803   NAND2X2
+        2    11.29   NAND2X3
+        2   19.757   NAND2X4
+       73  515.088   NAND3X1
+        9   63.504   NAND3X2
+        8   79.027   NAND4X2
+       32  225.792   NOR2BX1
+        2   14.112   NOR2BX2
+      317 1.79E+03   NOR2X1
         4   22.579   NOR2X2
-       21  177.811   NOR3BX1
+        1    5.645   NOR2X3
+       16  135.475   NOR3BX1
         1    8.467   NOR3BX1P5
-       20   141.12   NOR3X1
-        6   42.336   NOR3X2
-        2   25.402   NOR4BBX1
-        1    11.29   NOR4BX1
+       15   105.84   NOR3X1
+        5    35.28   NOR3X2
+        4   56.448   NOR4BBX2
         1    11.29   NOR4BX2
-        4   39.514   NOR4X1
-        5   49.392   NOR4X2
-        7   69.149   OA211X2
-        8   67.738   OA21X2
-       18   152.41   OAI211X1
-       88  620.928   OAI21X1
-        1    7.056   OAI21X2
-       29  327.398   OAI221X1
-       27  266.717   OAI22X1
-       22  279.418   OAI2BB2X2
-        4   39.514   OAI31X1
-        1    9.878   OAI31X2
-      112 1.11E+03   OAOI211X1
-       10   98.784   OAOI211X2
-        7   49.392   OR2X2
-       12  101.606   OR3BX1
-        3   25.402   OR3BX2
-        4   39.514   OR4X1
-        1    9.878   OR4X2
+       53  523.555   NOR4X1
+        1    9.878   NOR4X2
+       10   98.784   OA211X2
+        6   50.803   OA21X2
+       30  254.016   OAI211X1
+       30   211.68   OAI21X1
+       27  304.819   OAI221X1
+       33  325.987   OAI22X1
+        1   14.112   OAI2B2BX1
+       43  546.134   OAI2BB2X2
+        3   29.635   OAI31X1
+        2   19.757   OAI31X2
+       22  217.325   OAOI211X1
+        4   28.224   OR2X2
+       10   84.672   OR3BX1
+        1    8.467   OR3X2
+        2   19.757   OR4X1
         1    4.234   TIEHI
         1    4.234   TIELO
-      125   1234.8   XNOR2X1
-      123 1.22E+03   XOR2X1
+      127 1.25E+03   XNOR2X1
+      128 1.26E+03   XOR2X1
 
-   Chip area for module '\pcie_axi_regs$croc_pcie_soc.i_user.i_pcie.u_regs': 41420.131200
-     of which used for sequential elements: 18994.752000 (45.86%)
+   Chip area for module '\pcie_axi_regs$croc_pcie_soc.i_user.i_pcie.u_regs': 40744.166400
+     of which used for sequential elements: 18994.752000 (46.62%)
+
+=== pcie_rx_fifo_sram$croc_pcie_soc.i_user.i_pcie.u_tl.u_rx.u_rx_fifo.gen_sram.i_fifo ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+     1881        - wires
+     1881        - wire bits
+      610        - public wires
+      610        - public wire bits
+       87        - ports
+       87        - port bits
+     1713 2.16E+04 cells
+        4   28.224   AND2X1
+        1    7.056   AND2X2
+        1    8.467   AND3X2
+        1    9.878   AND4X1
+       11  108.662   AND4X2
+        2   19.757   AOAI211X2
+        1    8.467   AOI21BX1
+        3   21.168   AOI21X1
+        2   14.112   AOI21X2
+        1    9.878   AOI221X1
+        1    8.467   AOI2B1X1
+        1    9.878   AOI2B1X2
+        2   16.934   AOI31X1
+        1    9.878   AOI31X2
+        2    11.29   BUFX1
+        3   33.869   BUFX12
+        1    5.645   BUFX2
+        3   67.738   BUFX24
+      114  643.507   BUFX3
+        5    35.28   BUFX6
+      310    7E+03   DFFQX1
+       46  1.3E+03   DFFRQX1
+        9   38.102   INVX1
+        1    4.234   INVX2
+        2   19.757   MIN3X1
+      167 2.12E+03   MUX2X1
+       25   317.52   MUX2X2
+       88 2.48E+03   MUX4X3
+      243 2.74E+03   MUXI2X1
+        2   22.579   MUXI2X2
+        7   49.392   NAND2BX1
+      243 1.37E+03   NAND2X1
+        1    5.645   NAND2X1P5
+        2    11.29   NAND2X2
+        1    9.878   NAND3BX1
+       10    70.56   NAND3X1
+        2   14.112   NAND3X2
+        3   29.635   NAND4X2
+        8   56.448   NOR2BX1
+        1    7.056   NOR2BX2
+       58  327.398   NOR2X1
+        1    9.878   NOR2X4
+        3   25.402   NOR3BX1
+       10    70.56   NOR3X1
+        2   14.112   NOR3X2
+        2   22.579   NOR4BX1
+        1    9.878   NOR4X1
+        1    8.467   OAI211X2
+      230  1622.88   OAI21X1
+        1    11.29   OAI221X1
+        1    9.878   OAI22X1
+        1    9.878   OAI31X2
+        1    9.878   OAOI211X1
+        2   14.112   OR2X2
+        2   16.934   OR3BX1
+        1    8.467   OR3BX2
+        4   39.514   OR4X1
+        1    4.234   TIEHI
+        1    4.234   TIELO
+       33  325.987   XNOR2X1
+       26  256.838   XOR2X1
+        2        - submodules
+        1        -   tc_sram_impl$croc_pcie_soc.i_user.i_pcie.u_tl.u_rx.u_rx_fifo.gen_sram.i_fifo.i_ram_data
+        1        -   tc_sram_impl$croc_pcie_soc.i_user.i_pcie.u_tl.u_rx.u_rx_fifo.gen_sram.i_fifo.i_ram_flags
+
+   Chip area for module '\pcie_rx_fifo_sram$croc_pcie_soc.i_user.i_pcie.u_tl.u_rx.u_rx_fifo.gen_sram.i_fifo': 21574.425600
+     of which used for sequential elements: 8297.856000 (38.46%)
 
 === pcie_tl_axi_top$croc_pcie_soc.i_user.i_pcie ===
 
@@ -2776,98 +2892,93 @@
         +----------Local Count, excluding submodules.
         |        +-Local Area, excluding submodules.
         |        | 
-     1848        - wires
-     1848        - wire bits
+     1830        - wires
+     1830        - wire bits
       673        - public wires
       673        - public wire bits
       502        - ports
       502        - port bits
-     1460 1.63E+04 cells
-       43  303.408   AND2X1
-        1    7.056   AND2X2
-        9   76.205   AND3BX1
+     1442 1.61E+04 cells
+       42  296.352   AND2X1
+       12  101.606   AND3BX1
         1    8.467   AND3BX2
-        9   76.205   AND3X2
-        6    59.27   AND4X2
-        2   19.757   AO211X1
-        5   49.392   AO211X2
-        8   79.027   AO21X2
-        2   25.402   AO22X2
+        7    59.27   AND3X2
+        5   49.392   AND4X2
+        7   69.149   AO211X2
+        5   49.392   AO21X2
+        8  101.606   AO22X1
+        1   12.701   AO22X2
         2   22.579   AO31X2
-       37  365.501   AOAI211X1
-        2   19.757   AOAI211X2
-        9   76.205   AOI211X1
-        1    8.467   AOI211X2
-        4   33.869   AOI21BX1
-       49  345.744   AOI21X1
-        2   14.112   AOI21X2
+       26  256.838   AOAI211X1
+        1    9.878   AOAI211X2
+       12  101.606   AOI211X1
+        7    59.27   AOI21BX1
+       51  359.856   AOI21X1
         6    59.27   AOI221X1
-       15  148.176   AOI22X1
-       21  177.811   AOI2B1X1
-        2   28.224   AOI2B2BX1
-        5   56.448   AOI2B2X1
+        1    11.29   AOI221X3
+        9   88.906   AOI22X1
+       12  101.606   AOI2B1X1
+        3   42.336   AOI2B2BX1
+        1    11.29   AOI2B2X1
         1   12.701   AOI2BB2X1
-        8   67.738   AOI31X1
+       11   93.139   AOI31X1
         2    11.29   BUFX1
-        2   22.579   BUFX12
-        2   45.158   BUFX24
-       87  491.098   BUFX3
-        1    7.056   BUFX6
+        1    11.29   BUFX12
+        1    5.645   BUFX2
+       75   423.36   BUFX3
+        3   21.168   BUFX6
       202  5.7E+03   DFFRQX1
-       45  190.512   INVX1
-        4   16.934   INVX2
-       30  296.352   MIN3X1
-        1    9.878   MIN3X2
-      117 1.49E+03   MUX2X1
-       74   835.43   MUXI2X1
-       30   211.68   NAND2BX1
-       98   553.19   NAND2X1
-        1    5.645   NAND2X1P5
+       58  245.549   INVX1
+        2    8.467   INVX2
+       33  325.987   MIN3X1
+      108 1.37E+03   MUX2X1
+       78  880.589   MUXI2X1
+       31  218.736   NAND2BX1
+        1    7.056   NAND2BX3
+       85  479.808   NAND2X1
+        4   22.579   NAND2X1P5
+        1    5.645   NAND2X2
+        1    5.645   NAND2X3
         1    9.878   NAND3BX1
-       40   282.24   NAND3X1
-        1    7.056   NAND3X2
-        2   19.757   NAND4X2
-       32  225.792   NOR2BX1
-        2   14.112   NOR2BX2
-       56  316.109   NOR2X1
+       46  324.576   NAND3X1
+        2   28.224   NAND4BBX1
+        2   22.579   NAND4BX1
+        3   29.635   NAND4X2
+       24  169.344   NOR2BX1
+        1    7.056   NOR2BX2
+       64  361.267   NOR2X1
         3   16.934   NOR2X2
         1    5.645   NOR2X3
         6   50.803   NOR3BX1
-        1    9.878   NOR3BX3
-       38  268.128   NOR3X1
-        1   14.112   NOR4BBX2
-        2   22.579   NOR4BX1
-        3   29.635   NOR4X1
-        2   19.757   NOR4X2
-        2   19.757   OA211X2
-       11   93.139   OA21X2
-       17  143.942   OAI211X1
-        2   16.934   OAI211X2
-       67  472.752   OAI21X1
-        1    7.056   OAI21X2
-        3   33.869   OAI221X1
-        7   69.149   OAI22X1
-        3   42.336   OAI2B2BX1
-        4   50.803   OAI2BB2X2
-        9   88.906   OAI31X1
-        1    9.878   OAI31X2
-       16  158.054   OAOI211X1
-        1    9.878   OAOI211X2
-       12   84.672   OR2X2
-       11   93.139   OR3BX1
-        1    8.467   OR3BX2
+       36  254.016   NOR3X1
+        3   21.168   NOR3X2
+        3   33.869   NOR4BX1
+        5   49.392   NOR4X1
+        1    9.878   NOR4X2
+        6    59.27   OA211X2
+        8   67.738   OA21X2
+       11   93.139   OAI211X1
+        1    8.467   OAI211X2
+       70   493.92   OAI21X1
+        2   14.112   OAI21X2
+        8   90.317   OAI221X1
+        6    59.27   OAI22X1
+        2   25.402   OAI2BB2X2
+        7   69.149   OAI31X1
+       24  237.082   OAOI211X1
+        8   56.448   OR2X2
+        7    59.27   OR3BX1
         1    8.467   OR3X1
-        2   16.934   OR3X2
-        6    59.27   OR4X1
+        5   49.392   OR4X1
+        1    9.878   OR4X2
         1    4.234   TIELO
-       88  869.299   XNOR2X1
-       56   553.19   XOR2X1
-        1    9.878   XOR2X2
+      110 1.09E+03   XNOR2X1
+       46  454.406   XOR2X1
         1        - submodules
         1        -   pcie_tl_fifo$croc_pcie_soc.i_user.i_pcie.u_tl.u_completer.u_cpl_buf
 
-   Chip area for module '\pcie_tl_completer$croc_pcie_soc.i_user.i_pcie.u_tl.u_completer': 16261.257600
-     of which used for sequential elements: 5701.248000 (35.06%)
+   Chip area for module '\pcie_tl_completer$croc_pcie_soc.i_user.i_pcie.u_tl.u_completer': 16065.100800
+     of which used for sequential elements: 5701.248000 (35.49%)
 
 === pcie_tl_fifo$croc_pcie_soc.i_user.i_pcie.u_ib.u_wq ===
 
@@ -2880,22 +2991,20 @@
       141        - public wire bits
        73        - ports
        73        - port bits
-      200 3.05E+03 cells
-        1    9.878   AO211X2
-        2   16.934   AOI211X1
-        1    8.467   AOI21BX1
-        1    7.056   AOI21X1
+      200 3.04E+03 cells
+        3   25.402   AOI211X1
         1    7.056   AOI21X2
-        5   28.224   BUFX3
-        6   42.336   BUFX6
+        1    8.467   AOI2B1X1
+        7   39.514   BUFX3
+        3   21.168   BUFX6
        64 1.45E+03   DFFQX1
         4  112.896   DFFRQX1
-        1    4.234   INVX1
-       97 1.23E+03   MUX2X1
-        2   22.579   MUXI2X1
-        3   16.934   NAND2X1
-        2   14.112   NOR2BX1
-        4   22.579   NOR2X1
+        3   12.701   INVX1
+       96 1.22E+03   MUX2X1
+        3   33.869   MUXI2X1
+        2    11.29   NAND2X1
+        6   33.869   NOR2X1
+        1    8.467   OAI211X1
         1    8.467   OAI211X2
         1    9.878   OAOI211X1
         1    9.878   XNOR2X1
@@ -2903,38 +3012,36 @@
         1    9.878   XOR2X1
         1    9.878   XOR2X2
 
-   Chip area for module '\pcie_tl_fifo$croc_pcie_soc.i_user.i_pcie.u_ib.u_wq': 3048.192000
-     of which used for sequential elements: 1557.964800 (51.11%)
+   Chip area for module '\pcie_tl_fifo$croc_pcie_soc.i_user.i_pcie.u_ib.u_wq': 3036.902400
+     of which used for sequential elements: 1557.964800 (51.30%)
 
 === pcie_tl_fifo$croc_pcie_soc.i_user.i_pcie.u_ob_rd.u_ar_q ===
 
         +----------Local Count, excluding submodules.
         |        +-Local Area, excluding submodules.
         |        | 
-      776        - wires
-      776        - wire bits
+      777        - wires
+      777        - wire bits
       481        - public wires
       481        - public wire bits
       243        - ports
       243        - port bits
-      654 1.04E+04 cells
-        1    9.878   AO211X2
-        2   16.934   AOI211X1
-        1    8.467   AOI21BX1
-        1    7.056   AOI21X1
+      655 1.04E+04 cells
+        3   25.402   AOI211X1
         1    7.056   AOI21X2
-        1   15.523   BUFX16
+        1    8.467   AOI2B1X1
+        1    11.29   BUFX12
         7  158.054   BUFX24
-       30  169.344   BUFX3
-        2   14.112   BUFX6
+       31  174.989   BUFX3
+        1    7.056   BUFX6
       234 5.28E+03   DFFQX1
         4  112.896   DFFRQX1
-        1    4.234   INVX1
-      352 4.47E+03   MUX2X1
-        2   22.579   MUXI2X1
-        3   16.934   NAND2X1
-        2   14.112   NOR2BX1
-        4   22.579   NOR2X1
+        3   12.701   INVX1
+      351 4.46E+03   MUX2X1
+        3   33.869   MUXI2X1
+        2    11.29   NAND2X1
+        6   33.869   NOR2X1
+        1    8.467   OAI211X1
         1    8.467   OAI211X2
         1    9.878   OAOI211X1
         1    9.878   XNOR2X1
@@ -2942,8 +3049,8 @@
         1    9.878   XOR2X1
         1    9.878   XOR2X2
 
-   Chip area for module '\pcie_tl_fifo$croc_pcie_soc.i_user.i_pcie.u_ob_rd.u_ar_q': 10411.833600
-     of which used for sequential elements: 5396.428800 (51.83%)
+   Chip area for module '\pcie_tl_fifo$croc_pcie_soc.i_user.i_pcie.u_ob_rd.u_ar_q': 10404.777600
+     of which used for sequential elements: 5396.428800 (51.86%)
 
 === pcie_tl_fifo$croc_pcie_soc.i_user.i_pcie.u_ob_rd.u_rq ===
 
@@ -2999,27 +3106,25 @@
        25        - public wire bits
        15        - ports
        15        - port bits
-       44  561.658 cells
-        1    9.878   AO211X2
-        2   16.934   AOI211X1
-        1    7.056   AOI21X1
+       44  558.835 cells
+        4   33.869   AOI211X1
         1    9.878   AOI2B1X2
         1    5.645   BUFX3
         6  135.475   DFFQX1
         4  112.896   DFFRQX1
-        1    4.234   INVX1
+        2    8.467   INVX1
        10  127.008   MUX2X1
         3   33.869   MUXI2X1
-        3   16.934   NAND2X1
-        3   21.168   NOR2BX1
-        4   22.579   NOR2X1
+        2    11.29   NAND2X1
+        2   14.112   NOR2BX1
+        5   28.224   NOR2X1
         1    8.467   OAI211X2
         1    9.878   XNOR2X1
         1    9.878   XNOR2X2
         1    9.878   XOR2X1
 
-   Chip area for module '\pcie_tl_fifo$croc_pcie_soc.i_user.i_pcie.u_ob_wr.u_b_q': 561.657600
-     of which used for sequential elements: 248.371200 (44.22%)
+   Chip area for module '\pcie_tl_fifo$croc_pcie_soc.i_user.i_pcie.u_ob_wr.u_b_q': 558.835200
+     of which used for sequential elements: 248.371200 (44.44%)
 
 === pcie_tl_fifo$croc_pcie_soc.i_user.i_pcie.u_ob_wr.u_ctx_q ===
 
@@ -3069,30 +3174,28 @@
         +----------Local Count, excluding submodules.
         |        +-Local Area, excluding submodules.
         |        | 
-      554        - wires
-      554        - wire bits
+      555        - wires
+      555        - wire bits
       341        - public wires
       341        - public wire bits
       173        - ports
       173        - port bits
-      467   7585.2 cells
-        1    9.878   AO211X2
-        2   16.934   AOI211X1
-        1    8.467   AOI21BX1
-        1    7.056   AOI21X1
+      468 7.45E+03 cells
+        3   25.402   AOI211X1
         1    7.056   AOI21X2
-        1    11.29   BUFX12
+        1    8.467   AOI2B1X1
         1   15.523   BUFX16
-       16  361.267   BUFX24
-       10   56.448   BUFX3
+        8  180.634   BUFX24
+       11   62.093   BUFX3
+        8   56.448   BUFX6
       164  3.7E+03   DFFQX1
         4  112.896   DFFRQX1
-        1    4.234   INVX1
-      247 3.14E+03   MUX2X1
-        2   22.579   MUXI2X1
-        3   16.934   NAND2X1
-        2   14.112   NOR2BX1
-        4   22.579   NOR2X1
+        3   12.701   INVX1
+      246 3.12E+03   MUX2X1
+        3   33.869   MUXI2X1
+        2    11.29   NAND2X1
+        6   33.869   NOR2X1
+        1    8.467   OAI211X1
         1    8.467   OAI211X2
         1    9.878   OAOI211X1
         1    9.878   XNOR2X1
@@ -3100,118 +3203,126 @@
         1    9.878   XOR2X1
         1    9.878   XOR2X2
 
-   Chip area for module '\pcie_tl_fifo$croc_pcie_soc.i_user.i_pcie.u_ob_wr.u_seg_q': 7585.200000
-     of which used for sequential elements: 3815.884800 (50.31%)
+   Chip area for module '\pcie_tl_fifo$croc_pcie_soc.i_user.i_pcie.u_ob_wr.u_seg_q': 7453.958400
+     of which used for sequential elements: 3815.884800 (51.19%)
 
 === pcie_tl_fifo$croc_pcie_soc.i_user.i_pcie.u_ob_wr.u_wbuf ===
 
         +----------Local Count, excluding submodules.
         |        +-Local Area, excluding submodules.
         |        | 
-     2856        - wires
-     2856        - wire bits
+     2866        - wires
+     2866        - wire bits
      1113        - public wires
      1113        - public wire bits
        77        - ports
        77        - port bits
-     2819 4.86E+04 cells
-        3   25.402   AND3BX1
-        2   19.757   AOAI211X2
-        1    9.878   AOI2B1X2
-       22  248.371   BUFX12
-      253 1.43E+03   BUFX3
-        4   28.224   BUFX6
+     2829 4.86E+04 cells
+        6   42.336   AND2X1
+        1    8.467   AND3BX1
+        1    9.878   AND4X1
+        1    9.878   AO211X2
+        2   19.757   AOAI211X1
+        2   16.934   AOI211X1
+        3   25.402   AOI211X2
+        4   28.224   AOI21X1
+        1    7.056   AOI21X2
+        1   14.112   AOI2B2BX2
+       18  203.213   BUFX12
+        1    5.645   BUFX2
+      254 1.43E+03   BUFX3
+       10    70.56   BUFX6
      1024 2.31E+04   DFFQX1
        12  338.688   DFFRQX1
-        5   21.168   INVX1
-        1    9.878   MIN3X1
-        1    9.878   MIN3X1P5
+        4   16.934   INVX1
+        1    5.645   INVX4
      1056 1.34E+04   MUX2X1
       320  9031.68   MUX4X3
-        1    11.29   MUXI2X1
-        3   21.168   NAND2BX1
-        4   22.579   NAND2X1
-        8   45.158   NAND2X1P5
+        6   42.336   NAND2BX1
+        7   39.514   NAND2X1
+       12   67.738   NAND2X1P5
         8   45.158   NAND2X3
-        3   29.635   NAND3BX1
-        1    7.056   NAND3X1
+        2   14.112   NAND3X1
+        1    11.29   NAND4BX1
         1    9.878   NAND4X2
-        4   28.224   NOR2BX1
-        1    7.056   NOR2BX2
-       19  107.251   NOR2X1
-       16   90.317   NOR2X2
-        2   16.934   NOR3BX1
-        3   21.168   NOR3X1
-        3   21.168   NOR3X2
-        1   12.701   NOR4BBX1
+        8   56.448   NOR2BX1
+        7   49.392   NOR2BX2
+       16   90.317   NOR2X1
+        4   33.869   NOR3BX1
+        2   14.112   NOR3X1
+        3   29.635   OA211X2
         2   16.934   OAI211X1
-        1    8.467   OAI211X2
-        3   21.168   OAI21X1
-        1    11.29   OAI221X2
+        4   28.224   OAI21X1
+        1    7.056   OAI21X2
         1   14.112   OAI2B2BX1
-        3   25.402   OR3BX1
-        1    8.467   OR3X2
-       17  167.933   XNOR2X1
+        1    9.878   OAI31X2
+        1    9.878   OAOI211X1
+       10   98.784   XNOR2X1
+        1    9.878   XNOR2X2
         7   69.149   XOR2X1
-        1    9.878   XOR2X2
+        2   19.757   XOR2X2
 
-   Chip area for module '\pcie_tl_fifo$croc_pcie_soc.i_user.i_pcie.u_ob_wr.u_wbuf': 48553.747200
-     of which used for sequential elements: 23459.788800 (48.32%)
+   Chip area for module '\pcie_tl_fifo$croc_pcie_soc.i_user.i_pcie.u_ob_wr.u_wbuf': 48608.784000
+     of which used for sequential elements: 23459.788800 (48.26%)
 
 === pcie_tl_fifo$croc_pcie_soc.i_user.i_pcie.u_tl.u_completer.u_cpl_buf ===
 
         +----------Local Count, excluding submodules.
         |        +-Local Area, excluding submodules.
         |        | 
-     2856        - wires
-     2856        - wire bits
+     2866        - wires
+     2866        - wire bits
      1113        - public wires
      1113        - public wire bits
        77        - ports
        77        - port bits
-     2819 4.86E+04 cells
-        3   25.402   AND3BX1
-        2   19.757   AOAI211X2
-        1    9.878   AOI2B1X2
-       22  248.371   BUFX12
-      253 1.43E+03   BUFX3
-        4   28.224   BUFX6
+     2829 4.86E+04 cells
+        6   42.336   AND2X1
+        1    8.467   AND3BX1
+        1    9.878   AND4X1
+        1    9.878   AO211X2
+        2   19.757   AOAI211X1
+        2   16.934   AOI211X1
+        3   25.402   AOI211X2
+        4   28.224   AOI21X1
+        1    7.056   AOI21X2
+        1   14.112   AOI2B2BX2
+       18  203.213   BUFX12
+        1    5.645   BUFX2
+      254 1.43E+03   BUFX3
+       10    70.56   BUFX6
      1024 2.31E+04   DFFQX1
        12  338.688   DFFRQX1
-        5   21.168   INVX1
-        1    9.878   MIN3X1
-        1    9.878   MIN3X1P5
+        4   16.934   INVX1
+        1    5.645   INVX4
      1056 1.34E+04   MUX2X1
       320  9031.68   MUX4X3
-        1    11.29   MUXI2X1
-        3   21.168   NAND2BX1
-        4   22.579   NAND2X1
-        8   45.158   NAND2X1P5
+        6   42.336   NAND2BX1
+        7   39.514   NAND2X1
+       12   67.738   NAND2X1P5
         8   45.158   NAND2X3
-        3   29.635   NAND3BX1
-        1    7.056   NAND3X1
+        2   14.112   NAND3X1
+        1    11.29   NAND4BX1
         1    9.878   NAND4X2
-        4   28.224   NOR2BX1
-        1    7.056   NOR2BX2
-       19  107.251   NOR2X1
-       16   90.317   NOR2X2
-        2   16.934   NOR3BX1
-        3   21.168   NOR3X1
-        3   21.168   NOR3X2
-        1   12.701   NOR4BBX1
+        8   56.448   NOR2BX1
+        7   49.392   NOR2BX2
+       16   90.317   NOR2X1
+        4   33.869   NOR3BX1
+        2   14.112   NOR3X1
+        3   29.635   OA211X2
         2   16.934   OAI211X1
-        1    8.467   OAI211X2
-        3   21.168   OAI21X1
-        1    11.29   OAI221X2
+        4   28.224   OAI21X1
+        1    7.056   OAI21X2
         1   14.112   OAI2B2BX1
-        3   25.402   OR3BX1
-        1    8.467   OR3X2
-       17  167.933   XNOR2X1
+        1    9.878   OAI31X2
+        1    9.878   OAOI211X1
+       10   98.784   XNOR2X1
+        1    9.878   XNOR2X2
         7   69.149   XOR2X1
-        1    9.878   XOR2X2
+        2   19.757   XOR2X2
 
-   Chip area for module '\pcie_tl_fifo$croc_pcie_soc.i_user.i_pcie.u_tl.u_completer.u_cpl_buf': 48553.747200
-     of which used for sequential elements: 23459.788800 (48.32%)
+   Chip area for module '\pcie_tl_fifo$croc_pcie_soc.i_user.i_pcie.u_tl.u_completer.u_cpl_buf': 48608.784000
+     of which used for sequential elements: 23459.788800 (48.26%)
 
 === pcie_tl_fifo$croc_pcie_soc.i_user.i_pcie.u_tl.u_requester.u_np ===
 
@@ -3369,266 +3480,199 @@
         +----------Local Count, excluding submodules.
         |        +-Local Area, excluding submodules.
         |        | 
-     7918        - wires
-     7918        - wire bits
+     7914        - wires
+     7914        - wire bits
      2872        - public wires
      2872        - public wire bits
        38        - ports
        38        - port bits
-     7902 1.34E+05 cells
-        2   14.112   AND2X1
-        8   56.448   AND2X1P5
-        9   76.205   AND3BX1
+     7898 1.35E+05 cells
+       19  134.064   AND2X1
+        4   33.869   AND3BX1
+        1    8.467   AND3BX2
         1    8.467   AND3X2
-        1    9.878   AND4X1
         3   29.635   AND4X2
         1    9.878   AO21X2
-        1    11.29   AO31X1
-        1    9.878   AOAI211X1
-        1    9.878   AOAI211X2
-        1    8.467   AOI21BX1
-        5    35.28   AOI21X1
+        4   28.224   AOI21X1
+        1    8.467   AOI2B1X1
+        1   14.112   AOI2B2BX2
+        1    8.467   AOI31X1
         1    9.878   AOI31X2
         1    5.645   BUFX1
-       17  191.923   BUFX12
-      742 4.19E+03   BUFX3
-       55   388.08   BUFX6
+       30  465.696   BUFX16
+        3   67.738   BUFX24
+      737 4.16E+03   BUFX3
+       39  275.184   BUFX6
      2816 6.36E+04   DFFQX1
        18  508.032   DFFRQX1
-        8   33.869   INVX1
+        4   16.934   INVX1
         1    4.234   INVX2
-        5   49.392   MIN3X1
-     2816 3.58E+04   MUX2X1
+        2   19.757   MIN3X1
+     2818 3.58E+04   MUX2X1
       935 2.64E+04   MUX4X3
-        1    11.29   MUXI2X1
-        9   63.504   NAND2BX1
-        2   14.112   NAND2BX1P5
-        8   56.448   NAND2BX2
-        5    35.28   NAND2BX3
-       89  502.387   NAND2X1
-       33  186.278   NAND2X3
-        1    9.878   NAND3BX3
-       17  119.952   NAND3X1
-        1    9.878   NAND4X2
-        9   63.504   NOR2BX1
-        6   42.336   NOR2BX2
-      160  903.168   NOR2X1
-        2    11.29   NOR2X2
-       36  203.213   NOR2X3
-        5   42.336   NOR3BX1
-        1    9.878   NOR3BX3
-        2   14.112   NOR3X1
-        5    35.28   NOR3X2
-        1    11.29   NOR4BX1
+       13   91.728   NAND2BX1
+      125    705.6   NAND2X1
+       40  225.792   NAND2X3
+        1    9.878   NAND3BX1
+       12   84.672   NAND3X1
+       13   91.728   NOR2BX1
+        1    7.056   NOR2BX2
+      121  683.021   NOR2X1
+        1    5.645   NOR2X2
+       21  118.541   NOR2X3
+       30  296.352   NOR2X4
+        1    8.467   NOR3BX1
+        8   56.448   NOR3X1
+        2   14.112   NOR3X2
         2   19.757   NOR4X2
+        1    9.878   OA211X1
         2   16.934   OA21X2
         1    8.467   OAI211X1
         3   21.168   OAI21X1
-        2   19.757   OAOI211X1
-        2   19.757   OAOI211X2
-        8   56.448   OR2X2
-       11   93.139   OR3BX1
-        1    9.878   OR4X2
-       17  167.933   XNOR2X1
-       11  108.662   XOR2X1
+        1    11.29   OAI221X1
+        1    9.878   OAOI211X1
+        1    9.878   OAOI211X2
+       16  112.896   OR2X2
+        1    7.056   OR2X3
+        3   25.402   OR3BX1
+        1    8.467   OR3X1
+        2   16.934   OR3X2
+        1    9.878   OR4X1
+       19   187.69   XNOR2X1
+        1    9.878   XNOR2X2
+       12  118.541   XOR2X1
 
-   Chip area for module '\pcie_tl_fifo$croc_pcie_soc.i_user.i_pcie.u_tl.u_rx.u_len_fifo': 134284.147200
-     of which used for sequential elements: 64091.059200 (47.73%)
+   Chip area for module '\pcie_tl_fifo$croc_pcie_soc.i_user.i_pcie.u_tl.u_rx.u_len_fifo': 134583.321600
+     of which used for sequential elements: 64091.059200 (47.62%)
 
 === pcie_tl_fifo$croc_pcie_soc.i_user.i_pcie.u_tl.u_rx.u_rx_fifo ===
 
         +----------Local Count, excluding submodules.
         |        +-Local Area, excluding submodules.
         |        | 
-   209667        - wires
-   209667        - wire bits
-    69743        - public wires
-    69743        - public wire bits
+       87        - wires
+       87        - wire bits
+       87        - public wires
+       87        - public wire bits
        87        - ports
        87        - port bits
-   209628 3.22E+06 cells
-     2022 1.43E+04   AND2X1
-      209 1.77E+03   AND3BX1
-        2   16.934   AND3BX2
-        1    8.467   AND3X2
-        1    9.878   AND4X1
-        5   49.392   AND4X2
-        1    9.878   AO211X1
-        1    9.878   AO21X2
-     1768 1.75E+04   AOAI211X1
-        3   29.635   AOAI211X2
-     2517 2.13E+04   AOI211X1
-      115   811.44   AOI21X1
-     5575 5.51E+04   AOI221X1
-        1    9.878   AOI22X1
-        2   16.934   AOI2B1X1
-        1    9.878   AOI2B1X2
-      207  1752.71   AOI31X1
-        1    5.645   BUFX1
-       18  203.213   BUFX12
-    19867 1.12E+05   BUFX3
-     2060 1.45E+04   BUFX6
-    69632 1.57E+06   DFFQX1
-       24  677.376   DFFRQX1
-       12   50.803   INVX1
-        5   21.168   INVX2
-        1    4.234   INVX3
-        8   79.027   MIN3X1
-    74494 9.46E+05   MUX2X1
-     8398 2.37E+05   MUX4X3
-    11119 1.26E+05   MUXI2X1
-       13   91.728   NAND2BX1
-        2   14.112   NAND2BX1P5
-        2   14.112   NAND2BX3
-       83  468.518   NAND2X1
-       12   67.738   NAND2X1P5
-      512 2.89E+03   NAND2X2
-      192 1.08E+03   NAND2X3
-        1    9.878   NAND3BX1
-        1    9.878   NAND3BX2
-      119  839.664   NAND3X1
-      612 4.32E+03   NAND3X2
-        1    11.29   NAND4BX1
-      105 1.04E+03   NAND4X2
-     2049 1.45E+04   NOR2BX1
-        1    7.056   NOR2BX2
-      268 1.51E+03   NOR2X1
-       46  259.661   NOR2X2
-      288 1.63E+03   NOR2X3
-        3   25.402   NOR3BX1
-        2   16.934   NOR3BX1P5
-       14   98.784   NOR3X1
-      348 2.46E+03   NOR3X2
-      102 1.01E+03   NOR4X1
-      172  1.7E+03   OA211X2
-        1    8.467   OA21X2
-     1974 1.67E+04   OAI211X1
-      179 1.26E+03   OAI21X1
-     1734 1.96E+04   OAI221X1
-     2620 2.59E+04   OAI22X1
-        4   39.514   OAI31X1
-        1    9.878   OAI31X2
-        1    9.878   OAOI211X1
-        1    9.878   OAOI211X2
-       10    70.56   OR2X2
-       10   84.672   OR3BX1
-        4   33.869   OR3BX2
-        3   25.402   OR3X2
-       38  375.379   OR4X1
-       19   187.69   XNOR2X1
-       10   98.784   XOR2X1
-        1    9.878   XOR2X2
+        1        - submodules
+        1        -   pcie_rx_fifo_sram$croc_pcie_soc.i_user.i_pcie.u_tl.u_rx.u_rx_fifo.gen_sram.i_fifo
 
-   Chip area for module '\pcie_tl_fifo$croc_pcie_soc.i_user.i_pcie.u_tl.u_rx.u_rx_fifo': 3219686.668801
-     of which used for sequential elements: 1572912.230401 (48.85%)
+   Chip area for module '\pcie_tl_fifo$croc_pcie_soc.i_user.i_pcie.u_tl.u_rx.u_rx_fifo': 0.000000
+     of which used for sequential elements: 0.000000 (-nan%)
 
 === pcie_tl_requester$croc_pcie_soc.i_user.i_pcie.u_tl.u_requester ===
 
         +----------Local Count, excluding submodules.
         |        +-Local Area, excluding submodules.
         |        | 
-     6774        - wires
-     6774        - wire bits
-     1637        - public wires
-     1637        - public wire bits
+     6677        - wires
+     6677        - wire bits
+     1633        - public wires
+     1633        - public wire bits
       446        - ports
       446        - port bits
-     6371 8.07E+04 cells
-       46  324.576   AND2X1
-        1    7.056   AND2X1P5
-       57   482.63   AND3BX1
-        1    8.467   AND3BX2
-       18   152.41   AND3X2
-        1    9.878   AND4X1
-       15  148.176   AND4X2
-       32  316.109   AO211X2
-       14  138.298   AO21X2
+     6274 8.01E+04 cells
+       57  402.192   AND2X1
+        2   14.112   AND2X1P5
+        3   21.168   AND2X2
+       46  389.491   AND3BX1
+       10   84.672   AND3X2
+       19   187.69   AND4X2
+        5   49.392   AO211X1
+       15  148.176   AO211X2
+        9   88.906   AO21X2
+        1   12.701   AO22X1
         2   25.402   AO22X2
-        7   79.027   AO31X2
-       86  849.542   AOAI211X1
+       16  180.634   AO31X2
+       76  750.758   AOAI211X1
         3   29.635   AOAI211X2
-       78  660.442   AOI211X1
-        4   33.869   AOI211X2
-       13  110.074   AOI21BX1
-      109  769.104   AOI21X1
-        2   14.112   AOI21X2
-       21  207.446   AOI221X1
-        1    11.29   AOI221X3
-       20  197.568   AOI22X1
-        1    9.878   AOI22X2
-       35  296.352   AOI2B1X1
-        1   14.112   AOI2B2BX1
-        4   45.158   AOI2B2X1
-        2   25.402   AOI2BB2X2
-       63  533.434   AOI31X1
-        1    5.645   BUFX1
-        1    5.645   BUFX2
-      502  2833.69   BUFX3
-        4   28.224   BUFX6
-     1008 2.84E+04   DFFRQX1
-      153  647.741   INVX1
-        3   12.701   INVX2
-        2    8.467   INVX3
-       40  395.136   MIN3X1
-        3   29.635   MIN3X2
-      754 9.58E+03   MUX2X1
-      332 9.37E+03   MUX4X3
-      424  4786.79   MUXI2X1
-        5   56.448   MUXI2X2
-       67  472.752   NAND2BX1
-      313 1.77E+03   NAND2X1
-        3   16.934   NAND2X1P5
-        2    11.29   NAND2X2
-        6   33.869   NAND2X3
-       12  118.541   NAND3BX1
-        1    9.878   NAND3BX3
-      149 1.05E+03   NAND3X1
-        7   49.392   NAND3X2
-        6   67.738   NAND4BX1
-       11  108.662   NAND4X2
-      106  747.936   NOR2BX1
-        1    7.056   NOR2BX2
-      479  2.7E+03   NOR2X1
-        4   22.579   NOR2X2
-        2    11.29   NOR2X3
-       50   423.36   NOR3BX1
-        1    9.878   NOR3BX3
-      176 1.24E+03   NOR3X1
-        3   21.168   NOR3X2
+       58  491.098   AOI211X1
+        2   16.934   AOI211X2
+        8   67.738   AOI21BX1
+        1    9.878   AOI21BX2
+      101  712.656   AOI21X1
+        6   42.336   AOI21X2
+       23  227.203   AOI221X1
+       15  148.176   AOI22X1
+        1    9.878   AOI22X1P5
+       38  321.754   AOI2B1X1
+        2   28.224   AOI2B2BX1
+        7   79.027   AOI2B2X1
+       74  626.573   AOI31X1
+        1    9.878   AOI31X2
+        2    11.29   BUFX1
+      482 2.72E+03   BUFX3
+        1    7.056   BUFX6
+        1    11.29   BUFX8
+     1006 2.84E+04   DFFRQX1
+      141  596.938   INVX1
+        5   21.168   INVX2
+        1    4.234   INVX3
+       34  335.866   MIN3X1
+        2   19.757   MIN3X1P5
+        1    9.878   MIN3X2
+      719 9.13E+03   MUX2X1
+      352 9.93E+03   MUX4X3
+      434  4.9E+03   MUXI2X1
+        4   45.158   MUXI2X2
+       62  437.472   NAND2BX1
+        1    7.056   NAND2BX1P5
+        1    7.056   NAND2BX3
+      315 1.78E+03   NAND2X1
+        2    11.29   NAND2X1P5
+        9   50.803   NAND2X2
+        2    11.29   NAND2X3
+        4   39.514   NAND3BX1
+      119  839.664   NAND3X1
+        1    7.056   NAND3X2
+        1   14.112   NAND4BBX1
+        7   79.027   NAND4BX1
+        9   88.906   NAND4X2
+      115   811.44   NOR2BX1
+        3   21.168   NOR2BX2
+      505 2.85E+03   NOR2X1
+        6   33.869   NOR2X2
+        3   16.934   NOR2X3
+       52  440.294   NOR3BX1
+        2   16.934   NOR3BX1P5
+      153 1.08E+03   NOR3X1
+        9   63.504   NOR3X2
         2   25.402   NOR4BBX1
-        6   67.738   NOR4BX1
-        1    11.29   NOR4BX2
-       10   98.784   NOR4X1
+       13  146.765   NOR4BX1
+        6    59.27   NOR4X1
         1    9.878   NOR4X2
-        1    9.878   OA211X1
-       21  207.446   OA211X2
-       39  330.221   OA21X2
-       46  389.491   OAI211X1
-        9   76.205   OAI211X2
-      186 1.31E+03   OAI21X1
-        3   21.168   OAI21X2
-       19  214.502   OAI221X1
-       29  286.474   OAI22X1
-        2   19.757   OAI22X2
-        7   98.784   OAI2B2BX1
-        1   14.112   OAI2B2BX2
-        2   25.402   OAI2BB2X2
-       51  503.798   OAI31X1
-        1    9.878   OAI31X2
-      114 1.13E+03   OAOI211X1
-        5   49.392   OAOI211X2
-       40   282.24   OR2X2
-      117  990.662   OR3BX1
-        1    8.467   OR3BX2
-       24  203.213   OR3X2
-       16  158.054   OR4X1
+        3   29.635   OA211X1
+       30  296.352   OA211X2
+       34  287.885   OA21X2
+       45  381.024   OAI211X1
+        6   50.803   OAI211X2
+      206 1.45E+03   OAI21X1
+        8   56.448   OAI21X2
+       21  237.082   OAI221X1
+        1    11.29   OAI221X2
+       38  375.379   OAI22X1
+        2   28.224   OAI2B2BX1
+        1   12.701   OAI2BB2X2
+       71  701.366   OAI31X1
+        3   29.635   OAI31X2
+       98  968.083   OAOI211X1
+        9   88.906   OAOI211X2
+        1    7.056   OR2X1
+       59  416.304   OR2X2
+       90  762.048   OR3BX1
+        2   16.934   OR3BX2
+        1    8.467   OR3X1
+       13  110.074   OR3X2
+       12  118.541   OR4X1
         1    4.234   TIELO
-      195 1.93E+03   XNOR2X1
-        6    59.27   XNOR2X2
-        6  127.008   XNOR3X1
-        1   21.168   XNOR3X2
-      137 1.35E+03   XOR2X1
-        1    9.878   XOR2X2
+      180 1.78E+03   XNOR2X1
+       10   98.784   XNOR2X2
+        3   63.504   XNOR3X1
+        2   42.336   XNOR3X2
+      130 1.28E+03   XOR2X1
+        3   29.635   XOR2X2
         1   21.168   XOR3X1
         1   21.168   XOR3X2
         3        - submodules
@@ -3636,98 +3680,101 @@
         1        -   pcie_tl_fifo$croc_pcie_soc.i_user.i_pcie.u_tl.u_requester.u_p_data
         1        -   pcie_tl_fifo$croc_pcie_soc.i_user.i_pcie.u_tl.u_requester.u_p_hdr
 
-   Chip area for module '\pcie_tl_requester$croc_pcie_soc.i_user.i_pcie.u_tl.u_requester': 80696.649600
-     of which used for sequential elements: 28449.792000 (35.26%)
+   Chip area for module '\pcie_tl_requester$croc_pcie_soc.i_user.i_pcie.u_tl.u_requester': 80057.376000
+     of which used for sequential elements: 28393.344000 (35.47%)
 
 === pcie_tl_rx$croc_pcie_soc.i_user.i_pcie.u_tl.u_rx ===
 
         +----------Local Count, excluding submodules.
         |        +-Local Area, excluding submodules.
         |        | 
-     3196        - wires
-     3196        - wire bits
+     3245        - wires
+     3245        - wire bits
       876        - public wires
       876        - public wire bits
       540        - ports
       540        - port bits
-     2967 3.56E+04 cells
-       98  691.488   AND2X1
-        2   14.112   AND2X2
+     3016 3.53E+04 cells
+       96  677.376   AND2X1
        33  279.418   AND3BX1
-       14  118.541   AND3X2
-        1    9.878   AND4X1
+       15  127.008   AND3X2
+        3   29.635   AND4X1
        31   306.23   AND4X2
-        7   69.149   AO211X2
-       50   493.92   AO21X2
-        3   33.869   AO31X2
-       77  760.637   AOAI211X1
-        1    9.878   AOAI211X2
-       19  160.877   AOI211X1
-        1    8.467   AOI211X2
-       13  110.074   AOI21BX1
-       57  402.192   AOI21X1
-        1    7.056   AOI21X2
+       12  118.541   AO211X2
+        5   49.392   AO21X2
+        2   25.402   AO22X2
+        2   22.579   AO31X2
+       39  385.258   AOAI211X1
+        2   19.757   AOAI211X2
+       24  203.213   AOI211X1
+        2   16.934   AOI21BX1
+       65   458.64   AOI21X1
        11  108.662   AOI221X1
         5   49.392   AOI22X1
-       23  194.746   AOI2B1X1
-        2   22.579   AOI2B2X1
-        1   12.701   AOI2BB2X1
-       17  143.942   AOI31X1
-        1    5.645   BUFX1
-        1   15.523   BUFX16
-        5  112.896   BUFX24
-      159  897.523   BUFX3
-        2   14.112   BUFX6
+       35  296.352   AOI2B1X1
+        3   33.869   AOI2B2X1
+       16  135.475   AOI31X1
+        3   16.934   BUFX1
+        4   45.158   BUFX12
+        1    5.645   BUFX2
+        2   45.158   BUFX24
+      160  903.168   BUFX3
+        5    35.28   BUFX6
       524 1.48E+04   DFFRQX1
-       71  300.586   INVX1
-        4   16.934   INVX2
-       33  325.987   MIN3X1
-      333 4.23E+03   MUX2X1
-        6  169.344   MUX4X3
-       71  801.562   MUXI2X1
-       37  261.072   NAND2BX1
-      213  1.2E+03   NAND2X1
-        3   16.934   NAND2X1P5
+      128  541.901   INVX1
+        2    8.467   INVX2
+        1    4.234   INVX3
+       24  237.082   MIN3X1
+      326 4.14E+03   MUX2X1
+        4  112.896   MUX4X3
+       34  383.846   MUXI2X1
+       56  395.136   NAND2BX1
+      232 1.31E+03   NAND2X1
+        1    5.645   NAND2X2
         1    5.645   NAND2X3
         3   29.635   NAND3BX1
-       59  416.304   NAND3X1
-        2   14.112   NAND3X2
-       18  177.811   NAND4X2
-       60   423.36   NOR2BX1
-      202  1140.25   NOR2X1
+       80   564.48   NAND3X1
+       30   211.68   NAND3X2
+        1   14.112   NAND4BBX1
+        3   33.869   NAND4BX1
+       19   187.69   NAND4X2
+       33  232.848   NOR2BX1
+        1    7.056   NOR2BX2
+      168  948.326   NOR2X1
         1    5.645   NOR2X2
-       65  550.368   NOR3BX1
-       68  479.808   NOR3X1
+        1    5.645   NOR2X3
+       11   93.139   NOR3BX1
+       57  402.192   NOR3X1
+        3   21.168   NOR3X2
         2   25.402   NOR4BBX1
-        9  101.606   NOR4BX1
-       19   187.69   NOR4X1
-        2   19.757   NOR4X2
-       18  177.811   OA211X2
-       12  101.606   OA21X2
-       28  237.082   OAI211X1
+        8   90.317   NOR4BX1
+       13  128.419   NOR4X1
+        1    9.878   OA211X1
+       16  158.054   OA211X2
+       16  135.475   OA21X2
+       50   423.36   OAI211X1
         1    8.467   OAI211X2
-       72  508.032   OAI21X1
-       11  124.186   OAI221X1
-        3   29.635   OAI22X1
+      186 1.31E+03   OAI21X1
+        2   14.112   OAI21X2
+        7   79.027   OAI221X1
+        5   49.392   OAI22X1
         1   14.112   OAI2B2BX1
-        1   12.701   OAI2BB2X2
-       13  128.419   OAI31X1
+       17  167.933   OAI31X1
        38  375.379   OAOI211X1
-        1    9.878   OAOI211X2
-       12   84.672   OR2X2
-       28  237.082   OR3BX1
-        2   16.934   OR3X2
-       17  167.933   OR4X1
-        1    9.878   OR4X2
+       15   105.84   OR2X2
+       31  262.483   OR3BX1
+        3   25.402   OR3X2
+       20  197.568   OR4X1
         1    4.234   TIELO
-      180 1.78E+03   XNOR2X1
-       86  849.542   XOR2X1
+      162  1.6E+03   XNOR2X1
+        1   21.168   XNOR3X1
+      100   987.84   XOR2X1
         2        - submodules
         1        -   pcie_tl_fifo$croc_pcie_soc.i_user.i_pcie.u_tl.u_rx.u_len_fifo
         1        -   pcie_tl_fifo$croc_pcie_soc.i_user.i_pcie.u_tl.u_rx.u_rx_fifo
 
-   Chip area for module '\pcie_tl_rx$croc_pcie_soc.i_user.i_pcie.u_tl.u_rx': 35620.099200
-     of which used for sequential elements: 14789.376000 (41.52%)
+   Chip area for module '\pcie_tl_rx$croc_pcie_soc.i_user.i_pcie.u_tl.u_rx': 35282.822400
+     of which used for sequential elements: 14789.376000 (41.92%)
 
 === pcie_tl_top$croc_pcie_soc.i_user.i_pcie.u_tl ===
 
@@ -3757,117 +3804,124 @@
         +----------Local Count, excluding submodules.
         |        +-Local Area, excluding submodules.
         |        | 
-     2628        - wires
-     2628        - wire bits
+     2753        - wires
+     2753        - wire bits
       676        - public wires
       676        - public wire bits
       530        - ports
       530        - port bits
-     2192 2.19E+04 cells
-       45   317.52   AND2X1
+     2317 2.34E+04 cells
+       84  592.704   AND2X1
         1    7.056   AND2X1P5
-        1    7.056   AND2X2
-       32   270.95   AND3BX1
-        3   25.402   AND3BX2
-        2   16.934   AND3X1
-        9   76.205   AND3X2
-        3   29.635   AND4X1
-       14  138.298   AND4X2
-        4   39.514   AO211X1
-       23  227.203   AO211X2
-       15  148.176   AO21X2
-        1   12.701   AO22X1
-        4   50.803   AO22X2
-        1    11.29   AO31X2
-       73  721.123   AOAI211X1
-        3   29.635   AOAI211X2
-       42  355.622   AOI211X1
+       30  254.016   AND3BX1
+        2   16.934   AND3BX2
+        4   33.869   AND3X2
+       21  207.446   AND4X2
+        1    9.878   AO211X1
+       26  256.838   AO211X2
+       13  128.419   AO21X2
+        8  101.606   AO22X2
+        4   45.158   AO31X2
+       72  711.245   AOAI211X1
+        4   39.514   AOAI211X2
+       47  397.958   AOI211X1
         3   25.402   AOI211X2
-        4   33.869   AOI21BX1
-       64  451.584   AOI21X1
+        3   25.402   AOI21BX1
+       65   458.64   AOI21X1
         3   21.168   AOI21X2
-       27  266.717   AOI221X1
-       17  191.923   AOI221X2
-       10  112.896   AOI221X3
-        5   49.392   AOI22X1
-        2   19.757   AOI22X1P5
-        1    9.878   AOI22X2
-       62  524.966   AOI2B1X1
-        1    9.878   AOI2B1X2
-        4   45.158   AOI2B2X1
-       31  262.483   AOI31X1
-        2   19.757   AOI31X2
-        1    5.645   BUFX1
-        5   56.448   BUFX12
-        1   15.523   BUFX16
-        2   45.158   BUFX24
-      139  784.627   BUFX3
+       19   187.69   AOI221X1
+       23  259.661   AOI221X2
+        5   56.448   AOI221X3
+       10   98.784   AOI22X1
+       45  381.024   AOI2B1X1
+        1   14.112   AOI2B2BX1
+       37  417.715   AOI2B2X1
+       27  228.614   AOI31X1
+        1    5.645   BUFX2
+      159  897.523   BUFX3
         7   49.392   BUFX6
       199 5.62E+03   DFFRQX1
-       84  355.622   INVX1
-        4   16.934   INVX2
-       26  256.838   MIN3X1
-        2   19.757   MIN3X2
-       22  279.418   MUX2X1
+       94  397.958   INVX1
+        1    4.234   INVX2
+       22  217.325   MIN3X1
+       66  838.253   MUX2X1
         1   28.224   MUX4X3
-      180 2.03E+03   MUXI2X1
+      222 2.51E+03   MUXI2X1
         1    11.29   MUXI2X2
-       21  148.176   NAND2BX1
-        2   14.112   NAND2BX1P5
-      159  897.523   NAND2X1
-        2    11.29   NAND2X1P5
+       44  310.464   NAND2BX1
+      106  598.349   NAND2X1
+        5   28.224   NAND2X1P5
         2    11.29   NAND2X2
-        3   16.934   NAND2X3
-        1    9.878   NAND2X4
-        4   39.514   NAND3BX1
-       48  338.688   NAND3X1
-        3   21.168   NAND3X2
-        1   14.112   NAND4BBX2
-        3   33.869   NAND4BX1
-       11  108.662   NAND4X2
-       61  430.416   NOR2BX1
-      124  699.955   NOR2X1
-        2    11.29   NOR2X2
-        3   16.934   NOR2X3
-        9   76.205   NOR3BX1
-       29  204.624   NOR3X1
-        3   21.168   NOR3X2
+        2    11.29   NAND2X3
+        2   19.757   NAND3BX1
+       71  500.976   NAND3X1
+        2   14.112   NAND3X2
+        1   14.112   NAND4BBX1
+        4   45.158   NAND4BX1
+        3   33.869   NAND4BX2
+       16  158.054   NAND4X2
+       36  254.016   NOR2BX1
+      112  632.218   NOR2X1
+        3   16.934   NOR2X2
+        1    5.645   NOR2X3
+        7    59.27   NOR3BX1
+       27  190.512   NOR3X1
+        4   28.224   NOR3X2
         2   25.402   NOR4BBX1
-        3   33.869   NOR4BX1
+        2   22.579   NOR4BX1
+        1    11.29   NOR4BX2
        22  217.325   NOR4X1
-        1    9.878   NOR4X2
-        3   29.635   OA211X1
-       13  128.419   OA211X2
-       13  110.074   OA21X2
-       53  448.762   OAI211X1
-        1    8.467   OAI211X2
-      120   846.72   OAI21X1
-        5    35.28   OAI21X2
-       11  124.186   OAI221X1
-        8   79.027   OAI22X1
-        1    9.878   OAI22X2
-        1   14.112   OAI2B2BX1
-        1   14.112   OAI2B2BX1P5
-        3   38.102   OAI2BB2X2
-       16  158.054   OAI31X1
-        1    9.878   OAI31X2
-       40  395.136   OAOI211X1
-        4   39.514   OAOI211X2
-       12   84.672   OR2X2
-       24  203.213   OR3BX1
-        1    8.467   OR3BX2
-        7    59.27   OR3X2
-        6    59.27   OR4X1
+        2   19.757   NOR4X2
+        2   19.757   OA211X1
+       16  158.054   OA211X2
+       12  101.606   OA21X2
+       23  194.746   OAI211X1
+        3   25.402   OAI211X2
+      115   811.44   OAI21X1
+        3   21.168   OAI21X2
+       10  112.896   OAI221X1
+        1    11.29   OAI221X2
+       10   98.784   OAI22X1
+        9  127.008   OAI2B2BX1
+        2   25.402   OAI2BB2X2
+       36  355.622   OAI31X1
+        5   49.392   OAI31X2
+       38  375.379   OAOI211X1
+        2   19.757   OAOI211X2
+       16  112.896   OR2X2
+       38  321.754   OR3BX1
+       12  101.606   OR3X2
+        7   69.149   OR4X1
         1    4.234   TIELO
-       95  938.448   XNOR2X1
-        1    9.878   XNOR2X2
-        4   84.672   XNOR3X1
-       40  395.136   XOR2X1
-        1    9.878   XOR2X2
-        1   21.168   XOR3X2
+      105 1.04E+03   XNOR2X1
+        3   63.504   XNOR3X1
+       39  385.258   XOR2X1
+        1   21.168   XOR3X1
 
-   Chip area for module '\pcie_tl_tx$croc_pcie_soc.i_user.i_pcie.u_tl.u_tx': 21883.478400
-     of which used for sequential elements: 5616.576000 (25.67%)
+   Chip area for module '\pcie_tl_tx$croc_pcie_soc.i_user.i_pcie.u_tl.u_tx': 23403.340800
+     of which used for sequential elements: 5616.576000 (24.00%)
+
+=== pclk_gen$croc_pcie_soc.i_user.i_pclk_gen ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+       13        - wires
+       13        - wire bits
+       10        - public wires
+       10        - public wire bits
+        3        - ports
+        3        - port bits
+       11  163.699 cells
+        4  112.896   DFFRQX1
+        1    4.234   INVX1
+        1   12.701   MUX2X1
+        3   21.168   NAND2BX1
+        1    5.645   NOR2X2
+        1    7.056   OAI21X1
+
+   Chip area for module '\pclk_gen$croc_pcie_soc.i_user.i_pclk_gen': 163.699200
+     of which used for sequential elements: 112.896000 (68.97%)
 
 === soc_ctrl_regs$croc_pcie_soc.i_croc.i_soc_ctrl ===
 
@@ -4652,12 +4706,50 @@
    Chip area for module '\tc_sram_impl$croc_pcie_soc.i_croc.gen_sram_bank[3].i_sram': 79728.364800
      of which used for sequential elements: 0.000000 (0.00%)
 
+=== tc_sram_impl$croc_pcie_soc.i_user.i_pcie.u_tl.u_rx.u_rx_fifo.gen_sram.i_fifo.i_ram_data ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+      154        - wires
+      154        - wire bits
+      153        - public wires
+      153        - public wire bits
+      152        - ports
+      152        - port bits
+        3 2.64E+05 cells
+        1    4.234   INVX1
+        1 2.64E+05   RM_IHPSG13_1P_1024x64_c2_bm_bist
+        1    4.234   TIELO
+
+   Chip area for module '\tc_sram_impl$croc_pcie_soc.i_user.i_pcie.u_tl.u_rx.u_rx_fifo.gen_sram.i_fifo.i_ram_data': 263954.608000
+     of which used for sequential elements: 0.000000 (0.00%)
+
+=== tc_sram_impl$croc_pcie_soc.i_user.i_pcie.u_tl.u_rx.u_rx_fifo.gen_sram.i_fifo.i_ram_flags ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+      158        - wires
+      158        - wire bits
+      157        - public wires
+      157        - public wire bits
+      156        - ports
+      156        - port bits
+        3  50497.6 cells
+        1    4.234   INVX1
+        1 5.05E+04   RM_IHPSG13_1P_64x64_c2_bm_bist
+        1    4.234   TIELO
+
+   Chip area for module '\tc_sram_impl$croc_pcie_soc.i_user.i_pcie.u_tl.u_rx.u_rx_fifo.gen_sram.i_fifo.i_ram_flags': 50497.600000
+     of which used for sequential elements: 0.000000 (0.00%)
+
 === design hierarchy ===
 
         +----------Count including submodules.
         |        +-Area including submodules.
         |        | 
-   317114 5.02E+06 croc_pcie_soc
+   109871 2.15E+06 croc_pcie_soc
      4860 4.17E+04 croc_domain$croc_pcie_soc.i_croc
       396 3.33E+03   bootrom$croc_pcie_soc.i_croc.i_bootrom
       746 9.88E+03   clint$croc_pcie_soc.i_croc.i_clint
@@ -4687,7 +4779,7 @@
         3   84.672         sync$croc_pcie_soc.i_croc.i_dmi_jtag.i_dmi_cdc.i_cdc_resp.i_dst.i_sync
       116  1810.57       cdc_2phase_src_clearable$croc_pcie_soc.i_croc.i_dmi_jtag.i_dmi_cdc.i_cdc_resp.i_src
         3   84.672         sync$croc_pcie_soc.i_croc.i_dmi_jtag.i_dmi_cdc.i_cdc_resp.i_src.i_sync
-       65  650.563         cdc_reset_ctrlr_half$croc_pcie_soc.i_croc.i_dmi_jtag.i_dmi_cdc.i_cdc_resp.i_cdc_reset_ctrlr.i_cdc_reset_ctrlr_half_a
+       68  683.021         cdc_reset_ctrlr_half$croc_pcie_soc.i_croc.i_dmi_jtag.i_dmi_cdc.i_cdc_resp.i_cdc_reset_ctrlr.i_cdc_reset_ctrlr_half_a
        11   141.12           cdc_4phase_dst$croc_pcie_soc.i_croc.i_dmi_jtag.i_dmi_cdc.i_cdc_resp.i_cdc_reset_ctrlr.i_cdc_reset_ctrlr_half_a.i_state_transition_cdc_dst
         2   56.448             sync$croc_pcie_soc.i_croc.i_dmi_jtag.i_dmi_cdc.i_cdc_resp.i_cdc_reset_ctrlr.i_cdc_reset_ctrlr_half_a.i_state_transition_cdc_dst.i_sync
        19  266.717           cdc_4phase_src$croc_pcie_soc.i_croc.i_dmi_jtag.i_dmi_cdc.i_cdc_resp.i_cdc_reset_ctrlr.i_cdc_reset_ctrlr_half_a.i_state_transition_cdc_src
@@ -4716,7 +4808,7 @@
         2   56.448     sync$croc_pcie_soc.i_croc.i_gpio.gen_gpios[7].i_sync
         2   56.448     sync$croc_pcie_soc.i_croc.i_gpio.gen_gpios[8].i_sync
         2   56.448     sync$croc_pcie_soc.i_croc.i_gpio.gen_gpios[9].i_sync
-      537  6.8E+03   obi_timer$croc_pcie_soc.i_croc.i_obi_timer
+      536 6.79E+03   obi_timer$croc_pcie_soc.i_croc.i_obi_timer
      1903 2.86E+04   obi_uart$croc_pcie_soc.i_croc.i_uart
         2   56.448     sync$croc_pcie_soc.i_croc.i_uart.i_uart_modem.i_sync_cd
         2   56.448     sync$croc_pcie_soc.i_croc.i_uart.i_uart_modem.i_sync_cts
@@ -4728,38 +4820,42 @@
         3 7.97E+04   tc_sram_impl$croc_pcie_soc.i_croc.gen_sram_bank[1].i_sram
         3 7.97E+04   tc_sram_impl$croc_pcie_soc.i_croc.gen_sram_bank[2].i_sram
         3 7.97E+04   tc_sram_impl$croc_pcie_soc.i_croc.gen_sram_bank[3].i_sram
-      322 2.71E+03 croc_pcie_user_domain$croc_pcie_soc.i_user
-     2317 2.53E+04   axi4_to_obi$croc_pcie_soc.i_user.i_axi4_to_obi
-      238 4.17E+03   obi_to_apb4$croc_pcie_soc.i_user.i_obi_to_apb4
+      739  9.8E+03 croc_pcie_user_domain$croc_pcie_soc.i_user
+       80 1.54E+03   apb4_pclk_to_clk$croc_pcie_soc.i_user.i_apb4_pclk_to_clk
+     2640 2.93E+04   axi4_to_obi$croc_pcie_soc.i_user.i_axi4_to_obi
+      350  6.4E+03   obi_to_apb4$croc_pcie_soc.i_user.i_obi_to_apb4
       349 5.61E+03   obi_to_axi4$croc_pcie_soc.i_user.i_obi_to_axi4
        65  841.075   pcie_tl_axi_top$croc_pcie_soc.i_user.i_pcie
      1539 1.28E+04     pcie_axi_atu$croc_pcie_soc.i_user.i_pcie.u_atu_rd
      1539 1.28E+04     pcie_axi_atu$croc_pcie_soc.i_user.i_pcie.u_atu_wr
       619 9.76E+03     pcie_axi_ib$croc_pcie_soc.i_user.i_pcie.u_ib
-      200 3.05E+03       pcie_tl_fifo$croc_pcie_soc.i_user.i_pcie.u_ib.u_wq
+      200 3.04E+03       pcie_tl_fifo$croc_pcie_soc.i_user.i_pcie.u_ib.u_wq
       248 2.67E+03     pcie_axi_ob_arb$croc_pcie_soc.i_user.i_pcie.u_ob_arb
-     3419 3.91E+04     pcie_axi_ob_rd$croc_pcie_soc.i_user.i_pcie.u_ob_rd
+     3225 3.75E+04     pcie_axi_ob_rd$croc_pcie_soc.i_user.i_pcie.u_ob_rd
     25673 3.95E+05       pcie_axi_ram$croc_pcie_soc.i_user.i_pcie.u_ob_rd.u_rbuf
-      654 1.04E+04       pcie_tl_fifo$croc_pcie_soc.i_user.i_pcie.u_ob_rd.u_ar_q
+      655 1.04E+04       pcie_tl_fifo$croc_pcie_soc.i_user.i_pcie.u_ob_rd.u_ar_q
       401 6.82E+03       pcie_tl_fifo$croc_pcie_soc.i_user.i_pcie.u_ob_rd.u_rq
-     1498 1.91E+04     pcie_axi_ob_wr$croc_pcie_soc.i_user.i_pcie.u_ob_wr
-       44  561.658       pcie_tl_fifo$croc_pcie_soc.i_user.i_pcie.u_ob_wr.u_b_q
+     1439 1.87E+04     pcie_axi_ob_wr$croc_pcie_soc.i_user.i_pcie.u_ob_wr
+       44  558.835       pcie_tl_fifo$croc_pcie_soc.i_user.i_pcie.u_ob_wr.u_b_q
       392 6.66E+03       pcie_tl_fifo$croc_pcie_soc.i_user.i_pcie.u_ob_wr.u_ctx_q
-      467   7585.2       pcie_tl_fifo$croc_pcie_soc.i_user.i_pcie.u_ob_wr.u_seg_q
-     2819 4.86E+04       pcie_tl_fifo$croc_pcie_soc.i_user.i_pcie.u_ob_wr.u_wbuf
-     3227 4.14E+04     pcie_axi_regs$croc_pcie_soc.i_user.i_pcie.u_regs
+      468 7.45E+03       pcie_tl_fifo$croc_pcie_soc.i_user.i_pcie.u_ob_wr.u_seg_q
+     2829 4.86E+04       pcie_tl_fifo$croc_pcie_soc.i_user.i_pcie.u_ob_wr.u_wbuf
+     3124 4.07E+04     pcie_axi_regs$croc_pcie_soc.i_user.i_pcie.u_regs
         1    7.056     pcie_tl_top$croc_pcie_soc.i_user.i_pcie.u_tl
       328 4.21E+03       pcie_tl_cfg_space$croc_pcie_soc.i_user.i_pcie.u_tl.u_cfg
-     1460 1.63E+04       pcie_tl_completer$croc_pcie_soc.i_user.i_pcie.u_tl.u_completer
-     2819 4.86E+04         pcie_tl_fifo$croc_pcie_soc.i_user.i_pcie.u_tl.u_completer.u_cpl_buf
-     6371 8.07E+04       pcie_tl_requester$croc_pcie_soc.i_user.i_pcie.u_tl.u_requester
+     1442 1.61E+04       pcie_tl_completer$croc_pcie_soc.i_user.i_pcie.u_tl.u_completer
+     2829 4.86E+04         pcie_tl_fifo$croc_pcie_soc.i_user.i_pcie.u_tl.u_completer.u_cpl_buf
+     6274 8.01E+04       pcie_tl_requester$croc_pcie_soc.i_user.i_pcie.u_tl.u_requester
       933 1.66E+04         pcie_tl_fifo$croc_pcie_soc.i_user.i_pcie.u_tl.u_requester.u_np
      7861 1.27E+05         pcie_tl_fifo$croc_pcie_soc.i_user.i_pcie.u_tl.u_requester.u_p_data
       933 1.66E+04         pcie_tl_fifo$croc_pcie_soc.i_user.i_pcie.u_tl.u_requester.u_p_hdr
-     2967 3.56E+04       pcie_tl_rx$croc_pcie_soc.i_user.i_pcie.u_tl.u_rx
-     7902 1.34E+05         pcie_tl_fifo$croc_pcie_soc.i_user.i_pcie.u_tl.u_rx.u_len_fifo
-   209628 3.22E+06         pcie_tl_fifo$croc_pcie_soc.i_user.i_pcie.u_tl.u_rx.u_rx_fifo
-     2192 2.19E+04       pcie_tl_tx$croc_pcie_soc.i_user.i_pcie.u_tl.u_tx
+     3016 3.53E+04       pcie_tl_rx$croc_pcie_soc.i_user.i_pcie.u_tl.u_rx
+     7898 1.35E+05         pcie_tl_fifo$croc_pcie_soc.i_user.i_pcie.u_tl.u_rx.u_len_fifo
+     1713 2.16E+04           pcie_rx_fifo_sram$croc_pcie_soc.i_user.i_pcie.u_tl.u_rx.u_rx_fifo.gen_sram.i_fifo
+        3 2.64E+05             tc_sram_impl$croc_pcie_soc.i_user.i_pcie.u_tl.u_rx.u_rx_fifo.gen_sram.i_fifo.i_ram_data
+        3  50497.6             tc_sram_impl$croc_pcie_soc.i_user.i_pcie.u_tl.u_rx.u_rx_fifo.gen_sram.i_fifo.i_ram_flags
+     2317 2.34E+04       pcie_tl_tx$croc_pcie_soc.i_user.i_pcie.u_tl.u_tx
+       11  163.699   pclk_gen$croc_pcie_soc.i_user.i_pclk_gen
         1   12.701 tc_clk_mux2$croc_pcie_soc.i_rstgen.i_rstgen_bypass.i_tc_clk_mux2_init_no
         1   12.701 tc_clk_mux2$croc_pcie_soc.i_rstgen.i_rstgen_bypass.i_tc_clk_mux2_rst_n
         1   12.701 tc_clk_mux2$croc_pcie_soc.i_rstgen.i_rstgen_bypass.i_tc_clk_mux2_rst_no
@@ -4767,165 +4863,168 @@
         +----------Count including submodules.
         |        +-Area including submodules.
         |        | 
-   330917        - wires
-   330917        - wire bits
-   113289        - public wires
-   113289        - public wire bits
-    13002        - ports
-    13002        - port bits
+   124428        - wires
+   124428        - wire bits
+    45168        - public wires
+    45168        - public wire bits
+    13579        - ports
+    13579        - port bits
         -        - memories
         -        - memory bits
         -        - processes
-   317114 5.02E+06 cells
-     3191 2.25E+04   AND2X1
-       15   105.84   AND2X1P5
-       12   84.672   AND2X2
+   109871 2.15E+06 cells
+     1197 8.45E+03   AND2X1
+        9   63.504   AND2X1P5
+       14   98.784   AND2X2
        11   77.616   AND2X3
-     1217 1.03E+04   AND3BX1
+     1010 8.55E+03   AND3BX1
        35  296.352   AND3BX2
-       10   84.672   AND3X1
-      290 2.46E+03   AND3X2
-       71  701.366   AND4X1
-      341 3.37E+03   AND4X2
-       44   434.65   AO211X1
-      220 2.17E+03   AO211X2
-      386 3.81E+03   AO21X2
-       46  584.237   AO22X1
-      243 3.09E+03   AO22X2
+        7    59.27   AND3X1
+      279 2.36E+03   AND3X2
+       69   681.61   AND4X1
+      342 3.38E+03   AND4X2
+       45  444.528   AO211X1
+      203 2.01E+03   AO211X2
+      374 3.69E+03   AO21X2
+       50   635.04   AO22X1
+      298 3.78E+03   AO22X2
        21  237.082   AO31X1
-      106  1.2E+03   AO31X2
-     2925 2.89E+04   AOAI211X1
-      149 1.47E+03   AOAI211X2
-     3416 2.89E+04   AOI211X1
-       42  355.622   AOI211X2
-      143  1210.81   AOI21BX1
+      113 1.28E+03   AO31X2
+     1162 1.15E+04   AOAI211X1
+      140 1.38E+03   AOAI211X2
+      918  7772.89   AOI211X1
+       49  414.893   AOI211X2
+      159 1.35E+03   AOI21BX1
         6    59.27   AOI21BX2
-     1390  9807.84   AOI21X1
-       52  366.912   AOI21X2
-     6429 6.35E+04   AOI221X1
-       44  496.742   AOI221X2
-       35  395.136   AOI221X3
-      695 6.87E+03   AOI22X1
-       22  217.325   AOI22X1P5
-       13  128.419   AOI22X2
-      651 5.51E+03   AOI2B1X1
-        9   88.906   AOI2B1X2
-       27  381.024   AOI2B2BX1
-        1   14.112   AOI2B2BX2
-      206 2.33E+03   AOI2B2X1
+     1280  9031.68   AOI21X1
+       58  409.248   AOI21X2
+      845 8.35E+03   AOI221X1
+       49   553.19   AOI221X2
+       24   270.95   AOI221X3
+      667 6.59E+03   AOI22X1
+       21  207.446   AOI22X1P5
+       12  118.541   AOI22X2
+      558 4.72E+03   AOI2B1X1
+        7   69.149   AOI2B1X2
+       66  931.392   AOI2B2BX1
+        4   56.448   AOI2B2BX2
+      200  2257.92   AOI2B2X1
         2   25.402   AOI2B2X2
-       14  177.811   AOI2BB2X1
-        5   63.504   AOI2BB2X2
-     1231 1.04E+04   AOI31X1
-       35  345.744   AOI31X2
-       43  242.726   BUFX1
-      140 1.58E+03   BUFX12
-       28   434.65   BUFX16
-       16   90.317   BUFX2
-      339 7.65E+03   BUFX24
-    28441 1.61E+05   BUFX3
-     2386 1.68E+04   BUFX6
-        6   67.738   BUFX8
-    86805 1.96E+06   DFFQX1
-     8093 2.28E+05   DFFRQX1
-     1291 5.47E+03   INVX1
-       54  228.614   INVX2
-       12   50.803   INVX3
-      463 4.57E+03   MIN3X1
-        6    59.27   MIN3X1P5
-       10   98.784   MIN3X2
-    99696 1.27E+06   MUX2X1
-        9  114.307   MUX2X2
+       11  139.709   AOI2BB2X1
+        1   12.701   AOI2BB2X2
+     1016  8.6E+03   AOI31X1
+       40  395.136   AOI31X2
+       49  276.595   BUFX1
+       94 1.06E+03   BUFX12
+       70 1.09E+03   BUFX16
+       25   141.12   BUFX2
+      348 7.86E+03   BUFX24
+     8665 4.89E+04   BUFX3
+        3   21.168   BUFX4
+      327 2.31E+03   BUFX6
+        5   56.448   BUFX8
+    17621 3.98E+05   DFFQX1
+     8288 2.34E+05   DFFRQX1
+     1364  5774.63   INVX1
+       45  190.512   INVX2
+       13   55.037   INVX3
+        2    11.29   INVX4
+      443 4.38E+03   MIN3X1
+        9   88.906   MIN3X1P5
+        7   69.149   MIN3X2
+    25686 3.26E+05   MUX2X1
+       35  444.528   MUX2X2
        63 1.78E+03   MUX4X1
        58 1.64E+03   MUX4X1P5
         1   28.224   MUX4X2
-    12835 3.62E+05   MUX4X3
-    15888 1.79E+05   MUXI2X1
-       50   564.48   MUXI2X2
-      710  5009.76   NAND2BX1
-       24  169.344   NAND2BX1P5
-       13   91.728   NAND2BX2
-       16  112.896   NAND2BX3
-     3650 2.06E+04   NAND2X1
-      114  643.507   NAND2X1P5
-      666 3.76E+03   NAND2X2
-      293 1.65E+03   NAND2X3
-        2   19.757   NAND2X4
-       82  810.029   NAND3BX1
-        5   49.392   NAND3BX2
-       11  108.662   NAND3BX3
-     1246 8.79E+03   NAND3X1
-      699 4.93E+03   NAND3X2
-        8  112.896   NAND4BBX1
+     4537 1.28E+05   MUX4X3
+     5121 5.78E+04   MUXI2X1
+       51   575.77   MUXI2X2
+      752 5.31E+03   NAND2BX1
+       16  112.896   NAND2BX1P5
+        6   42.336   NAND2BX2
+       13   91.728   NAND2BX3
+     3782 2.13E+04   NAND2X1
+      117  660.442   NAND2X1P5
+      178    1E+03   NAND2X2
+      105  592.704   NAND2X3
+        3   29.635   NAND2X4
+       68  671.731   NAND3BX1
+        6    59.27   NAND3BX2
+        8   79.027   NAND3BX3
+     1188 8.38E+03   NAND3X1
+      108  762.048   NAND3X2
+       12  169.344   NAND4BBX1
         5    70.56   NAND4BBX2
-      113 1.28E+03   NAND4BX1
-        7   79.027   NAND4BX2
-      421 4.16E+03   NAND4X2
-     3285 2.32E+04   NOR2BX1
-       59  416.304   NOR2BX2
-     3989 2.25E+04   NOR2X1
-      267 1.51E+03   NOR2X2
-      369 2.08E+03   NOR2X3
-        3   29.635   NOR2X4
-      484  4.1E+03   NOR3BX1
-       18   152.41   NOR3BX1P5
-        2   19.757   NOR3BX2
-       17  167.933   NOR3BX3
-      895  6315.12   NOR3X1
-      422 2.98E+03   NOR3X2
-       33  419.126   NOR4BBX1
-       14  197.568   NOR4BBX2
-       58  654.797   NOR4BX1
-       23  259.661   NOR4BX2
-      306  3022.79   NOR4X1
-       64  632.218   NOR4X2
-       13  128.419   OA211X1
-      393 3.88E+03   OA211X2
-      473    4E+03   OA21X2
-     2942 2.49E+04   OAI211X1
-       61  516.499   OAI211X2
-     2174 1.53E+04   OAI21X1
-       63  444.528   OAI21X2
-     2130  2.4E+04   OAI221X1
+      124  1399.91   NAND4BX1
+       10  112.896   NAND4BX2
+      304    3E+03   NAND4X2
+     1138 8.03E+03   NOR2BX1
+       66  465.696   NOR2BX2
+     3850 2.17E+04   NOR2X1
+      189 1.07E+03   NOR2X2
+       69  389.491   NOR2X3
+       35  345.744   NOR2X4
+      424 3.59E+03   NOR3BX1
+       20  169.344   NOR3BX1P5
+        1    9.878   NOR3BX2
+       11  108.662   NOR3BX3
+      863 6.09E+03   NOR3X1
+       73  515.088   NOR3X2
+       35  444.528   NOR4BBX1
+       17  239.904   NOR4BBX2
+       69  778.982   NOR4BX1
+       22  248.371   NOR4BX2
+      240 2.37E+03   NOR4X1
+       56   553.19   NOR4X2
+       22  217.325   OA211X1
+      251 2.48E+03   OA211X2
+      448 3.79E+03   OA21X2
+      962 8.15E+03   OAI211X1
+       56  474.163   OAI211X2
+     2300  16228.8   OAI21X1
+       67  472.752   OAI21X2
+      397 4.48E+03   OAI221X1
        16  180.634   OAI221X2
-     3647  3.6E+04   OAI22X1
-       10   98.784   OAI22X2
-       45   635.04   OAI2B2BX1
-        3   42.336   OAI2B2BX1P5
-        3   42.336   OAI2B2BX2
-        1   15.523   OAI2B2BX3
-      151 1.92E+03   OAI2BB2X2
-      429 4.24E+03   OAI31X1
-       25   246.96   OAI31X2
-     1203 1.19E+04   OAOI211X1
-       77  760.637   OAOI211X2
+     1055 1.04E+04   OAI22X1
+        5   49.392   OAI22X2
+       55   776.16   OAI2B2BX1
+        2   28.224   OAI2B2BX1P5
+        1   14.112   OAI2B2BX2
+      126  1.6E+03   OAI2BB2X2
+      482 4.76E+03   OAI31X1
+       33  325.987   OAI31X2
+      976 9.64E+03   OAOI211X1
+       66  651.974   OAOI211X2
         4   28.224   OR2X1
-      365  2575.44   OR2X2
-        2   14.112   OR2X3
-      502 4.25E+03   OR3BX1
-       33  279.418   OR3BX2
-        6   50.803   OR3X1
-      111  939.859   OR3X2
-      183 1.81E+03   OR4X1
-        7   69.149   OR4X2
+      385  2716.56   OR2X2
+        3   21.168   OR2X3
+      453 3.84E+03   OR3BX1
+       26  220.147   OR3BX2
+        8   67.738   OR3X1
+      100   846.72   OR3X2
+      144  1422.49   OR4X1
+        4   39.514   OR4X2
+        1 2.64E+05   RM_IHPSG13_1P_1024x64_c2_bm_bist
         4 3.19E+05   RM_IHPSG13_1P_512x32_c2_bm_bist
-       14    59.27   TIEHI
-       30  127.008   TIELO
-     1964 1.94E+04   XNOR2X1
-       38  375.379   XNOR2X2
-       15   317.52   XNOR3X1
+        1 5.05E+04   RM_IHPSG13_1P_64x64_c2_bm_bist
+       15   63.504   TIEHI
+       33  139.709   TIELO
+     1945 1.92E+04   XNOR2X1
+       50   493.92   XNOR2X2
+       21  444.528   XNOR3X1
         9  190.512   XNOR3X2
-     1012    1E+04   XOR2X1
-       23  227.203   XOR2X2
-        4   84.672   XOR3X1
+     1032 1.02E+04   XOR2X1
+       19   187.69   XOR2X2
+        7  148.176   XOR3X1
         2   42.336   XOR3X2
-        5 5.02E+06 submodules
+        5 2.15E+06 submodules
         1 6.45E+05   croc_domain$croc_pcie_soc.i_croc
-        1 4.38E+06   croc_pcie_user_domain$croc_pcie_soc.i_user
+        1 1.51E+06   croc_pcie_user_domain$croc_pcie_soc.i_user
         1   12.701   tc_clk_mux2$croc_pcie_soc.i_rstgen.i_rstgen_bypass.i_tc_clk_mux2_init_no
         1   12.701   tc_clk_mux2$croc_pcie_soc.i_rstgen.i_rstgen_bypass.i_tc_clk_mux2_rst_n
         1   12.701   tc_clk_mux2$croc_pcie_soc.i_rstgen.i_rstgen_bypass.i_tc_clk_mux2_rst_no
 
-   Chip area for top module '\croc_pcie_soc': 5022056.390401
-     of which used for sequential elements: 2188404.288001 (43.58%)
+   Chip area for top module '\croc_pcie_soc': 2151351.171200
+     of which used for sequential elements: 631788.595200 (29.37%)
 

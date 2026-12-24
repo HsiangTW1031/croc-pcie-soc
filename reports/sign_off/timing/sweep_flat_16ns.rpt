@@ -1,0 +1,294 @@
+croc_pcie_soc placement-based STA (OpenROAD 26Q3-2443-g50432012f): after timing repair (final)
+netlist: croc_pcie_soc_yosys.v, propagated clocks after CTS, Steiner wire estimate (Metal3 RC)
+core: 1973.2 x 1972.3 um
+
+== design area / utilisation ==
+
+== worst slack and TNS, all scenes ==
+worst slack max 1.875
+worst slack min 0.053
+tns max 0.000
+tns min 0.000
+
+== clock skew ==
+Clock clk_apb
+   2.16 source latency i_user.i_obi_to_apb4/pwrite_o_reg/CK ^
+  -1.41 target latency i_user.i_obi_to_apb4/obi_rsp_o[9]_reg/CK ^
+   0.10 clock uncertainty
+  -0.74 CRPR
+--------------
+   0.11 setup skew
+
+Clock clk_jtg
+   0.95 source latency i_croc.i_dmi_jtag/i_dmi_jtag_tap.dtmcs_tdo_i_reg/CK ^
+  -1.20 target latency i_croc.i_dmi_jtag/td_o_reg/CK ^
+   0.10 clock uncertainty
+  -0.04 CRPR
+--------------
+  -0.19 setup skew
+
+Clock clk_rtc
+No launch/capture paths found.
+
+Clock clk_sys
+   1.58 source latency i_croc.i_gpio/i_reg_file.reg2hw_78__reg/CK ^
+  -1.42 target latency i_croc.gen_sram_bank[0].i_sram/gen_512x32xBx1.i_cut/A_CLK ^
+   0.10 clock uncertainty
+   0.00 CRPR
+--------------
+   0.26 setup skew
+
+Clock clk_apb
+   1.41 source latency i_user.i_obi_to_apb4/pwdata_o[12]_reg/CK ^
+  -2.16 target latency i_user.i_obi_to_apb4/pwdata_o[12]_reg/CK ^
+  -0.10 clock uncertainty
+  -0.75 CRPR
+--------------
+  -1.60 hold skew
+
+Clock clk_jtg
+   0.89 source latency i_croc.i_dmi_jtag/i_dmi_jtag_tap.dtmcs_tdo_i_reg/CK ^
+  -1.29 target latency i_croc.i_dmi_jtag/td_o_reg/CK ^
+  -0.10 clock uncertainty
+  -0.04 CRPR
+--------------
+  -0.53 hold skew
+
+Clock clk_rtc
+No launch/capture paths found.
+
+Clock clk_sys
+   1.46 source latency i_croc.i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_cdc_reset_ctrlr/i_cdc_reset_ctrlr_half_b/initiator_state_q_0__reg/CK ^
+  -1.56 target latency i_croc.i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_cdc_reset_ctrlr/i_cdc_reset_ctrlr_half_b/i_state_transition_cdc_src/async_req_o_reg/CK ^
+  -0.10 clock uncertainty
+  -0.10 CRPR
+--------------
+  -0.30 hold skew
+
+
+== clock latency (min / max insertion delay) ==
+Clock clk_apb
+rise -> rise
+    min     max
+   1.19    1.91 source latency
+   1.34         network latency i_user.i_obi_to_apb4/pstrb_o[3]_reg/CK
+           2.16 network latency i_user.i_obi_to_apb4/pwdata_o[4]_reg/CK
+---------------
+   2.53    4.08 latency
+           1.54 skew
+
+fall -> fall
+    min     max
+   1.17    1.88 source latency
+   1.32         network latency i_user.i_obi_to_apb4/pstrb_o[3]_reg/CK
+           2.13 network latency i_user.i_obi_to_apb4/pwdata_o[4]_reg/CK
+---------------
+   2.49    4.01 latency
+           1.51 skew
+
+
+Clock clk_jtg
+rise -> rise
+    min     max
+   0.00    0.00 source latency
+   0.58         network latency i_croc.i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_src/async_data_o[21]_reg/CK
+           0.96 network latency i_croc.i_dmi_jtag/tdo_oe_o_reg/CK
+---------------
+   0.58    0.96 latency
+           0.38 skew
+
+rise -> fall
+    min     max
+   0.00    0.00 source latency
+   0.83         network latency i_croc.i_dmi_jtag/td_o_reg/CK
+           1.36 network latency i_croc.i_dmi_jtag/tdo_oe_o_reg/CK
+---------------
+   0.83    1.36 latency
+           0.53 skew
+
+fall -> rise
+    min     max
+   0.00    0.00 source latency
+   0.80         network latency i_croc.i_dmi_jtag/td_o_reg/CK
+           1.29 network latency i_croc.i_dmi_jtag/tdo_oe_o_reg/CK
+---------------
+   0.80    1.29 latency
+           0.49 skew
+
+fall -> fall
+    min     max
+   0.00    0.00 source latency
+   0.57         network latency i_croc.i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_src/async_data_o[21]_reg/CK
+           0.93 network latency i_croc.i_dmi_jtag/tdo_oe_o_reg/CK
+---------------
+   0.57    0.93 latency
+           0.37 skew
+
+
+Clock clk_rtc
+
+Clock clk_sys
+rise -> rise
+    min     max
+   0.00    0.00 source latency
+   0.92         network latency i_croc.gen_sram_bank[0].i_sram/gen_512x32xBx1.i_cut/A_CLK
+           1.59 network latency i_croc.i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_dst/data_o[2]_reg/CK
+---------------
+   0.92    1.59 latency
+           0.66 skew
+
+fall -> fall
+    min     max
+   0.00    0.00 source latency
+   0.91         network latency i_user.i_pcie/u_ob_rd/tm_v_20__reg/CK
+           1.50 network latency i_croc.i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_dst/data_o[2]_reg/CK
+---------------
+   0.91    1.50 latency
+           0.59 skew
+
+
+
+== worst setup endpoint per path group, scene tt ==
+max_delay/setup group asynchronous
+
+                                     Required  Actual
+Endpoint                               Delay   Delay   Slack
+------------------------------------------------------------
+i_user.i_pcie/u_tl/u_rx/in_cnt_7__reg/RB (DFFRQX1)   17.14    5.59   11.55 (MET)
+
+max_delay/setup group path delay
+
+                                     Required  Actual
+Endpoint                               Delay   Delay   Slack
+------------------------------------------------------------
+i_croc.i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_src/i_sync/reg_q_0__reg/D (DFFRQX1)    4.77    0.64    4.13 (MET)
+
+max_delay/setup group clk_apb
+
+                                     Required  Actual
+Endpoint                               Delay   Delay   Slack
+------------------------------------------------------------
+i_user.i_obi_to_apb4/paddr_o[0]_reg/RB (DFFRQX1)   17.09    6.24   10.86 (MET)
+
+max_delay/setup group clk_jtg
+
+                                     Required  Actual
+Endpoint                               Delay   Delay   Slack
+------------------------------------------------------------
+jtag_tdo_o (output)                    19.90   14.57    5.33 (MET)
+
+max_delay/setup group clk_sys
+
+                                     Required  Actual
+Endpoint                               Delay   Delay   Slack
+------------------------------------------------------------
+i_croc.i_clint/obi_rsp_o[19]_reg/D (DFFRQX1)   17.28   15.40    1.88 (MET)
+
+
+== worst hold endpoint per path group, scene tt ==
+min_delay/hold group asynchronous
+
+                                     Required  Actual
+Endpoint                               Delay   Delay   Slack
+------------------------------------------------------------
+i_user.i_pcie/u_tl/u_requester/tsnap_133__reg/RB (DFFRQX1)    1.46    2.57    1.11 (MET)
+
+min_delay/hold group clk_apb
+
+                                     Required  Actual
+Endpoint                               Delay   Delay   Slack
+------------------------------------------------------------
+i_user.i_obi_to_apb4/done_q_reg/D (DFFRQX1)    1.53    1.87    0.33 (MET)
+
+min_delay/hold group clk_jtg
+
+                                     Required  Actual
+Endpoint                               Delay   Delay   Slack
+------------------------------------------------------------
+i_croc.i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_src/i_sync/reg_q_1__reg/D (DFFRQX1)    1.03    1.19    0.16 (MET)
+
+min_delay/hold group clk_sys
+
+                                     Required  Actual
+Endpoint                               Delay   Delay   Slack
+------------------------------------------------------------
+i_user.i_pcie/u_tl/u_rx/u_rx_fifo/gen_sram.i_fifo/i_ram_data/gen_1024x64xBx1.i_cut/A_DIN[60] (RM_IHPSG13_1P_1024x64_c2_bm_bist)    2.18    2.25    0.07 (MET)
+
+
+== worst setup endpoint per path group, scene ff ==
+max_delay/setup group asynchronous
+
+                                     Required  Actual
+Endpoint                               Delay   Delay   Slack
+------------------------------------------------------------
+i_user.i_pcie/u_tl/u_rx/in_cnt_7__reg/RB (DFFRQX1)   16.73    3.66   13.08 (MET)
+
+max_delay/setup group path delay
+
+                                     Required  Actual
+Endpoint                               Delay   Delay   Slack
+------------------------------------------------------------
+i_croc.i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_src/i_sync/reg_q_0__reg/D (DFFRQX1)    4.86    0.42    4.44 (MET)
+
+max_delay/setup group clk_apb
+
+                                     Required  Actual
+Endpoint                               Delay   Delay   Slack
+------------------------------------------------------------
+i_user.i_obi_to_apb4/paddr_o[0]_reg/RB (DFFRQX1)   17.10    4.91   12.18 (MET)
+
+max_delay/setup group clk_jtg
+
+                                     Required  Actual
+Endpoint                               Delay   Delay   Slack
+------------------------------------------------------------
+jtag_tdo_o (output)                    19.90   13.87    6.03 (MET)
+
+max_delay/setup group clk_sys
+
+                                     Required  Actual
+Endpoint                               Delay   Delay   Slack
+------------------------------------------------------------
+pcie_err_o_4_ (output)                 11.10    7.33    3.77 (MET)
+
+
+== worst hold endpoint per path group, scene ff ==
+min_delay/hold group asynchronous
+
+                                     Required  Actual
+Endpoint                               Delay   Delay   Slack
+------------------------------------------------------------
+i_user.i_obi_to_apb4/pwdata_o[22]_reg/RB (DFFRQX1)    2.09    2.14    0.05 (MET)
+
+min_delay/hold group clk_apb
+
+                                     Required  Actual
+Endpoint                               Delay   Delay   Slack
+------------------------------------------------------------
+i_user.i_obi_to_apb4/pwdata_o[20]_reg/D (DFFRQX1)    2.15    2.22    0.08 (MET)
+
+min_delay/hold group clk_jtg
+
+                                     Required  Actual
+Endpoint                               Delay   Delay   Slack
+------------------------------------------------------------
+i_croc.i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_src/i_sync/reg_q_1__reg/D (DFFRQX1)    0.72    0.78    0.07 (MET)
+
+min_delay/hold group clk_sys
+
+                                     Required  Actual
+Endpoint                               Delay   Delay   Slack
+------------------------------------------------------------
+i_user.i_pcie/u_tl/u_rx/u_rx_fifo/gen_sram.i_fifo/i_ram_data/gen_1024x64xBx1.i_cut/A_DIN[2] (RM_IHPSG13_1P_1024x64_c2_bm_bist)    1.45    1.51    0.05 (MET)
+
+
+== design rule violations ==
+max slew
+
+Pin                                    Limit    Slew   Slack
+------------------------------------------------------------
+i_user.i_pcie/u_tl/u_rx/u_rx_fifo/gen_sram.i_fifo/i_ram_flags/gen_64x64xBx1.i_cut/A_BM[20]    0.48    0.48   -0.01 (VIOLATED)
+i_user.i_pcie/u_tl/u_rx/u_rx_fifo/gen_sram.i_fifo/i_ram_flags/gen_64x64xBx1.i_cut/A_BM[21]    0.48    0.48   -0.01 (VIOLATED)
+i_user.i_pcie/u_tl/u_rx/u_rx_fifo/gen_sram.i_fifo/i_ram_flags/gen_64x64xBx1.i_cut/A_BM[22]    0.48    0.48   -0.01 (VIOLATED)
+i_user.i_pcie/u_tl/u_rx/u_rx_fifo/gen_sram.i_fifo/i_ram_flags/gen_64x64xBx1.i_cut/A_BM[23]    0.48    0.48   -0.01 (VIOLATED)
+

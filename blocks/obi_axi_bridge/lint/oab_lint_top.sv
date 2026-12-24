@@ -1,7 +1,7 @@
 // Copyright (c) 2026 HsiangTW1031
 // SPDX-License-Identifier: MIT
 //
-// Lint wrapper: both bridges with the OBI configurations Croc uses
+// Lint wrapper: the bridges and the APB clock modules, with the OBI configurations Croc uses
 // (subordinate side: SbrObiCfg, 3-bit ID; manager side: MgrObiCfg, 1-bit ID).
 `include "obi/typedef.svh"
 
@@ -128,12 +128,25 @@ module oab_lint_top #(
   assign p_gnt = prsp.gnt; assign p_rvalid = prsp.rvalid; assign p_err = prsp.r.err;
   assign p_rdata = prsp.r.rdata; assign p_rid = prsp.r.rid;
 
+  logic pclk;
+  logic [11:0] s_paddr; logic [2:0] s_pprot; logic s_psel, s_penable, s_pwrite, s_pready, s_pslverr;
+  logic [31:0] s_pwdata, s_prdata; logic [3:0] s_pstrb;
+  pclk_gen #(.Div(6)) i_pclk_gen (.clk_i, .rst_ni, .pclk_o(pclk));
+
   obi_to_apb4 #(
     .ObiCfg(SbrCfg), .obi_req_t(sbr_req_t), .obi_rsp_t(sbr_rsp_t), .ApbAddrWidth(12)
   ) i_obi_to_apb4 (
     .clk_i, .rst_ni, .obi_req_i(preq), .obi_rsp_o(prsp),
-    .paddr_o(paddr), .pprot_o(pprot), .psel_o(psel), .penable_o(penable), .pwrite_o(pwrite),
-    .pwdata_o(pwdata), .pstrb_o(pstrb), .pready_i(pready), .prdata_i(prdata), .pslverr_i(pslverr)
+    .pclk_i(pclk),
+    .paddr_o(s_paddr), .pprot_o(s_pprot), .psel_o(s_psel), .penable_o(s_penable), .pwrite_o(s_pwrite),
+    .pwdata_o(s_pwdata), .pstrb_o(s_pstrb), .pready_i(s_pready), .prdata_i(s_prdata), .pslverr_i(s_pslverr)
+  );
+  apb4_pclk_to_clk #(.AddrWidth(12), .DataWidth(32)) i_apb4_pclk_to_clk (
+    .clk_i, .rst_ni,
+    .s_paddr_i(s_paddr), .s_pprot_i(s_pprot), .s_psel_i(s_psel), .s_penable_i(s_penable), .s_pwrite_i(s_pwrite),
+    .s_pwdata_i(s_pwdata), .s_pstrb_i(s_pstrb), .s_pready_o(s_pready), .s_prdata_o(s_prdata), .s_pslverr_o(s_pslverr),
+    .m_paddr_o(paddr), .m_pprot_o(pprot), .m_psel_o(psel), .m_penable_o(penable), .m_pwrite_o(pwrite),
+    .m_pwdata_o(pwdata), .m_pstrb_o(pstrb), .m_pready_i(pready), .m_prdata_i(prdata), .m_pslverr_i(pslverr)
   );
 
   wire unused = ^{MAxiIdW, mreq.a.aid, mreq.a.a_optional};

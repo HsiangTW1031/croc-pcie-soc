@@ -23,6 +23,12 @@ patched in place.
 | `rtl/croc_chip.sv` | not used | sign-off is on the core without pads (the PCIe link side does not fit Croc's pad ring) |
 | `rtl/test/tb_croc_soc.sv` | `blocks/soc_top/dv/tb/tb_croc_pcie_soc.sv` | own UVM testbench; Croc's `croc_vip.sv` and `tb_croc_pkg.sv` are used unchanged |
 
+## PCIe IP files replaced in the SoC
+
+| IP file | Replaced by | Change |
+|---|---|---|
+| `rtl/pcie_tl_fifo.sv` | `blocks/soc_top/rtl/pcie_tl_fifo.sv`, `pcie_rx_fifo_sram.sv` | same module, parameters and ports; the 2048 × 34 receive FIFO is in SRAM macros, every other FIFO is the original code. Checked with the IP's own UVM environment: `reports/sign_off/simulation/pcie_ip_uvm.txt` |
+
 The firmware (`fw/`) builds with Croc's `crt0.S`, `link.ld` and its UART /
 print library, unchanged. `link.ld` already limits the image to 4 KB, the
 lower two SRAM banks.

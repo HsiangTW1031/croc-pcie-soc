@@ -5,7 +5,7 @@
 # post-synthesis STA (sta_post_syn.tcl, ideal clocks, no wires, no buffer
 # trees) and a full place and route, which this project does not do.
 #
-#   floorplan (55 % utilisation, SRAM macros along the top edge, pins placed)
+#   floorplan (55 % utilisation, SRAM macros in rows from the top edge, pins placed)
 #   -> buffer the high-fanout nets (reset tree) -> global placement
 #   -> wire parasitics from placement -> repair slew / cap / fanout
 #   -> clock tree synthesis, propagated clocks -> setup and hold repair
@@ -18,19 +18,21 @@
 # Reports: ./reports/cts_*.rpt (after CTS, before timing repair) and
 #          ./reports/placed_*.rpt (final)
 # Env: SYS_PERIOD_NS (clk_sys period, read by the SDC; run_sta.sh sets the
-#      sign-off period, 25 ns), PNR_THREADS (4), SETUP_PASSES (10),
+#      sign-off period, 16 ns), PNR_THREADS (4), SETUP_PASSES (300),
 #      REPAIR_TNS (0 = worst path of each endpoint group only),
 #      PLACED_FROM=cts (resume from the CTS checkpoint)
 
 set root    [file normalize ../../..]
 set pdk     $root/rtl/soc_platform/croc/ihp13/pdk
-set netlist $root/blocks/soc_top/syn/out/croc_pcie_soc_yosys.v
+set netlist [expr {[info exists ::env(NETLIST)] ? $::env(NETLIST) : "$root/blocks/soc_top/syn/out/croc_pcie_soc_yosys.v"}]
 set rep     reports
 file mkdir $rep
 set threads [expr {[info exists ::env(PNR_THREADS)] ? $::env(PNR_THREADS) : 4}]
 set_thread_count $threads
 # timing repair effort (OpenROAD repair_timing -max_passes, -repair_tns)
-set setup_passes [expr {[info exists ::env(SETUP_PASSES)] ? $::env(SETUP_PASSES) : 10}]
+set setup_passes [expr {[info exists ::env(SETUP_PASSES)] ? $::env(SETUP_PASSES) : 300}]
+# timing-driven placement (TIMING_DRIVEN=0: wire length only)
+set timing_driven [expr {[info exists ::env(TIMING_DRIVEN)] ? $::env(TIMING_DRIVEN) : 1}]
 set repair_tns   [expr {[info exists ::env(REPAIR_TNS)] ? $::env(REPAIR_TNS) : 0}]
 
 # ---- technology (as Croc's init_tech.tcl) ----
@@ -109,22 +111,24 @@ set cx0 [lindex $core 0]; set cy0 [lindex $core 1]
 set cx1 [lindex $core 2]; set cy1 [lindex $core 3]
 utl::report "core area: [format %.1f [expr $cx1-$cx0]] x [format %.1f [expr $cy1-$cy0]] um"
 
-# SRAM macros in a row along the top edge of the core
+# SRAM macros in rows from the top edge of the core, tallest first
 set macros {}
 foreach inst [[ord::get_db_block] getInsts] {
-  if {[string match "RM_IHPSG13_*" [[$inst getMaster] getName]]} {
-    lappend macros [$inst getName]
+  set m [$inst getMaster]
+  if {[string match "RM_IHPSG13_*" [$m getName]]} {
+    lappend macros [list [$inst getName] [ord::dbu_to_microns [$m getWidth]] [ord::dbu_to_microns [$m getHeight]]]
   }
 }
-set macros [lsort $macros]
+set macros [lsort -index 0 $macros]
+set macros [lsort -real -decreasing -index 2 $macros]
 puts "macros: [llength $macros]"
-set x [expr $cx0 + 40]
+set x [expr $cx0 + 40]; set y [expr $cy1 - 20]; set row_h 0
 foreach m $macros {
-  set inst [[ord::get_db_block] findInst $m]
-  set w [ord::dbu_to_microns [[$inst getMaster] getWidth]]
-  set h [ord::dbu_to_microns [[$inst getMaster] getHeight]]
-  place_macro -macro_name $m -location [list $x [expr $cy1 - 20 - $h]] -orientation R0
+  lassign $m name w h
+  if {$x + $w > $cx1 - 40} { set x [expr $cx0 + 40]; set y [expr $y - $row_h - 60]; set row_h 0 }
+  place_macro -macro_name $name -location [list $x [expr $y - $h]] -orientation R0
   set x [expr $x + $w + 60]
+  if {$h > $row_h} { set row_h $h }
 }
 cut_rows -halo_width_x 10 -halo_width_y 10
 tapcell -distance 40 -tapcell_master WELLTAP -endcap_master WELLTAP -halo_width_x 1 -halo_width_y 1
@@ -132,11 +136,16 @@ place_pins -hor_layers Metal3 -ver_layers Metal2
 
 # ---- placement ----
 stage "repair tie fanout, buffers"
+# Cells that fan-out repair must not pick: BUFX1 has the area of BUFX3 and a
+# third of its drive, DLY cells are slow on purpose. Which of the others is
+# used follows from the load and the slack of each net.
+set weak_cells {BUFX1 DLY*}
+foreach c $weak_cells { set_dont_use $c }
 repair_tie_fanout TIEHI/Y
 repair_tie_fanout TIELO/Y
 remove_buffers
 stage "global placement"
-global_placement -density 0.65
+if {$timing_driven} { global_placement -timing_driven -density 0.65 } else { global_placement -density 0.65 }
 estimate_parasitics -placement
 stage "repair design"
 repair_design
@@ -159,8 +168,10 @@ write_reports cts "after CTS, before timing repair"
 
 # ---- timing repair ----
 stage "repair timing"
+if {$from_cts} { foreach c {BUFX1 DLY*} { set_dont_use $c } ; set weak_cells {BUFX1 DLY*} }
 repair_design
 repair_timing -setup -max_passes $setup_passes -repair_tns $repair_tns
+foreach c $weak_cells { unset_dont_use $c }      ;# delay is what a hold fix needs
 repair_timing -hold -hold_margin 0.05
 detailed_placement
 estimate_parasitics -placement

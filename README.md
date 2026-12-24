@@ -8,10 +8,12 @@ open-source tools only.
 - **PCIe:** the Transaction Layer endpoint of
   [pcie-tl-uvm](https://github.com/HsiangTW1031/pcie-tl-uvm), with its AXI4 /
   APB bridge, in Croc's user domain.
-- **Bridges:** OBI → AXI4 and AXI4 → OBI, written for this project.
+- **Bridges:** OBI → AXI4, AXI4 → OBI and OBI → APB4 with a divided APB clock,
+  written for this project.
 - **Verification:** block-level UVM for the bridges, SoC-level UVM with a PCIe
   root-complex agent and firmware running on the core (Verilator).
-- **Sign-off:** Yosys synthesis, OpenROAD / OpenSTA timing, eqy equivalence.
+- **Sign-off:** Yosys synthesis, OpenROAD / OpenSTA timing, eqy equivalence,
+  clock domain crossing check.
 
 ## Architecture
 
@@ -26,11 +28,12 @@ Signed off, see [`docs/verification/summary.md`](docs/verification/summary.md).
 
 | Check | Result |
 |---|---|
-| Block UVM (bridges) | 195 / 195 PASS, 8 / 8 mutants caught |
+| Block UVM (bridges) | 195 / 195 PASS, 15 / 15 injected faults caught |
 | SoC UVM (firmware + PCIe RC agent) | 50 / 50 PASS |
-| Synthesis (Yosys, IHP SG13G2) | 5.02 mm² cell area, about 833 k GE without SRAM macros |
-| Timing (OpenROAD placed, OpenSTA) | 40 MHz: setup +0.016 ns, hold +0.052 ns |
-| Equivalence (EQY + ABC) | netlist = RTL, 17,784 / 17,784 partitions proved |
+| Synthesis (Yosys, IHP SG13G2) | 2.15 mm² cell area with 6 SRAM macros, about 269 k GE without them |
+| Timing (OpenROAD placed, OpenSTA) | **62.5 MHz**: setup +0.615 ns, hold +0.051 ns |
+| Clock domain crossings | 30 synchronizers, 6 buses, 0 violations |
+| Equivalence (EQY + ABC) | netlist = RTL, 18,223 / 18,223 partitions proved |
 
 ## Quick start
 
@@ -59,11 +62,11 @@ scripts/run_signoff.sh
 | Path | Content |
 |---|---|
 | `rtl/soc_platform/croc/` | vendored Croc, unchanged (`rtl/soc_platform/VENDORED_SOURCE.md`) |
-| `blocks/obi_axi_bridge/` | OBI ↔ AXI4 bridges: RTL, UVM, lint |
+| `blocks/obi_axi_bridge/` | OBI ↔ AXI4 and OBI → APB4 bridges: RTL, UVM, lint |
 | `blocks/pcie_ep/` | PCIe TL endpoint (copy of pcie-tl-uvm) |
-| `blocks/soc_top/` | SoC top, user domain, constraints, synthesis, STA, LEC, SoC-level UVM |
+| `blocks/soc_top/` | SoC top, user domain, constraints, synthesis, STA, LEC, CDC, SoC-level UVM |
 | `fw/` | bare-metal firmware and PCIe driver |
-| `scripts/` | flows: regression, lint, synthesis, STA, LEC, report collection |
+| `scripts/` | flows: regression, lint, synthesis, STA, LEC, CDC, report collection |
 | `reports/sign_off/` | committed reports of each flow |
 | `docs/` | architecture, memory map, verification notes |
 

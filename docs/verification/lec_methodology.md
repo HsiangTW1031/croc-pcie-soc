@@ -4,8 +4,8 @@ The LEC proves that the synthesized netlist
 (`blocks/soc_top/syn/out/croc_pcie_soc_yosys.v`) implements the RTL that was
 verified in simulation. It uses open-source tools only:
 [Yosys EQY](https://github.com/YosysHQ/eqy) for the SoC, and Yosys with ABC
-for three modules that EQY's SAT strategies handle badly: the PCIe receive
-FIFO and the two address translation units. It runs with `scripts/run_lec.sh`, and results are
+for two modules that EQY's SAT strategies handle badly, the address
+translation units. It runs with `scripts/run_lec.sh`, and results are
 in `reports/sign_off/lec/`.
 
 | file | content |
@@ -14,8 +14,8 @@ in `reports/sign_off/lec/`.
 | `blocks/soc_top/lec/scripts/prep_gate.tcl` | the netlist (gate side), with functional models of the standard cells |
 | `blocks/soc_top/lec/scripts/gold_merges.tcl` | (sourced by `prep_gold.tcl`) the synthesis flow's optimisation passes on a copy of the gold side, to find the registers synthesis merged |
 | `blocks/soc_top/lec/scripts/lec_names.py` | gives both sides the same flip-flop names and hides every other internal name |
-| `blocks/soc_top/lec/scripts/lec_cec.sh`, `lec_cut.py` | the 2048-word receive FIFO and the two address translation units: both sides cut at the flip-flops, combinational check with ABC |
-| `blocks/soc_top/lec/croc_pcie_soc_rx.eqy` | EQY run 1: `pcie_tl_rx`, with the receive FIFO as a black box |
+| `blocks/soc_top/lec/scripts/lec_cec.sh`, `lec_cut.py` | the two address translation units: both sides cut at the flip-flops (if any), combinational check with ABC |
+| `blocks/soc_top/lec/croc_pcie_soc_rx.eqy` | EQY run 1: `pcie_tl_rx`, with its receive FIFO |
 | `blocks/soc_top/lec/croc_pcie_soc.eqy` | EQY run 2: the rest of the SoC, with `pcie_tl_rx` as a black box |
 | `blocks/soc_top/lec/scripts/lec_report.py` | per-partition results → `lec_partitions.txt`, `lec_counts.txt` |
 
@@ -33,7 +33,7 @@ for every input sequence and from any start state:
 
 A partition passes if any strategy proves it. The design passes only if
 every partition passes. Partitions that contain only SRAM macros are not
-proved: the four `RM_IHPSG13_1P_512x32` macros are black boxes on both
+proved: the six SRAM macros are black boxes on both
 sides, and only their pins are compared.
 
 The method makes the cut points **exactly the flip-flops and the module
@@ -130,9 +130,9 @@ problems:
   proves against the unoptimised RTL. The design has 42 twins.
 
 The pairing report is `reports/sign_off/lec/lec_ff_pairing.txt`. Gold has
-95,397 flip-flops and gate has 94,898; the RTL side still has registers
+26,408 flip-flops and gate has 25,909; the RTL side still has registers
 that synthesis merged, found constant, or found unused and removed. Of
-these, 94,890 are paired: 94,218 by the same name and 672 through an
+these, 25,901 are paired, 609 of them through an
 alias. Another 42 RTL registers are twins paired with a merged survivor.
 Any other unpaired flip-flop is not a cut point. It stays inside the partition that reads it,
 so its logic is still compared, as sequential logic.
@@ -144,21 +144,11 @@ Module names are made safe for EQY's make and shell steps:
 
 ## Scaling: kept FIFOs and two runs (hierarchical LEC)
 
-`pcie_tl_rx` holds the PCIe receive FIFO: 2048 words of 34 bits, i.e. 69,632
-flip-flops, which is two thirds of the flip-flops in the SoC. The FIFO reads
-first-word-fall-through (`dout = mem[rptr]`), so its read port is a
-2048-to-1 multiplexer.
-
-The first netlist flattened the FIFO into `pcie_tl_rx`, and this caused two
-problems:
-
-- Every register whose next state depends on the FIFO output carried the
-  whole multiplexer in its partition. Each such partition was about 80 MB
-  of files, and more than a thousand registers read the FIFO.
-- A single-run attempt filled the disk of the build machine. EQY's
-  partition database reached 14 GB and its log 1.8 GB.
-
-Two changes make the check scale:
+In the first version of the SoC the PCIe receive FIFO was 69,632 flip-flops
+with a 2048-to-1 read multiplexer, two thirds of all flip-flops. A single EQY
+run on that design filled the disk of the build machine. The FIFO is in SRAM
+macros now, which are black boxes, and only its control is left to prove. What
+was done for it still keeps the check small:
 
 1. **FIFOs and RAMs are kept modules.** `pcie_tl_fifo` and `pcie_axi_ram`
    are in `blocks/soc_top/syn/scripts/kept_modules.tcl`, the hierarchy list
@@ -166,45 +156,23 @@ Two changes make the check scale:
    which is a cut point, and the registers behind the FIFO read the port.
    Keeping these modules costs synthesis only the logic sharing across the
    FIFO boundary: the area went up 0.3 %.
-2. **The receive FIFO is proved with ABC, not EQY.** Inside the FIFO the
-   netlist's 34 read-data bits share one decoder of the read pointer.
-   That decoder has no names to match, so EQY puts all of it into every
-   read-data partition. Each of the 34 partitions then holds the whole
-   34-bit, 2048-to-1 multiplexer: 2 × 69,632 inputs, about 4.4 million SAT
-   variables. Yosys SAT ran out of memory on it.
-
-   `lec_cec.sh` proves this one module another way:
-   - `lec_cut.py` removes every flip-flop from both sides. Its Q becomes an
-     input port `cutq.<register>`. Its D, clock and reset become output
-     ports, with the clock and reset made active-high (the RTL side has
-     `$_DFF_PN0_` with `R = rst_n`, the cell model has `$_DFF_PP0_` with
-     `R = !RB`). The reset value becomes a constant output. Registers are
-     paired by the same names as in EQY.
-   - Yosys builds a miter of the two cut modules, pairing ports by name,
-     and writes it as an AIG. RTL don't-care values (`x`) become 0. This
-     refines the RTL, so a proof still shows that the netlist implements
-     it.
-   - ABC `iprove` (SAT sweeping) proves the miter output constant 0:
-     UNSATISFIABLE means no input and no flip-flop state makes the two
-     sides differ.
-   - A self-check runs every time: one D input of the netlist side is tied
-     to 0, and ABC must then report SATISFIABLE. This shows that the check
-     can see a difference.
-
-   This is the same proof EQY makes per partition (each next-state function
-   and output, with the flip-flops as cut points), done for the whole module
-   at once.
-
-   The two address translation units of the outbound bridge
-   (`pcie_axi_atu`, `u_atu_rd` and `u_atu_wr`) go the same way. They have
-   no flip-flops: each compares the AXI address with every window and adds
-   the offset into the window to the window's 52-bit PCIe base. EQY's SAT strategy needed more than 15 minutes for each sum bit
-   from bit 10 up, and every higher bit is harder. ABC proves each unit in
-   under a second. Their self-check ties the `hit` output of the netlist
-   side to 0, because there is no flip-flop to tie.
+2. **The address translation units are proved with ABC, not EQY.**
+   `pcie_axi_atu` (`u_atu_rd` and `u_atu_wr`) compares the AXI address with
+   every window and adds the offset into the window to the window's 52-bit PCIe
+   base. EQY's SAT strategy needed more than 15 minutes for each sum bit from
+   bit 10 up, and every higher bit is harder. `lec_cec.sh` proves the whole
+   module at once, in under a second:
+   - `lec_cut.py` turns the flip-flops of both sides, if there are any, into
+     ports, paired by the same names as in EQY.
+   - Yosys builds a miter of the two modules and writes it as an AIG. RTL
+     don't-care values (`x`) become 0. This refines the RTL, so a proof still
+     shows that the netlist implements it.
+   - ABC `iprove` (SAT sweeping) proves the miter output constant 0.
+   - A self-check runs every time: the `hit` output of the netlist side is
+     tied to 0, and ABC must then report SATISFIABLE.
 3. **The rest is checked in two EQY runs:**
    - `croc_pcie_soc_rx.eqy` proves `pcie_tl_rx` as the top module, with its
-     receive FIFO as a black box.
+     receive FIFO.
    - `croc_pcie_soc.eqy` proves the whole SoC, with `pcie_tl_rx` and the two
      address translation units as black boxes on both sides, so their output
      pins are free inputs of the partitions that read them.
@@ -212,12 +180,12 @@ Two changes make the check scale:
    EQY tries up to three strategies on each partition:
    - SAT induction, depth 5, with a 120 s limit;
    - ABC PDR on the bit-level model (through SBY), an unbounded proof,
-     with a 600 s limit;
+     with a 600 s limit in the `pcie_tl_rx` run and 7,200 s in the SoC run;
    - SBY k-induction with yices, depth 20, with a 600 s limit.
 
    A partition that none of them proves is reported as not proved in
    `lec_partitions.txt`, and the run goes on. PDR comes before yices
-   because of what happened in the sign-off run. That run had the order
+   because of what happened in the first sign-off run. That run had the order
    SAT, yices, PDR, and on 15 sequential partitions yices stopped with
    an internal SMT encoding error ("argument is not a bit-vector term"),
    after which SBY did not always return. Those partitions were finished
@@ -234,8 +202,8 @@ Two changes make the check scale:
    This is sound because the black-boxed modules are kept modules:
    synthesis did not flatten them, so their ports are the same in the RTL
    and in the netlist. Each check proves its own part, given equal outputs
-   of the parts it treats as black boxes, so together the five checks
-   (three ABC, two EQY) cover the whole design. Splitting also keeps the peak memory and disk
+   of the parts it treats as black boxes, so together the four checks
+   (two ABC, two EQY) cover the whole design. Splitting also keeps the peak memory and disk
    use of each run lower. `run_lec.sh` deletes each run's partition
    database once the run ends and keeps the per-partition results
    (`strategies/*/status`).
@@ -266,14 +234,19 @@ Two changes make the check scale:
 
 | check | method | result |
 |---|---|---|
-| `u_rx_fifo` (69,656 flip-flops) | ABC `iprove`, cut at flip-flops | UNSAT in 420 s, self-check SAT: PASS |
 | `u_atu_rd`, `u_atu_wr` | ABC `iprove` | UNSAT in 0.3 s each, self-check SAT: PASS |
-| `pcie_tl_rx` | EQY, 1,005 partitions | 1,005 proved by SAT: PASS |
-| rest of the SoC | EQY, 16,779 partitions | 16,764 by SAT, 15 by PDR: PASS |
+| `pcie_tl_rx` | EQY | 1,484 / 1,484 partitions proved: PASS |
+| rest of the SoC | EQY | 16,739 / 16,739 partitions proved: PASS |
 
-- **Total:** 17,784 partitions, all proved; none failed, none unknown.
-- **Run time:** 2 h 15 min for the full run, plus 17 min for the `eqy -c`
-  step.
-- **Peak memory:** 3.5 GB for EQY, 1.2 GB for preparing the gold side.
+- **Total:** 18,223 / 18,223 partitions proved, 18,207 by SAT and 16 by PDR.
+- **The 16:** eight bits of the requester's sum of reservations (`rsv_total`,
+  three operands added to and subtracted from a 16-bit register), four signals
+  of the outbound write bridge, and four response bits of the OBI ports.
+- **Time:** 4 min for `pcie_tl_rx`, 2 h 45 min for the rest with 3 jobs while
+  simulations ran on the same 4 cores. Peak memory of EQY: 2.5 GB.
+- **Continued once:** two bits of `rsv_total` ran out of the 600 s that PDR had
+  in the SoC run at first. The limit is now 7,200 s; `eqy -c` ran these two
+  again and PDR proved them in 8 and 11 min. The other results are from the
+  first run.
 
 Per-partition results are in `lec_partitions.txt`.

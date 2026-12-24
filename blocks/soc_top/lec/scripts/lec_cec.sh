@@ -5,15 +5,11 @@
 # Combinational equivalence of one module, cut at its flip-flops: RTL (gold)
 # against the netlist (gate), with Yosys and ABC.
 #
-# For modules EQY's SAT strategies handle badly:
-# - the PCIe receive FIFO (2048 x 34 flip-flops, a 2048-to-1 read
-#   multiplexer): the netlist's 34 read-data bits share one decoder of the
-#   read pointer, which has no names to match, so every read-data partition
-#   holds the whole 34-bit multiplexer, and the SAT problem ran out of
-#   memory;
-# - the two address translation units (64-bit adders, no flip-flops): SAT
-#   took more than 15 minutes per sum bit.
-# ABC's SAT sweeping (iprove) handles both.
+# For modules EQY's SAT strategies handle badly: the two address translation
+# units (64-bit adders, no flip-flops), where SAT took more than 15 minutes
+# per sum bit. ABC's SAT sweeping (iprove) takes less than a second.
+# (Also used for the receive FIFO while that was in flip-flops, hence the
+# steps for flip-flops.)
 #
 #   1. scripts/lec_cut.py   both sides without flip-flops: Q an input, D, C,
 #                           R and the reset value outputs, named after the

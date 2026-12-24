@@ -9,7 +9,8 @@
 
 The SoC instantiates `pcie_tl_axi_top` (Transaction Layer + AXI4 / APB4
 bridge) in `blocks/soc_top/rtl/croc_pcie_user_domain.sv`, with the parameters
-listed in `docs/architecture.md`. The IP was verified in its own repository
+listed in `docs/architecture.md`. One file here is not used:
+`pcie_tl_fifo.sv`, see `docs/verification/vendored_patches.md`. The IP was verified in its own repository
 (UVM, VCS and Verilator); here it is verified again inside the SoC
 (`blocks/soc_top/dv`).
 

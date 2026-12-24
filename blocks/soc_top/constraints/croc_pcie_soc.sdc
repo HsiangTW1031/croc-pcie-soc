@@ -10,7 +10,8 @@
 # no pad cells: inputs are driven by a BUFX2, outputs load 15 fF (Croc's
 # abc.constr values); the PCIe link ports are constrained like Croc's GPIO
 # (30 % of the period each side); the clock period can be set with
-# SYS_PERIOD_NS.
+# SYS_PERIOD_NS; the APB clock is a generated clock; the JTAG CDC is
+# constrained in another way (see there).
 
 #############
 ## Clocks  ##
@@ -27,10 +28,17 @@ create_clock -name clk_sys -period $TCK_SYS [get_ports clk_i]
 create_clock -name clk_jtg -period $TCK_JTG [get_ports jtag_tck_i]
 create_clock -name clk_rtc -period $TCK_RTC [get_ports ref_clk_i]
 
+# APB clock: clk_i / 6, from a flip-flop (pclk_gen). Synchronous to clk_sys,
+# so the paths between the two are ordinary timed paths.
+create_generated_clock -name clk_apb -source [get_ports clk_i] -divide_by 6 \
+     [get_pins -of_objects [get_cells i_user/i_pclk_gen/*pclk*_reg] -filter "name == Q"]
+
+# The three input clocks are asynchronous to each other. ref_clk_i ends in a
+# synchronizer and starts no path. The paths between clk_sys and clk_jtg are
+# not cut but bounded, see "CDC: JTAG / DMI" below.
 set_clock_groups -asynchronous -name clk_groups_async \
      -group {clk_rtc} \
-     -group {clk_jtg} \
-     -group {clk_sys}
+     -group {clk_jtg clk_sys clk_apb}
 
 set_clock_uncertainty 0.1 [all_clocks]
 set_clock_transition  0.2 [all_clocks]
@@ -40,28 +48,42 @@ set_clock_transition  0.2 [all_clocks]
 ####################################
 set_driving_cell -lib_cell BUFX2 [all_inputs]
 set_load 0.015 [all_outputs]
-set_max_fanout 16 [current_design]
+# Fan-out as such is no limit of the library; slew and capacitance are, and
+# they stay as they are. 16 (Croc) made long chains of small buffers.
+set_max_fanout 32 [current_design]
 
 #####################
 ## CDC: JTAG / DMI ##
 #####################
-# As Croc: the DMI CDC paths are false paths through the asynchronous clock
-# groups; their delay is still bounded (3 ns) so a change settles in one
-# cycle of either clock.
-set JTAG i_croc/i_dmi_jtag
-foreach dir {req resp} {
-  set cdc $JTAG/i_dmi_cdc.i_cdc_$dir
-  set nets [get_nets -quiet $cdc/*async_data*]
-  if {[llength $nets] == 0} { puts "SDC: no CDC nets under $cdc"; continue }
-  set start [get_fanin -to $nets -flat -startpoints_only -only_cells]
-  set start [concat $start [get_cells -quiet $cdc/*async*_o*_reg]]
-  set end [list]
-  foreach cell [get_fanout -from $nets -flat -endpoints_only -only_cells] {
-    if {[string match "${cdc}/*" [get_name $cell]]} { lappend end $cell }
-  }
-  if {[llength $start] && [llength $end]} {
-    set_max_delay 3.0 -from $start -to $end -ignore_clock_latency
-  }
+# clk_sys and clk_jtg are asynchronous; every path between them is in Croc's
+# dmi_cdc (proved by scripts/run_cdc.sh). Croc's constraints cut the two
+# clocks with set_clock_groups and set a maximum delay on the CDC cells; in
+# OpenSTA the clock groups win, so that delay was never checked on a path
+# between the clocks, only on paths inside one clock that share the cells.
+# Here the clocks are not cut. Clock latency is ignored: the clocks have no
+# common edge, only the delay of the path itself matters.
+# - any path between the clocks: one period of the capturing clock. The
+#   clear phases of cdc_reset_ctrlr reach many registers through logic; they
+#   are used two capture edges after their launch at the earliest;
+# - requests, acknowledges and the DMI words: CDC_MAX ns, so that a word has
+#   settled long before its request is through the 3-stage synchronizer.
+set CDC_MAX 5.0
+set_max_delay $TCK_SYS -ignore_clock_latency -from [get_clocks clk_jtg] -to [get_clocks clk_sys]
+set_max_delay $TCK_JTG -ignore_clock_latency -from [get_clocks clk_sys] -to [get_clocks clk_jtg]
+set_false_path -hold -from [get_clocks clk_jtg] -to [get_clocks clk_sys]
+set_false_path -hold -from [get_clocks clk_sys] -to [get_clocks clk_jtg]
+set CDC i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc
+foreach {cells to} [list \
+    "${CDC}_req/i_src/async_*_o*_reg ${CDC}_resp/i_dst/async_ack_o_reg \
+     ${CDC}_req/i_cdc_reset_ctrlr/i_cdc_reset_ctrlr_half_a/*/async_*_o_reg \
+     ${CDC}_resp/i_cdc_reset_ctrlr/i_cdc_reset_ctrlr_half_b/*/async_*_o_reg"  clk_sys \
+    "${CDC}_resp/i_src/async_*_o*_reg ${CDC}_req/i_dst/async_ack_o_reg \
+     ${CDC}_req/i_cdc_reset_ctrlr/i_cdc_reset_ctrlr_half_b/*/async_*_o_reg \
+     ${CDC}_resp/i_cdc_reset_ctrlr/i_cdc_reset_ctrlr_half_a/*/async_*_o_reg"  clk_jtg] {
+  set from [list]
+  foreach c $cells { set from [concat $from [get_cells $c]] }
+  if {[llength $from] == 0} { puts "SDC: no CDC cells for $to"; continue }
+  set_max_delay $CDC_MAX -ignore_clock_latency -from $from -to [get_clocks $to]
 }
 
 #################

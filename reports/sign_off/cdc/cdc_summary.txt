@@ -1,0 +1,94 @@
+# CDC / RDC check of croc_pcie_soc (scripts/run_cdc.sh)
+# method: docs/verification/cdc_methodology.md
+
+structure, RTL                 PASS
+structure, netlist             PASS
+delay of the crossings         PASS
+simulation                     PASS
+CDC result: PASS
+
+## rtl
+sys      clk_i          25708 flip-flops, 6 SRAM macros
+         of these 83 on i_user.i_pclk_gen.pclk_q_reg: the APB clock clk_apb = clk_i / 6, synchronous to clk_i
+jtag     jtag_tck_i       289 flip-flops (1 on the falling edge), 0 SRAM macros
+ref      ref_clk_i          0 flip-flops, 0 SRAM macros
+== crossings: 903 flip-flops see another domain or an asynchronous port
+synchronizers: 30
+  caught  GPIO synchronizer reduced to one stage  [rule sync]
+  caught  UART RX used without its synchronizer  [rule sync, 11 violations]
+  caught  gate with a register of the sending domain in front of a synchronizer  [rule data, 2 violations]
+  caught  first synchronizer stage read by logic  [rule sync]
+  caught  one source into two synchronizers  [rule fanout]
+  caught  bus captured without its request  [rule data]
+  caught  hold path that can glitch, same function  [rule data]
+  caught  bus register changes without a request  [rule data]
+  caught  system register clocked by TCK  [rule sync, 3 violations]
+  caught  register on the raw reset pin  [rule reset]
+  caught  clock gated by a register  [rule clock, 4 violations]
+  caught  unsynchronized path TCK -> system  [rule sync]
+  caught  sender that acknowledges itself  [rule data]
+  caught  second synchronizer stage on the inverted clock  [rule sync]
+  caught  clock gated by the divided clock  [rule clock, 4 violations]
+  caught  two synchronizers that meet at an output  [rule convergence]
+== violations: 0
+
+## netlist
+sys      clk_i          25444 flip-flops, 6 SRAM macros
+         of these 83 on i_user.i_pclk_gen.pclk_o_reg: the APB clock clk_apb = clk_i / 6, synchronous to clk_i
+jtag     jtag_tck_i       289 flip-flops (1 on the falling edge), 0 SRAM macros
+ref      ref_clk_i          0 flip-flops, 0 SRAM macros
+== crossings: 881 flip-flops see another domain or an asynchronous port
+synchronizers: 30
+== violations: 0
+
+## delay
+# Delay of the clock domain crossings, placed design after clock tree synthesis, tt corner
+# (scripts/run_cdc.sh, blocks/soc_top/cdc/scripts/sta_cdc.tcl; JTAG 25 ns, system 16 ns)
+# allowed: synchronizer stages of the request x capture clock period
+crossing                                                       sources   sinks constrained  delay ns   allowed  result
+requests and acknowledges sys -> jtag                                6       6           6      0.42     25.00  ok
+requests and acknowledges jtag -> sys                                6       6           6      0.66     16.00  ok
+DMI request data (2-phase)                                          41      41          41      0.72     48.00  ok
+DMI request channel, clear phase half a -> b (4-phase)               2     598         598      3.86     32.00  ok
+DMI request channel, clear phase half b -> a (4-phase)               2      52          52      2.64     50.00  ok
+DMI response data (2-phase)                                         34      34          34      0.73     75.00  ok
+DMI response channel, clear phase half a -> b (4-phase)              2      86          86      3.28     50.00  ok
+DMI response channel, clear phase half b -> a (4-phase)              2      45          45      2.65     32.00  ok
+result: PASS
+
+
+## dmi_cdc: random clock ratios, metastability in every synchronizer, up to 5 ns of wire skew
+seed 1   RESULT PASS, 0 errors
+seed 2   RESULT PASS, 0 errors
+seed 3   RESULT PASS, 0 errors
+seed 4   RESULT PASS, 0 errors
+seed 5   RESULT PASS, 0 errors
+seed 6   RESULT PASS, 0 errors
+seed 7   RESULT PASS, 0 errors
+seed 8   RESULT PASS, 0 errors
+seed 9   RESULT PASS, 0 errors
+seed 10  RESULT PASS, 0 errors
+seed 11  RESULT PASS, 0 errors
+seed 12  RESULT PASS, 0 errors
+seed 13  RESULT PASS, 0 errors
+seed 14  RESULT PASS, 0 errors
+seed 15  RESULT PASS, 0 errors
+seed 16  RESULT PASS, 0 errors
+seed 17  RESULT PASS, 0 errors
+seed 18  RESULT PASS, 0 errors
+seed 19  RESULT PASS, 0 errors
+seed 20  RESULT PASS, 0 errors
+
+total: 1200 rounds (clock pairs), 52506 requests, 50756 responses; events: 313 TAP clears, 299 TRST, 588 system resets, some with a clear
+samples settled at random: 9021, in 12 synchronizers, at least 152 in each
+
+## the same test on broken copies: it must fail
+raw_request  caught  ERROR @4394650 request 0842eaa5edd, expected 0a526a84f5d (tck 106.803 ns, clk 23.872 ns)
+no_ack       caught  ERROR @4046910 response 221a017a8, expected 0b54600f6 (tck 106.803 ns, clk 23.872 ns)
+no_isolate   caught  ERROR @3001474 request 08e6a03529e not expected (tck 106.803 ns, clk 23.872 ns)
+no_clear     caught  ERROR @550164487 traffic hangs: 12 to send, 0 / 0 / 0 in flight (tck 106.803 ns, clk 23.872 ns)
+
+## SoC: firmware loaded over JTAG, PCIe smoke test, metastability in every synchronizer
+equal      system 50 ns, TCK 50 ns            PASS  samples settled at random: 3132
+fast_tck   system 50 ns, TCK 17 ns            PASS  samples settled at random: 107
+slow_tck   system 25 ns, TCK 131 ns           PASS  samples settled at random: 147

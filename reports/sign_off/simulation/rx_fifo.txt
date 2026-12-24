@@ -1,0 +1,24 @@
+# Random test of pcie_rx_fifo_sram, the SRAM receive FIFO (Verilator 5.052 2026-09-05 rev v5.052)
+# command: scripts/run_regression.sh (make -C blocks/soc_top/dv/rx_fifo regress)
+
+tb_rx_fifo                 seed=1   PASS
+tb_rx_fifo                 seed=2   PASS
+tb_rx_fifo                 seed=3   PASS
+tb_rx_fifo                 seed=4   PASS
+tb_rx_fifo                 seed=5   PASS
+tb_rx_fifo                 seed=6   PASS
+tb_rx_fifo                 seed=7   PASS
+tb_rx_fifo                 seed=8   PASS
+tb_rx_fifo                 seed=9   PASS
+tb_rx_fifo                 seed=10  PASS
+
+writes 226205, reads 196853, cycles full 29025, flushes 55, longest wait 1 cycles, at least 500 reads in 500 cycles
+writes 236413, reads 203269, cycles full 43466, flushes 49, longest wait 1 cycles, at least 500 reads in 500 cycles
+writes 238032, reads 217461, cycles full 29815, flushes 37, longest wait 1 cycles, at least 500 reads in 500 cycles
+writes 252835, reads 213538, cycles full 32520, flushes 52, longest wait 1 cycles, at least 500 reads in 500 cycles
+writes 217562, reads 197784, cycles full 39922, flushes 48, longest wait 1 cycles, at least 500 reads in 500 cycles
+writes 238831, reads 213583, cycles full 48462, flushes 53, longest wait 1 cycles, at least 500 reads in 500 cycles
+writes 209772, reads 182646, cycles full 39562, flushes 46, longest wait 1 cycles, at least 500 reads in 500 cycles
+writes 234258, reads 204351, cycles full 30507, flushes 50, longest wait 1 cycles, at least 500 reads in 500 cycles
+writes 246986, reads 217794, cycles full 37738, flushes 41, longest wait 1 cycles, at least 500 reads in 500 cycles
+writes 236553, reads 212673, cycles full 30501, flushes 39, longest wait 1 cycles, at least 500 reads in 500 cycles

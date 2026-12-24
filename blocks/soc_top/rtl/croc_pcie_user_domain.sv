@@ -6,8 +6,10 @@
 // PCIe link-side ports.
 //
 //   user_sbr (from the Croc crossbar)
+//     -> obi_cut (register slice on the request; the response is not cut)
 //     -> addr_decode + obi_demux (Croc's, as in user_domain.sv)
-//          [UserPcieRegs] obi_to_apb4 -> PCIe APB4 registers
+//          [UserPcieRegs] obi_to_apb4 -> APB4 on pclk (clk_i / 6)
+//                         -> apb4_pclk_to_clk -> PCIe APB4 registers
 //          [UserPcieOb]   obi_to_axi4 -> PCIe S_AXI (outbound: CPU -> PCIe)
 //          [UserError]    obi_err_sbr
 //   PCIe M_AXI (inbound: PCIe -> SoC) -> axi4_to_obi -> user_mgr (to the
@@ -22,7 +24,7 @@ module croc_pcie_user_domain import croc_pkg::*; import pcie_soc_pkg::*; #(
   // PCIe endpoint (pcie_tl_axi_top) -- sized down for the ASIC flow
   parameter logic [15:0] PcieVendorId     = 16'hFEED,   // example value, not assigned by PCI-SIG
   parameter logic [15:0] PcieDeviceId     = 16'hC0C5,
-  parameter int          PcieCtoTicks     = 250         // completion timeout tick, in clock cycles
+  parameter int          PcieCtoTicks     = 63          // completion timeout tick (1 us), in clock cycles
 ) (
   input  logic      clk_i,
   input  logic      ref_clk_i,
@@ -79,6 +81,7 @@ module croc_pcie_user_domain import croc_pkg::*; import pcie_soc_pkg::*; #(
   localparam int PcieSAxiIdW = 1;      // S_AXI: the OBI -> AXI4 bridge uses one ID
   localparam int PcieMAxiIdW = 1;
   localparam int PcieAtuNum  = 2;
+  localparam int unsigned PclkDiv = 6; // APB clock = clk_i / 6
 
   // ===========================================================================
   // User subordinate demux (as Croc's user_domain.sv)
@@ -96,6 +99,28 @@ module croc_pcie_user_domain import croc_pkg::*; import pcie_soc_pkg::*; #(
   assign pcie_ob_obi_req                   = all_user_sbr_obi_req[UserPcieOb];
   assign all_user_sbr_obi_rsp[UserPcieOb]  = pcie_ob_obi_rsp;
 
+  // The CPU's address comes late in the cycle (register file, adder, crossbar).
+  // A register slice here keeps this domain's decoder and bridges out of that
+  // path, in both directions: gnt to the crossbar comes from a register too.
+  // It costs one clk_i cycle per access.
+  sbr_obi_req_t cut_obi_req;
+  sbr_obi_rsp_t cut_obi_rsp;
+  obi_cut #(
+    .ObiCfg       ( SbrObiCfg        ),
+    .obi_a_chan_t ( sbr_obi_a_chan_t ),
+    .obi_r_chan_t ( sbr_obi_r_chan_t ),
+    .obi_req_t    ( sbr_obi_req_t    ),
+    .obi_rsp_t    ( sbr_obi_rsp_t    ),
+    .BypassRsp    ( 1'b1             )
+  ) i_user_sbr_cut (
+    .clk_i,
+    .rst_ni,
+    .sbr_port_req_i ( user_sbr_obi_req_i ),
+    .sbr_port_rsp_o ( user_sbr_obi_rsp_o ),
+    .mgr_port_req_o ( cut_obi_req        ),
+    .mgr_port_rsp_i ( cut_obi_rsp        )
+  );
+
   logic [cf_math_pkg::idx_width(NumDemuxSbr)-1:0] user_idx;
 
   addr_decode #(
@@ -105,7 +130,7 @@ module croc_pcie_user_domain import croc_pkg::*; import pcie_soc_pkg::*; #(
     .rule_t    ( addr_map_rule_t                ),
     .Napot     ( 1'b0                           )
   ) i_addr_decode_user (
-    .addr_i           ( user_sbr_obi_req_i.a.addr ),
+    .addr_i           ( cut_obi_req.a.addr        ),
     .addr_map_i       ( UserAddrMap               ),
     .idx_o            ( user_idx                  ),
     .dec_valid_o      (),
@@ -127,8 +152,8 @@ module croc_pcie_user_domain import croc_pkg::*; import pcie_soc_pkg::*; #(
     .clk_i,
     .rst_ni,
     .sbr_port_select_i ( user_idx             ),
-    .sbr_port_req_i    ( user_sbr_obi_req_i   ),
-    .sbr_port_rsp_o    ( user_sbr_obi_rsp_o   ),
+    .sbr_port_req_i    ( cut_obi_req          ),
+    .sbr_port_rsp_o    ( cut_obi_rsp          ),
     .mgr_ports_req_o   ( all_user_sbr_obi_req ),
     .mgr_ports_rsp_i   ( all_user_sbr_obi_rsp )
   );
@@ -148,8 +173,20 @@ module croc_pcie_user_domain import croc_pkg::*; import pcie_soc_pkg::*; #(
   );
 
   // ===========================================================================
-  // Register port: OBI -> APB4
+  // Register port: OBI -> APB4 on pclk -> the PCIe registers
   // ===========================================================================
+  // pclk = clk_i / 6: 10.4 MHz at a 62.5 MHz clk_i. Synchronous to
+  // clk_i (constraints/croc_pcie_soc.sdc: generated clock).
+  logic pclk;
+  pclk_gen #(.Div(PclkDiv)) i_pclk_gen (.clk_i, .rst_ni, .pclk_o(pclk));
+
+  // p_*: the APB bus, on pclk
+  logic [11:0] p_paddr;
+  logic [2:0]  p_pprot;
+  logic        p_psel, p_penable, p_pwrite, p_pready, p_pslverr;
+  logic [31:0] p_pwdata, p_prdata;
+  logic [3:0]  p_pstrb;
+  // apb_*: the port of the PCIe register block, on clk_i
   logic [11:0] apb_paddr;
   logic [2:0]  apb_pprot;
   logic        apb_psel, apb_penable, apb_pwrite, apb_pready, apb_pslverr;
@@ -166,16 +203,45 @@ module croc_pcie_user_domain import croc_pkg::*; import pcie_soc_pkg::*; #(
     .rst_ni,
     .obi_req_i ( pcie_regs_obi_req ),
     .obi_rsp_o ( pcie_regs_obi_rsp ),
-    .paddr_o   ( apb_paddr   ),
-    .pprot_o   ( apb_pprot   ),
-    .psel_o    ( apb_psel    ),
-    .penable_o ( apb_penable ),
-    .pwrite_o  ( apb_pwrite  ),
-    .pwdata_o  ( apb_pwdata  ),
-    .pstrb_o   ( apb_pstrb   ),
-    .pready_i  ( apb_pready  ),
-    .prdata_i  ( apb_prdata  ),
-    .pslverr_i ( apb_pslverr )
+    .pclk_i    ( pclk      ),
+    .paddr_o   ( p_paddr   ),
+    .pprot_o   ( p_pprot   ),
+    .psel_o    ( p_psel    ),
+    .penable_o ( p_penable ),
+    .pwrite_o  ( p_pwrite  ),
+    .pwdata_o  ( p_pwdata  ),
+    .pstrb_o   ( p_pstrb   ),
+    .pready_i  ( p_pready  ),
+    .prdata_i  ( p_prdata  ),
+    .pslverr_i ( p_pslverr )
+  );
+
+  apb4_pclk_to_clk #(
+    .AddrWidth ( 12 ),
+    .DataWidth ( 32 )
+  ) i_apb4_pclk_to_clk (
+    .clk_i,
+    .rst_ni,
+    .s_paddr_i   ( p_paddr     ),
+    .s_pprot_i   ( p_pprot     ),
+    .s_psel_i    ( p_psel      ),
+    .s_penable_i ( p_penable   ),
+    .s_pwrite_i  ( p_pwrite    ),
+    .s_pwdata_i  ( p_pwdata    ),
+    .s_pstrb_i   ( p_pstrb     ),
+    .s_pready_o  ( p_pready    ),
+    .s_prdata_o  ( p_prdata    ),
+    .s_pslverr_o ( p_pslverr   ),
+    .m_paddr_o   ( apb_paddr   ),
+    .m_pprot_o   ( apb_pprot   ),
+    .m_psel_o    ( apb_psel    ),
+    .m_penable_o ( apb_penable ),
+    .m_pwrite_o  ( apb_pwrite  ),
+    .m_pwdata_o  ( apb_pwdata  ),
+    .m_pstrb_o   ( apb_pstrb   ),
+    .m_pready_i  ( apb_pready  ),
+    .m_prdata_i  ( apb_prdata  ),
+    .m_pslverr_i ( apb_pslverr )
   );
 
   // ===========================================================================
@@ -348,7 +414,7 @@ module croc_pcie_user_domain import croc_pkg::*; import pcie_soc_pkg::*; #(
     .m_axi_arvalid ( m_arvalid ), .m_axi_arready ( m_arready ),
     .m_axi_rid     ( m_rid     ), .m_axi_rdata   ( m_rdata   ), .m_axi_rresp   ( m_rresp   ),
     .m_axi_rlast   ( m_rlast   ), .m_axi_rvalid  ( m_rvalid  ), .m_axi_rready  ( m_rready  ),
-    // APB4 (from obi_to_apb4)
+    // APB4 (from apb4_pclk_to_clk, on clk_i)
     .paddr   ( apb_paddr   ),
     .pprot   ( apb_pprot   ),
     .psel    ( apb_psel    ),

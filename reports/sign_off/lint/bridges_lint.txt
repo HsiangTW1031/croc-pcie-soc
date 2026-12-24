@@ -4,7 +4,7 @@
 # waivers : blocks/obi_axi_bridge/lint/waiver.vlt
 
 - V e r i l a t i o n   R e p o r t: Verilator 5.052 2026-09-05 rev v5.052
-- Verilator: Built from 0.276 MB sources in 8 modules, into 0.121 MB in 3 C++ files needing 0.000 MB
-- Verilator: Walltime 0.036 s (elab=0.008, cvt=0.017, bld=0.000); cpu 0.036 s on 1 threads; allocated 25.879 MB
+- Verilator: Built from 0.395 MB sources in 10 modules, into 0.132 MB in 3 C++ files needing 0.000 MB
+- Verilator: Walltime 0.114 s (elab=0.026, cvt=0.057, bld=0.000); cpu 0.071 s on 1 threads; allocated 26.332 MB
 
 warnings + errors: 0

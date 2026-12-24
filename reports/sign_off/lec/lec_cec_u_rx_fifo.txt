@@ -1,8 +1,0 @@
-# Combinational equivalence of pcie_tl_fifo__i_user_i_pcie_u_tl_u_rx_u_rx_fifo, cut at its flip-flops
-# (scripts/lec_cec.sh: lec_cut.py, yosys miter, ABC iprove)
-
-lec_cut: pcie_tl_fifo__i_user_i_pcie_u_tl_u_rx_u_rx_fifo: gold 69656 / gate 69656 flip-flops, 69656 with the same name
-miter: i/o =69695/    1  lat =    0  and =1107485  lev = 47
-ABC iprove: UNSATISFIABLE  (Time =   419.85 sec)
-self-check, netlist \cutd.mem[0]_0_ tied to 0: SATISFIABLE (expected SATISFIABLE)
-result: PASS

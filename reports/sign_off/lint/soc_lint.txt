@@ -5,9 +5,9 @@
 %Warning-UNOPTFLAT: blocks/obi_axi_bridge/rtl/obi_to_axi4.sv:120:9: Signal unoptimizable: Circular combinational logic: 'croc_pcie_soc.i_user.i_obi_to_axi4.gnt'
 
 ## All messages (including the vendored Croc tree)
+%Warning-UNSIGNED: rtl/soc_platform/croc/rtl/tech_cells_generic/tc_sram.sv:119:36: Comparison is constant due to unsigned arithmetic
 %Warning-UNSIGNED: rtl/soc_platform/croc/rtl/common_cells/rr_arb_tree.sv:198:37: Comparison is constant due to unsigned arithmetic
 %Warning-UNSIGNED: rtl/soc_platform/croc/rtl/common_cells/rr_arb_tree.sv:199:37: Comparison is constant due to unsigned arithmetic
-%Warning-UNSIGNED: rtl/soc_platform/croc/rtl/tech_cells_generic/tc_sram.sv:119:36: Comparison is constant due to unsigned arithmetic
 %Warning-UNOPTFLAT: rtl/soc_platform/croc/rtl/croc_domain.sv:132:17: Signal unoptimizable: Circular combinational logic: 'croc_pcie_soc.i_croc.xbar_periph_obi_rsp'
 %Warning-UNOPTFLAT: rtl/soc_platform/croc/rtl/cve2/cve2_id_stage.sv:195:16: Signal unoptimizable: Circular combinational logic: 'croc_pcie_soc.i_croc.i_core_wrap.i_core.id_stage_i.instr_executing_spec'
 %Warning-UNOPTFLAT: rtl/soc_platform/croc/rtl/cve2/cve2_controller.sv:133:9: Signal unoptimizable: Circular combinational logic: 'croc_pcie_soc.i_croc.i_core_wrap.i_core.id_stage_i.controller_i.special_req'
@@ -15,11 +15,10 @@
 %Warning-UNOPTFLAT: rtl/soc_platform/croc/rtl/riscv-dbg/dm_top.sv:85:37: Signal unoptimizable: Circular combinational logic: 'croc_pcie_soc.i_croc.i_dm_top.i_dm_top.clear_resumeack'
 %Warning-UNOPTFLAT: rtl/soc_platform/croc/rtl/obi/obi_demux.sv:39:17: Signal unoptimizable: Circular combinational logic: 'croc_pcie_soc.i_croc.i_obi_demux.cnt_down'
 %Warning-UNOPTFLAT: rtl/soc_platform/croc/rtl/croc_domain.sv:158:34: Signal unoptimizable: Circular combinational logic: 'croc_pcie_soc.i_croc.all_periph_obi_rsp'
-%Warning-UNOPTFLAT: rtl/soc_platform/croc/rtl/obi/obi_demux.sv:41:9: Signal unoptimizable: Circular combinational logic: 'croc_pcie_soc.i_user.i_obi_demux.sbr_port_gnt'
 %Warning-UNOPTFLAT: rtl/soc_platform/croc/rtl/common_cells/rr_arb_tree.sv:133:33: Signal unoptimizable: Circular combinational logic: 'croc_pcie_soc.i_croc.i_main_xbar.gen_mux[0].i_mux.i_rr_arb.gen_arbiter.req_d'
 %Warning-UNOPTFLAT: rtl/soc_platform/croc/rtl/common_cells/rr_arb_tree.sv:125:33: Signal unoptimizable: Circular combinational logic: 'croc_pcie_soc.i_croc.i_main_xbar.gen_mux[6].i_mux.i_rr_arb.gen_arbiter.index_nodes[4]'
-%Warning-UNOPTFLAT: rtl/soc_platform/croc/rtl/common_cells/rr_arb_tree.sv:127:33: Signal unoptimizable: Circular combinational logic: 'croc_pcie_soc.i_croc.i_main_xbar.gen_mux[2].i_mux.i_rr_arb.gen_arbiter.gnt_nodes[2]'
+%Warning-UNOPTFLAT: rtl/soc_platform/croc/rtl/common_cells/rr_arb_tree.sv:127:33: Signal unoptimizable: Circular combinational logic: 'croc_pcie_soc.i_croc.i_main_xbar.gen_mux[1].i_mux.i_rr_arb.gen_arbiter.gnt_nodes[2]'
 %Warning-UNOPTFLAT: rtl/soc_platform/croc/rtl/common_cells/rr_arb_tree.sv:247:15: Signal unoptimizable: Circular combinational logic: 'croc_pcie_soc.i_croc.i_main_xbar.gen_mux[6].i_mux.i_rr_arb.gen_arbiter.gen_levels[1].gen_level[0].sel'
 %Warning-UNOPTFLAT: blocks/obi_axi_bridge/rtl/obi_to_axi4.sv:120:9: Signal unoptimizable: Circular combinational logic: 'croc_pcie_soc.i_user.i_obi_to_axi4.gnt'
 
-messages in total: 16; in files of this project, not waived: 0
+messages in total: 15; in files of this project, not waived: 0

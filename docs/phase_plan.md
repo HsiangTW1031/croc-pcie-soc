@@ -18,7 +18,8 @@
 - **The PCIe endpoint is a copy** of `pcie_tl_axi_top` from
   [pcie-tl-uvm](https://github.com/HsiangTW1031/pcie-tl-uvm), with smaller
   buffer parameters for the ASIC flow. The source repository is not changed.
-- **One clock.** The PCIe TL runs on Croc's system clock. There is no PHY
+- **No clock of its own for PCIe.** The PCIe TL runs on Croc's system clock;
+  only the APB bus has a slower one, divided from it (`docs/architecture.md`). There is no PHY
   and no data link layer: the TL's TLP stream and flow-control credit ports
   are pins of the SoC top. Verification drives them with a TLP-level
   root-complex agent, as in pcie-tl-uvm.

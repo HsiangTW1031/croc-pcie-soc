@@ -63,9 +63,9 @@ uvm_test_top.env.rc.seqr@@fw_s [RC_FW] firmware step 2
 uvm_test_top.env.rc.seqr@@fw_s [RC_FW] firmware step 3
 uvm_test_top.env.rc.seqr@@fw_s [RC_FW] firmware step 4
 uvm_test_top.env.rc.seqr@@fw_s [RC_FW] firmware step 5
-@          7854800000 | [UART] inbound block ok
-@          9306800000 | [UART] pcie_soc_test 
-@          9313150000 | [CORE] end of code, return value 0x0
+@          7881200000 | [UART] inbound block ok
+@          9333200000 | [UART] pcie_soc_test 
+@          9339450000 | [CORE] end of code, return value 0x0
 uvm_test_top [TEST] firmware returned 0
 uvm_test_top [TEST] BAR0: 21 MWr TLPs (260 DW), 14 MRd TLPs
 uvm_test_top.env.rc.mon [LINK_MON] TLPs RC->DUT: 164   DUT->RC: 493   FC violations: 0
@@ -74,4 +74,4 @@ uvm_test_top [TEST] *** TEST PASSED ***
 [RC_FW]     5
 [SOC_SB]     1
 [TEST]     4
-- Verilator: $finish at 9ms; walltime 9.316 s; speed 999.791 us/s
+- Verilator: $finish at 9ms; walltime 8.629 s; speed 1.082 ms/s

@@ -10,8 +10,7 @@
 # equivalent for all input sequences (SAT induction; ABC PDR and SBY
 # k-induction as fall-backs, see the strategies below). SRAM macros are black boxes on both sides.
 #
-# The check is hierarchical, in two runs: pcie_tl_rx (with its 2048-word
-# RX FIFO, two thirds of all flip-flops) is proved on its own in
+# The check is hierarchical, in two runs: pcie_tl_rx is proved on its own in
 # croc_pcie_soc_rx.eqy, and is a black box here, on both sides. It is a
 # kept module, so its ports are the same in the RTL and in the netlist.
 # The two address translation units (pcie_axi_atu, combinational 64-bit
@@ -53,7 +52,9 @@ timeout 120
 [strategy pdr]
 use sby
 engine abc pdr
-timeout 600
+# most take seconds; the 16-bit sum of the requester's reservations (three
+# operands added and subtracted) takes many minutes per bit
+timeout 7200
 
 # second fall-back: SBY k-induction with yices
 [strategy sby]

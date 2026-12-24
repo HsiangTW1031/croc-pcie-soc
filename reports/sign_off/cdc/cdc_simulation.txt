@@ -1,0 +1,38 @@
+# Simulation of the clock domain crossings (scripts/run_cdc.sh sim soc)
+# Verilator 5.052 2026-09-05 rev v5.052
+
+## dmi_cdc: random clock ratios, metastability in every synchronizer, up to 5 ns of wire skew
+seed 1   RESULT PASS, 0 errors
+seed 2   RESULT PASS, 0 errors
+seed 3   RESULT PASS, 0 errors
+seed 4   RESULT PASS, 0 errors
+seed 5   RESULT PASS, 0 errors
+seed 6   RESULT PASS, 0 errors
+seed 7   RESULT PASS, 0 errors
+seed 8   RESULT PASS, 0 errors
+seed 9   RESULT PASS, 0 errors
+seed 10  RESULT PASS, 0 errors
+seed 11  RESULT PASS, 0 errors
+seed 12  RESULT PASS, 0 errors
+seed 13  RESULT PASS, 0 errors
+seed 14  RESULT PASS, 0 errors
+seed 15  RESULT PASS, 0 errors
+seed 16  RESULT PASS, 0 errors
+seed 17  RESULT PASS, 0 errors
+seed 18  RESULT PASS, 0 errors
+seed 19  RESULT PASS, 0 errors
+seed 20  RESULT PASS, 0 errors
+
+total: 1200 rounds (clock pairs), 52506 requests, 50756 responses; events: 313 TAP clears, 299 TRST, 588 system resets, some with a clear
+samples settled at random: 9021, in 12 synchronizers, at least 152 in each
+
+## the same test on broken copies: it must fail
+raw_request  caught  ERROR @4394650 request 0842eaa5edd, expected 0a526a84f5d (tck 106.803 ns, clk 23.872 ns)
+no_ack       caught  ERROR @4046910 response 221a017a8, expected 0b54600f6 (tck 106.803 ns, clk 23.872 ns)
+no_isolate   caught  ERROR @3001474 request 08e6a03529e not expected (tck 106.803 ns, clk 23.872 ns)
+no_clear     caught  ERROR @550164487 traffic hangs: 12 to send, 0 / 0 / 0 in flight (tck 106.803 ns, clk 23.872 ns)
+
+## SoC: firmware loaded over JTAG, PCIe smoke test, metastability in every synchronizer
+equal      system 50 ns, TCK 50 ns            PASS  samples settled at random: 3132
+fast_tck   system 50 ns, TCK 17 ns            PASS  samples settled at random: 107
+slow_tck   system 25 ns, TCK 131 ns           PASS  samples settled at random: 147

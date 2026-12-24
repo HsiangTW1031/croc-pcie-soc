@@ -25,7 +25,10 @@ set sv_flist    $root/blocks/soc_top/syn/soc_syn.f
 set out_dir     out
 set tmp_dir     tmp
 set rep_dir     reports
-set period_ps   [expr {[info exists ::env(SYN_PERIOD_PS)] ? $::env(SYN_PERIOD_PS) : 10000}]
+# Delay target for ABC, which maps one kept module at a time. The long paths
+# of this design cross five or six modules, so a target of a whole clock
+# period is met in each of them without any effort: ask for a sixth of it.
+set period_ps   [expr {[info exists ::env(SYN_PERIOD_PS)] ? $::env(SYN_PERIOD_PS) : 2500}]
 set abc_kind    [expr {[info exists ::env(SYN_ABC)] ? $::env(SYN_ABC) : "opt"}]
 file mkdir $out_dir $tmp_dir $rep_dir
 

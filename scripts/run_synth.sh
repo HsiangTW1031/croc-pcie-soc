@@ -6,7 +6,7 @@
 #
 #   SYN_ABC=opt   (default) Croc's full ABC script, the sign-off netlist
 #   SYN_ABC=fast  a short ABC script for quick turn-around
-#   SYN_PERIOD_PS clock period given to ABC (default 10000)
+#   SYN_PERIOD_PS delay target of ABC per kept module (default 2500)
 #   --collect     only collect the reports of the last run
 #
 # Netlist: blocks/soc_top/syn/out/croc_pcie_soc_yosys.v (not in git)

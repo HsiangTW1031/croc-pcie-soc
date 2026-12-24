@@ -27,6 +27,7 @@ rtl/soc_platform/croc/verilator/*.log
 # block UVM
 blocks/*/dv/obj_*/
 blocks/*/dv/logs/
+blocks/*/dv/*/logs/
 # firmware build
 fw/bin/
 fw/build/
@@ -37,3 +38,4 @@ blocks/soc_top/syn/reports/
 blocks/soc_top/sta/reports/
 blocks/soc_top/sta/work/
 blocks/soc_top/lec/work/
+blocks/soc_top/cdc/work/

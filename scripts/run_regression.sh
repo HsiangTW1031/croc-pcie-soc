@@ -2,12 +2,14 @@
 # =============================================================================
 # run_regression.sh -- every simulation regression, with one summary each.
 #
-#   bridges  blocks/obi_axi_bridge/dv: 13 tests x 5 seeds on three MaxTrans
-#            builds (4, 2, 1)                      -> oab_regression.txt
+#   rx_fifo  blocks/soc_top/dv/rx_fifo: random test x 10 seeds of the SRAM
+#            receive FIFO                          -> rx_fifo.txt
+#   bridges  blocks/obi_axi_bridge/dv: 13 tests x 5 seeds on three builds
+#            (MaxTrans 4, 2, 1; APB clock)         -> oab_regression.txt
 #   soc      blocks/soc_top/dv: firmware on CVE2 + PCIe root-complex model,
 #            5 tests x SOC_SEEDS seeds              -> soc_regression.txt
 #
-#   scripts/run_regression.sh            build and run both
+#   scripts/run_regression.sh            build and run all
 #   scripts/run_regression.sh --collect  only summarize the existing logs
 #   SOC_SEEDS="1 2 3" scripts/run_regression.sh
 # Reports: reports/sign_off/simulation/
@@ -24,6 +26,7 @@ cd "$ROOT"
 
 if [ "${1:-}" != "--collect" ]; then
   "$ROOT/scripts/gen_flists.sh" >/dev/null
+  "$ROOT/scripts/eda.sh" 'make -s -C blocks/soc_top/dv/rx_fifo regress'
   "$ROOT/scripts/eda.sh" 'make -s -C blocks/obi_axi_bridge/dv regress_all'
   "$ROOT/scripts/eda.sh" "make -s -C blocks/soc_top/dv build && make -s -C blocks/soc_top/dv regress SEEDS=\"$SOC_SEEDS\""
 fi
@@ -55,6 +58,17 @@ ver=$("$ROOT/scripts/eda.sh" 'verilator --version')
   grep -h -E "^UVM_INFO.*\[(O2A_SB|A2O_SB|O2P_SB)\]" "$OAB/logs/m4/oab_rand_all_test_1.log" | sed 's/^UVM_INFO @ [0-9]*: //' || true
 } > "$OUT/oab_regression.txt"
 
+# ---- receive FIFO ----
+RXF=$ROOT/blocks/soc_top/dv/rx_fifo
+{
+  echo "# Random test of pcie_rx_fifo_sram, the SRAM receive FIFO ($ver)"
+  echo "# command: scripts/run_regression.sh (make -C blocks/soc_top/dv/rx_fifo regress)"
+  echo
+  cat "$RXF/logs/regress.txt" 2>/dev/null || echo "no results"
+  echo
+  grep -h "^writes" "$RXF"/logs/[0-9]*.log 2>/dev/null || true
+} > "$OUT/rx_fifo.txt"
+
 # ---- SoC ----
 {
   echo "# SoC regression: croc_pcie_soc, firmware fw/tests/pcie_soc_test.c on CVE2 + PCIe RC model (UVM, $ver)"
@@ -73,7 +87,7 @@ ver=$("$ROOT/scripts/eda.sh" 'verilator --version')
     "$SOC/logs/soc_smoke_test_1.log" | grep -v "raw:" | sed 's/^UVM_INFO @ [0-9]*: //' || echo "no log"
 } > "$OUT/soc_regression.txt"
 
-fails=$(cat "$OAB"/logs/m*/regress.txt "$SOC/logs/regress.txt" 2>/dev/null | grep -c ' FAIL$' || true)
-total=$(cat "$OAB"/logs/m*/regress.txt "$SOC/logs/regress.txt" 2>/dev/null | grep -c -E ' (PASS|FAIL)$' || true)
+fails=$(cat "$RXF/logs/regress.txt" "$OAB"/logs/m*/regress.txt "$SOC/logs/regress.txt" 2>/dev/null | grep -c ' FAIL$' || true)
+total=$(cat "$RXF/logs/regress.txt" "$OAB"/logs/m*/regress.txt "$SOC/logs/regress.txt" 2>/dev/null | grep -c -E ' (PASS|FAIL)$' || true)
 echo "regression: $((total - fails))/$total PASS ($OUT)"
 [ "$fails" -eq 0 ]

@@ -13,7 +13,7 @@
 // lists every difference to Croc.
 module croc_pcie_soc import croc_pkg::*; #(
   parameter int unsigned GpioCount    = 16,
-  parameter int          PcieCtoTicks = 250
+  parameter int          PcieCtoTicks = 63    // 1 us at 62.5 MHz
 ) (
   input  logic clk_i,
   input  logic rst_ni,

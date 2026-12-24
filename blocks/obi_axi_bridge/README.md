@@ -1,6 +1,6 @@
 # OBI ↔ AXI4 / APB4 bridges
 
-Three bridges written for this project, between Croc's OBI (no `rready`,
+Bridges written for this project, between Croc's OBI (no `rready`,
 `UseRReady = 0`; `gnt` may depend on registered state only) and the AXI4 and
 APB4 ports of the PCIe endpoint. MIT licensed.
 
@@ -8,7 +8,9 @@ APB4 ports of the PCIe endpoint. MIT licensed.
 |---|---|---|
 | `rtl/obi_to_axi4.sv` | OBI subordinate → AXI4 manager | CPU → PCIe S_AXI (outbound) |
 | `rtl/axi4_to_obi.sv` | AXI4 subordinate → OBI manager | PCIe M_AXI → crossbar (inbound) |
-| `rtl/obi_to_apb4.sv` | OBI subordinate → APB4 manager | CPU → PCIe registers |
+| `rtl/obi_to_apb4.sv` | OBI subordinate (`clk_i`) → APB4 manager (`pclk_i`) | CPU → APB bus |
+| `rtl/pclk_gen.sv` | `clk_i` ÷ `Div` → `pclk_o` | the APB clock, 62.5 MHz ÷ 6 = 10.4 MHz |
+| `rtl/apb4_pclk_to_clk.sv` | APB4 on `pclk` → APB4 on `clk_i` | APB bus → PCIe registers, which run on `clk_i` |
 | `rtl/oab_fifo.sv` | register FIFO used by the two AXI bridges | |
 
 ## obi_to_axi4
@@ -36,6 +38,8 @@ APB4 ports of the PCIe endpoint. MIT licensed.
   dropped).
 - Each beat is one OBI transaction on its word: writes with `be = wstrb`,
   reads with the lanes of the beat's size container.
+- Requests leave through a two-entry queue, so that the crossbar's `gnt`, which
+  comes late in the cycle, reaches no other logic of the bridge.
 - OBI requests are pipelined up to `MaxTrans` outstanding. With no OBI
   `rready`, a read beat is issued only if the read data FIFO has room for its
   response, so R back-pressure loses nothing.
@@ -47,16 +51,36 @@ APB4 ports of the PCIe endpoint. MIT licensed.
   beats, so a manager must deliver the W data of an AW without first needing
   read data. The PCIe endpoint does.
 
+## The APB clock
+
+`pclk = clk_i / Div` (`pclk_gen`, `Div` even, 50 % duty cycle, straight from a
+flip-flop). The two clocks come from one source, so they are synchronous: the
+paths between them are timed by STA (`create_generated_clock`), and no
+synchronizer is needed. The modules work with a PCLK edge that comes before or
+after the `clk_i` edge it belongs to, as clock trees can make it; the block
+UVM runs both, and the case of real hardware in between.
+
 ## obi_to_apb4
 
-- Idle (`gnt = 1`) → Setup (`psel`) → Access (`psel`, `penable`) until
-  `pready`; registered response the cycle after. Three cycles per transfer
-  without wait states.
+- `clk_i`: a request is taken while the bridge is idle (`gnt = 1`); `gnt` stays
+  0 until its answer is there.
+- `pclk_i`: Setup (`psel`) → Access (`psel`, `penable`) until `pready`. The
+  response is registered on `pclk_i` and handed back with a toggle.
 - `pready` is looked at in the access phase only; `pstrb = be` on writes, 0 on
   reads; `paddr` = low `ApbAddrWidth` bits of the OBI address; `pprot` from a
   parameter.
 - Written instead of PULP's `obi_to_apb`, which never completes with a
   subordinate that ties `pready` high (`docs/verification/vendored_patches.md`).
+
+## apb4_pclk_to_clk
+
+- The PCIe register block has one clock, `clk_i`. Connected to the slow APB
+  directly, it would see every access phase for `Div` cycles and carry out
+  each write `Div` times. Repeating a write-1-to-clear could clear an
+  interrupt that arrived in between.
+- In the access phase of the slow side this module runs one complete APB
+  transfer on `clk_i` and holds the result until the slow side has taken it.
+  With `Div = 4` and no wait states behind it, the slow side sees none either.
 
 ## Parameters in the SoC
 

@@ -12,17 +12,16 @@
 #                             register merged by synthesis paired with the
 #                             survivor
 #   4. scripts/lec_cec.sh     modules cut at their flip-flops and proved with
-#                             ABC (iprove): the 2048-word PCIe receive FIFO
-#                             and the two address translation units
+#                             ABC (iprove): the two address translation units
 #   5. eqy, hierarchical, two runs one after the other:
-#        croc_pcie_soc_rx.eqy  pcie_tl_rx, its receive FIFO a black box
+#        croc_pcie_soc_rx.eqy  pcie_tl_rx with its receive FIFO
 #        croc_pcie_soc.eqy     the rest of the SoC; pcie_tl_rx and the
 #                              address translation units black boxes
 #      partition at flip-flops and ports, prove each partition (SAT
 #      induction; ABC PDR and SBY k-induction as fall-backs). After each run the bulky partition
 #      database is deleted; the per-partition results are kept.
 #
-#   scripts/run_lec.sh            all of it (about three hours, 4 jobs)
+#   scripts/run_lec.sh            all of it (three to four hours)
 #   scripts/run_lec.sh --collect  only summarize the last EQY runs
 #   LEC_JOBS=n                    parallel EQY jobs (default 4)
 # Reports: reports/sign_off/lec/
@@ -35,8 +34,7 @@ OUT=$ROOT/reports/sign_off/lec
 JOBS=${LEC_JOBS:-4}
 RUNS="rx soc"                       # results in work/eqy_<run>
 # modules proved with ABC: instance and module
-CECS="u_rx_fifo:pcie_tl_fifo__i_user_i_pcie_u_tl_u_rx_u_rx_fifo
-u_atu_rd:pcie_axi_atu__i_user_i_pcie_u_atu_rd
+CECS="u_atu_rd:pcie_axi_atu__i_user_i_pcie_u_atu_rd
 u_atu_wr:pcie_axi_atu__i_user_i_pcie_u_atu_wr"
 cfg_of() { if [ "$1" = rx ]; then echo croc_pcie_soc_rx.eqy; else echo croc_pcie_soc.eqy; fi; }
 mkdir -p "$OUT" "$LEC/work"
@@ -67,7 +65,7 @@ overall=PASS
   echo "# command : scripts/run_lec.sh"
   echo "# tool    : $("$ROOT/scripts/eda.sh" 'yosys -V'), EQY (Yosys EQY), solvers: yosys sat, ABC pdr (sby), yices (sby), ABC iprove"
   echo "# netlist : blocks/soc_top/syn/out/croc_pcie_soc_yosys.v"
-  echo "# method  : hierarchical: three modules with ABC, then two EQY runs;"
+  echo "# method  : hierarchical: two modules with ABC, then two EQY runs;"
   echo "#           see docs/verification/lec_methodology.md"
   echo
   for c in $CECS; do

@@ -21,15 +21,18 @@
 //   lock    exclusive accesses are not supported: they are done as normal
 //           ones and answered OKAY (AXI4: OKAY to an exclusive = failed)
 //
-// OBI requests are pipelined: a new beat can be issued in the cycle its
-// predecessor is granted, up to MaxTrans outstanding. The OBI port has no
+// OBI requests are pipelined, one beat per cycle, up to MaxTrans outstanding.
+// They leave through a two-entry queue, and a beat is issued when the queue
+// has room at the start of the cycle. gnt therefore only moves the queue: it
+// comes from the arbiter of a crossbar, late in the cycle, and must not reach
+// the address counter and the beat logic behind it. The OBI port has no
 // rready (UseRReady = 0, as in Croc), so a read beat is issued only if the
 // read data FIFO has room for its response -- the R channel can then stall
 // without loss.
 //
 // Timing. wready comes from registers (a two-beat W FIFO); awready / arready
 // are the arbitration of awvalid / arvalid in the idle state. The OBI
-// a-channel comes from a register (stable until gnt, as OBI requires).
+// a-channel comes from registers (stable until gnt, as OBI requires).
 module axi4_to_obi #(
   parameter obi_pkg::obi_cfg_t ObiCfg     = obi_pkg::ObiDefaultConfig,
   parameter type               obi_req_t  = logic,
@@ -229,34 +232,57 @@ module axi4_to_obi #(
   logic [$clog2(MaxTrans+1)-1:0] rf_count;
 
   // ---------------------------------------------------------------------------
-  // OBI request register
+  // OBI request queue
   // ---------------------------------------------------------------------------
-  logic            req_q;
-  logic [AW-1:0]   oaddr_q;
-  logic            owe_q;
-  logic [NB-1:0]   obe_q;
-  logic [DW-1:0]   owdata_q;
+  typedef struct packed {
+    logic [AW-1:0] addr;
+    logic          we;
+    logic [NB-1:0] be;
+    logic [DW-1:0] wdata;
+  } req_t;
+  req_t            rq_in, rq_out;
+  logic            rq_full, rq_empty;
+  logic [1:0]      rq_count;
   logic [CntW-1:0] obi_out_q;        // OBI requests granted, response not back
 
-  logic obi_gnt, obi_rvalid, req_free;
-  assign obi_gnt    = req_q && obi_rsp_i.gnt;
+  logic obi_gnt, obi_rvalid;
+  assign obi_gnt    = !rq_empty && obi_rsp_i.gnt;
   assign obi_rvalid = obi_rsp_i.rvalid;
-  assign req_free   = !req_q || obi_rsp_i.gnt;
 
-  // In flight = in the request register (granted this cycle or not) plus
+  // In flight = in the request queue (granted this cycle or not) plus
   // granted and not yet answered. For reads also count the beats waiting in
   // the read data FIFO: OBI responses cannot be stalled, so a read is issued
   // only when its response is sure to find room.
-  logic [CntW:0] wr_inflight, rd_reserved;
-  assign wr_inflight = (CntW+1)'(obi_out_q) + (CntW+1)'(req_q);
-  assign rd_reserved = wr_inflight + (CntW+1)'(rf_count);
+  logic [CntW+1:0] wr_inflight, rd_reserved;
+  assign wr_inflight = (CntW+2)'(obi_out_q) + (CntW+2)'(rq_count);
+  assign rd_reserved = wr_inflight + (CntW+2)'(rf_count);
 
   logic issue_wr, issue_rd, issue;
   assign issue_wr = (state_q == Write) && !bad_q && !wf_empty && (issue_left_q != '0)
-                 && req_free && (wr_inflight < (CntW+1)'(MaxTrans));
+                 && !rq_full && (wr_inflight < (CntW+2)'(MaxTrans));
   assign issue_rd = (state_q == Read)  && !bad_q && (issue_left_q != '0)
-                 && req_free && (rd_reserved < (CntW+1)'(MaxTrans));
+                 && !rq_full && (rd_reserved < (CntW+2)'(MaxTrans));
   assign issue    = issue_wr || issue_rd;
+
+  assign rq_in.addr  = {addr_q[AW-1:LaneW], {LaneW{1'b0}}};
+  assign rq_in.we    = issue_wr;
+  assign rq_in.be    = issue_wr ? wf_out.strb : size_lanes(addr_q[LaneW-1:0], size_q);
+  assign rq_in.wdata = issue_wr ? wf_out.data : '0;
+
+  oab_fifo #(
+    .DEPTH ( 2     ),
+    .dtype ( req_t )
+  ) i_req_queue (
+    .clk_i,
+    .rst_ni,
+    .push_i  ( issue    ),
+    .data_i  ( rq_in    ),
+    .pop_i   ( obi_gnt  ),
+    .data_o  ( rq_out   ),
+    .full_o  ( rq_full  ),
+    .empty_o ( rq_empty ),
+    .count_o ( rq_count )
+  );
 
   // Bad-size bursts never reach OBI: write beats are dropped as they come,
   // read beats are pushed as SLVERR while the FIFO has room.
@@ -284,11 +310,6 @@ module axi4_to_obi #(
       w_left_q     <= '0;
       wr_err_q     <= 1'b0;
       prio_rd_q    <= 1'b0;
-      req_q        <= 1'b0;
-      oaddr_q      <= '0;
-      owe_q        <= 1'b0;
-      obe_q        <= '0;
-      owdata_q     <= '0;
       obi_out_q    <= '0;
     end else begin
       // ---- accept a burst ---------------------------------------------------
@@ -321,17 +342,10 @@ module axi4_to_obi #(
 
       if (wf_push) w_left_q <= w_left_q - 1'b1;
 
-      // ---- OBI request register -------------------------------------------
+      // ---- beat put into the request queue --------------------------------
       if (issue) begin
-        req_q        <= 1'b1;
-        oaddr_q      <= {addr_q[AW-1:LaneW], {LaneW{1'b0}}};
-        owe_q        <= issue_wr;
-        obe_q        <= issue_wr ? wf_out.strb : size_lanes(addr_q[LaneW-1:0], size_q);
-        owdata_q     <= issue_wr ? wf_out.data : '0;
         addr_q       <= next_addr(addr_q, size_q, len_q, burst_q);
         issue_left_q <= issue_left_q - 1'b1;
-      end else if (obi_gnt) begin
-        req_q        <= 1'b0;
       end
 
       case ({obi_gnt, obi_rvalid})
@@ -404,11 +418,11 @@ module axi4_to_obi #(
   // ---------------------------------------------------------------------------
   always_comb begin
     obi_req_o         = '0;
-    obi_req_o.req     = req_q;
-    obi_req_o.a.addr  = oaddr_q;
-    obi_req_o.a.we    = owe_q;
-    obi_req_o.a.be    = obe_q;
-    obi_req_o.a.wdata = owdata_q;
+    obi_req_o.req     = !rq_empty;
+    obi_req_o.a.addr  = rq_out.addr;
+    obi_req_o.a.we    = rq_out.we;
+    obi_req_o.a.be    = rq_out.be;
+    obi_req_o.a.wdata = rq_out.wdata;
     obi_req_o.a.aid   = '0;
   end
 

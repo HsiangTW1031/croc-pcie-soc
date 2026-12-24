@@ -1,0 +1,122 @@
+# CDC / RDC structural check of croc_pcie_soc: RTL
+# (scripts/run_cdc.sh, blocks/soc_top/cdc/scripts/cdc_check.py)
+
+== clock domains
+sys      clk_i          25708 flip-flops, 6 SRAM macros
+         of these 83 on i_user.i_pclk_gen.pclk_q_reg: the APB clock clk_apb = clk_i / 6, synchronous to clk_i
+jtag     jtag_tck_i       289 flip-flops (1 on the falling edge), 0 SRAM macros
+ref      ref_clk_i          0 flip-flops, 0 SRAM macros
+ports    input   async: 19 bits
+ports    input   jtag: 3 bits
+ports    input   ref: 1 bits
+ports    input   static (0): 1 bits
+ports    input   sys: 104 bits
+ports    output  jtag: 1 bits
+ports    output  sys: 177 bits
+
+== crossings: 903 flip-flops see another domain or an asynchronous port
+synchronizers: 30
+  ref   -> sys  2 stages  ref_clk_i  ->  i_croc.i_clint.i_sync.reg_q_0__reg
+  sys   -> jtag 2 stages  i_croc.i_dmi_jtag.i_dmi_cdc.i_cdc_req.i_cdc_reset_ctrlr.i_cdc_reset_ctrlr_half_b.i_state_transition_cdc_src.req_src_q_reg  ->  i_croc.i_dmi_jtag.i_dmi_cdc.i_cdc_req.i_cdc_reset_ctrlr.i_cdc_reset_ctrlr_half_a.i_state_transition_cdc_dst.i_sync.reg_q_0__reg
+  sys   -> jtag 2 stages  i_croc.i_dmi_jtag.i_dmi_cdc.i_cdc_req.i_cdc_reset_ctrlr.i_cdc_reset_ctrlr_half_b.i_state_transition_cdc_dst.ack_dst_q_reg  ->  i_croc.i_dmi_jtag.i_dmi_cdc.i_cdc_req.i_cdc_reset_ctrlr.i_cdc_reset_ctrlr_half_a.i_state_transition_cdc_src.i_sync.reg_q_0__reg
+  jtag  -> sys  2 stages  i_croc.i_dmi_jtag.i_dmi_cdc.i_cdc_req.i_cdc_reset_ctrlr.i_cdc_reset_ctrlr_half_a.i_state_transition_cdc_src.req_src_q_reg  ->  i_croc.i_dmi_jtag.i_dmi_cdc.i_cdc_req.i_cdc_reset_ctrlr.i_cdc_reset_ctrlr_half_b.i_state_transition_cdc_dst.i_sync.reg_q_0__reg
+  jtag  -> sys  2 stages  i_croc.i_dmi_jtag.i_dmi_cdc.i_cdc_req.i_cdc_reset_ctrlr.i_cdc_reset_ctrlr_half_a.i_state_transition_cdc_dst.ack_dst_q_reg  ->  i_croc.i_dmi_jtag.i_dmi_cdc.i_cdc_req.i_cdc_reset_ctrlr.i_cdc_reset_ctrlr_half_b.i_state_transition_cdc_src.i_sync.reg_q_0__reg
+  jtag  -> sys  3 stages  i_croc.i_dmi_jtag.i_dmi_cdc.i_cdc_req.i_src.req_src_q_reg  ->  i_croc.i_dmi_jtag.i_dmi_cdc.i_cdc_req.i_dst.i_sync.reg_q_0__reg
+  sys   -> jtag 3 stages  i_croc.i_dmi_jtag.i_dmi_cdc.i_cdc_req.i_dst.ack_dst_q_reg  ->  i_croc.i_dmi_jtag.i_dmi_cdc.i_cdc_req.i_src.i_sync.reg_q_0__reg
+  jtag  -> sys  2 stages  i_croc.i_dmi_jtag.i_dmi_cdc.i_cdc_resp.i_cdc_reset_ctrlr.i_cdc_reset_ctrlr_half_b.i_state_transition_cdc_src.req_src_q_reg  ->  i_croc.i_dmi_jtag.i_dmi_cdc.i_cdc_resp.i_cdc_reset_ctrlr.i_cdc_reset_ctrlr_half_a.i_state_transition_cdc_dst.i_sync.reg_q_0__reg
+  jtag  -> sys  2 stages  i_croc.i_dmi_jtag.i_dmi_cdc.i_cdc_resp.i_cdc_reset_ctrlr.i_cdc_reset_ctrlr_half_b.i_state_transition_cdc_dst.ack_dst_q_reg  ->  i_croc.i_dmi_jtag.i_dmi_cdc.i_cdc_resp.i_cdc_reset_ctrlr.i_cdc_reset_ctrlr_half_a.i_state_transition_cdc_src.i_sync.reg_q_0__reg
+  sys   -> jtag 2 stages  i_croc.i_dmi_jtag.i_dmi_cdc.i_cdc_resp.i_cdc_reset_ctrlr.i_cdc_reset_ctrlr_half_a.i_state_transition_cdc_src.req_src_q_reg  ->  i_croc.i_dmi_jtag.i_dmi_cdc.i_cdc_resp.i_cdc_reset_ctrlr.i_cdc_reset_ctrlr_half_b.i_state_transition_cdc_dst.i_sync.reg_q_0__reg
+  sys   -> jtag 2 stages  i_croc.i_dmi_jtag.i_dmi_cdc.i_cdc_resp.i_cdc_reset_ctrlr.i_cdc_reset_ctrlr_half_a.i_state_transition_cdc_dst.ack_dst_q_reg  ->  i_croc.i_dmi_jtag.i_dmi_cdc.i_cdc_resp.i_cdc_reset_ctrlr.i_cdc_reset_ctrlr_half_b.i_state_transition_cdc_src.i_sync.reg_q_0__reg
+  sys   -> jtag 3 stages  i_croc.i_dmi_jtag.i_dmi_cdc.i_cdc_resp.i_src.req_src_q_reg  ->  i_croc.i_dmi_jtag.i_dmi_cdc.i_cdc_resp.i_dst.i_sync.reg_q_0__reg
+  jtag  -> sys  3 stages  i_croc.i_dmi_jtag.i_dmi_cdc.i_cdc_resp.i_dst.ack_dst_q_reg  ->  i_croc.i_dmi_jtag.i_dmi_cdc.i_cdc_resp.i_src.i_sync.reg_q_0__reg
+  async -> sys  2 stages  gpio_i[0]  ->  i_croc.i_gpio.gen_gpios[0].i_sync.reg_q_0__reg
+  async -> sys  2 stages  gpio_i[10]  ->  i_croc.i_gpio.gen_gpios[10].i_sync.reg_q_0__reg
+  async -> sys  2 stages  gpio_i[11]  ->  i_croc.i_gpio.gen_gpios[11].i_sync.reg_q_0__reg
+  async -> sys  2 stages  gpio_i[12]  ->  i_croc.i_gpio.gen_gpios[12].i_sync.reg_q_0__reg
+  async -> sys  2 stages  gpio_i[13]  ->  i_croc.i_gpio.gen_gpios[13].i_sync.reg_q_0__reg
+  async -> sys  2 stages  gpio_i[14]  ->  i_croc.i_gpio.gen_gpios[14].i_sync.reg_q_0__reg
+  async -> sys  2 stages  gpio_i[15]  ->  i_croc.i_gpio.gen_gpios[15].i_sync.reg_q_0__reg
+  async -> sys  2 stages  gpio_i[1]  ->  i_croc.i_gpio.gen_gpios[1].i_sync.reg_q_0__reg
+  async -> sys  2 stages  gpio_i[2]  ->  i_croc.i_gpio.gen_gpios[2].i_sync.reg_q_0__reg
+  async -> sys  2 stages  gpio_i[3]  ->  i_croc.i_gpio.gen_gpios[3].i_sync.reg_q_0__reg
+  async -> sys  2 stages  gpio_i[4]  ->  i_croc.i_gpio.gen_gpios[4].i_sync.reg_q_0__reg
+  async -> sys  2 stages  gpio_i[5]  ->  i_croc.i_gpio.gen_gpios[5].i_sync.reg_q_0__reg
+  async -> sys  2 stages  gpio_i[6]  ->  i_croc.i_gpio.gen_gpios[6].i_sync.reg_q_0__reg
+  async -> sys  2 stages  gpio_i[7]  ->  i_croc.i_gpio.gen_gpios[7].i_sync.reg_q_0__reg
+  async -> sys  2 stages  gpio_i[8]  ->  i_croc.i_gpio.gen_gpios[8].i_sync.reg_q_0__reg
+  async -> sys  2 stages  gpio_i[9]  ->  i_croc.i_gpio.gen_gpios[9].i_sync.reg_q_0__reg
+  async -> sys  2 stages  uart_rx_i  ->  i_croc.i_uart.i_uart_rx.i_sync.reg_q_0__reg
+         one path through logic with i_croc.i_uart.i_uart_register.reg_q_36__reg, i_croc.i_uart.i_uart_register.reg_q_46__reg, i_croc.i_uart.i_uart_tx.txd_q_reg (same domain as the synchronizer)
+buses with a synchronized qualifier:
+  jtag -> sys  DMI request data (2-phase): 41 source bits, 41 capturing flip-flops
+      hold    41 proved
+      stable  41 proved
+      open    1 proved
+  jtag -> sys  DMI request channel, clear phase half a -> b (4-phase): 2 source bits, 620 capturing flip-flops
+      hold    620 proved
+      enter   1 proved
+      stable  2 proved
+      never   1 proved
+      open    1 proved
+      not proved: the reset of the sending side sets the phase at once. Harmless when no clear sequence is running; a second reset within one is a known residual risk (docs/verification/cdc_methodology.md)
+  sys -> jtag  DMI request channel, clear phase half b -> a (4-phase): 2 source bits, 52 capturing flip-flops
+      hold    52 proved
+      enter   1 proved
+      stable  2 proved
+      never   1 proved
+      open    1 proved
+      not proved: the reset of the sending side sets the phase at once. Harmless when no clear sequence is running; a second reset within one is a known residual risk (docs/verification/cdc_methodology.md)
+  sys -> jtag  DMI response data (2-phase): 34 source bits, 34 capturing flip-flops
+      hold    34 proved
+      stable  34 proved
+      open    1 proved
+  sys -> jtag  DMI response channel, clear phase half a -> b (4-phase): 2 source bits, 86 capturing flip-flops
+      hold    86 proved
+      enter   1 proved
+      stable  2 proved
+      never   1 proved
+      open    1 proved
+      not proved: the reset of the sending side sets the phase at once. Harmless when no clear sequence is running; a second reset within one is a known residual risk (docs/verification/cdc_methodology.md)
+  jtag -> sys  DMI response channel, clear phase half b -> a (4-phase): 2 source bits, 45 capturing flip-flops
+      hold    45 proved
+      enter   1 proved
+      stable  2 proved
+      never   1 proved
+      open    1 proved
+      not proved: the reset of the sending side sets the phase at once. Harmless when no clear sequence is running; a second reset within one is a known residual risk (docs/verification/cdc_methodology.md)
+
+== convergence of synchronized signals
+  6 synchronizers, 4 combinations, at 83 pins: clear sequence and data handshake of dmi_cdc: the clear phases go in lock step, and a channel is isolated on both sides before it is cleared
+
+== resets
+  sys: 8194 flip-flops, from i_rstgen.i_rstgen_bypass.synch_regs_q_3__reg, a 4-stage reset synchronizer
+  jtag: 214 flip-flops, directly from jtag_trst_ni: IEEE 1149.1 test reset: the probe holds TMS at 1 while it releases TRST
+  sys: 4 flip-flops, directly from rst_ni: the reset synchronizer itself
+  jtag: 75 flip-flops without reset
+  sys: 17510 flip-flops without reset
+  registers that can change at the first edge after an unsynchronized reset release: 11
+      6  i_croc.i_dmi_jtag.i_dmi_cdc.i_cdc_req.i_cdc_reset_ctrlr.i_cdc_reset_ctrlr_half_a.i_state_transition_cdc_dst.i_sync.reg_q_0__reg ...: first stage of a synchronizer: made for a violated setup or hold time
+      2  i_croc.i_dmi_jtag.i_dmi_cdc.i_cdc_req.i_cdc_reset_ctrlr.i_cdc_reset_ctrlr_half_a.i_state_transition_cdc_src.state_q_0__reg ...: one bit; if it is late, the sender starts to wait for the acknowledge one TCK cycle later; the first clear phase is on the wires already, request and phase reset to it
+      2  i_croc.i_dmi_jtag.i_dmi_cdc.i_cdc_req.s_src_isolate_ack_q_reg ...: one bit; if it is late, the clear sequence waits one TCK cycle more
+      1  i_croc.i_dmi_jtag.i_dmi_jtag_tap.td_o_reg: the TDO pin: not read in Test-Logic-Reset
+
+== self-test: broken copies of the design, each must be reported
+  caught  GPIO synchronizer reduced to one stage  [rule sync]
+  caught  UART RX used without its synchronizer  [rule sync, 11 violations]
+  caught  gate with a register of the sending domain in front of a synchronizer  [rule data, 2 violations]
+  caught  first synchronizer stage read by logic  [rule sync]
+  caught  one source into two synchronizers  [rule fanout]
+  caught  bus captured without its request  [rule data]
+  caught  hold path that can glitch, same function  [rule data]
+  caught  bus register changes without a request  [rule data]
+  caught  system register clocked by TCK  [rule sync, 3 violations]
+  caught  register on the raw reset pin  [rule reset]
+  caught  clock gated by a register  [rule clock, 4 violations]
+  caught  unsynchronized path TCK -> system  [rule sync]
+  caught  sender that acknowledges itself  [rule data]
+  caught  second synchronizer stage on the inverted clock  [rule sync]
+  caught  clock gated by the divided clock  [rule clock, 4 violations]
+  caught  two synchronizers that meet at an output  [rule convergence]
+
+== violations: 0
+result: PASS

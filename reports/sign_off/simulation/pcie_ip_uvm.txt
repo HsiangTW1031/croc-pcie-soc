@@ -1,0 +1,29 @@
+# UVM environment of the PCIe IP (pcie-tl-uvm 71083fa, sim/Makefile.verilator), run on the IP with the SoC's
+# receive FIFO: blocks/soc_top/rtl/pcie_tl_fifo.sv + pcie_rx_fifo_sram.sv in place of rtl/pcie_tl_fifo.sv
+# Verilator 5.055 devel (that environment does not work with 5.052: vendored_patches.md, clocking blocks), seed 1
+
+pcie_tl_enum_test TEST PASSED
+pcie_tl_rc_mem_test TEST PASSED
+pcie_tl_app_dma_test TEST PASSED
+pcie_tl_mixed_test TEST PASSED
+pcie_tl_mps128_test TEST PASSED
+pcie_tl_fc_stress_test TEST PASSED
+pcie_tl_ur_test TEST PASSED
+pcie_tl_err_test TEST PASSED
+pcie_tl_app_ur_test TEST PASSED
+pcie_tl_poison_test TEST PASSED
+pcie_tl_cpl_timeout_test TEST PASSED
+pcie_adv_tag_test TEST PASSED
+pcie_adv_fc_wrap_test TEST PASSED
+pcie_adv_b2b_test TEST PASSED
+pcie_adv_bar_len_test TEST PASSED
+pcie_adv_cpl_status_test TEST PASSED
+pcie_adv_cov_closure_test TEST PASSED
+pcie_adv_link_flap_test TEST PASSED
+pcie_adv_link_mwr_drop_test TEST PASSED
+pcie_adv_link_fast_flap_test TEST PASSED
+pcie_adv_slow_app_test TEST PASSED
+pcie_adv_link_raw_test TEST PASSED
+pcie_adv_cto_test TEST PASSED
+
+unmodified IP, same tests: 23 / 23 PASSED

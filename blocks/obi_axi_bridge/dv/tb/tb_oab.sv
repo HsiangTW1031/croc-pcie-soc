@@ -4,14 +4,28 @@
 // tb_oab -- UVM testbench top of the OBI <-> AXI4 bridges.
 //   i_o2a : obi_to_axi4 with Croc's subordinate OBI configuration (3-bit ID)
 //   i_a2o : axi4_to_obi with Croc's manager OBI configuration (1-bit ID)
-//   i_o2p : obi_to_apb4 with the subordinate configuration, 12-bit APB address
+//   i_o2p : obi_to_apb4 with the subordinate configuration, 12-bit APB address,
+//           its APB side on pclk from pclk_gen (clk / PCLK_DIV)
+//   APB_SYNC = 1: apb4_pclk_to_clk behind it, as in the SoC; the APB agent
+//           then sits on clk, behind both
 // O2A_MAX / A2O_MAX set MaxTrans of each DUT (-G on the Verilator line).
+// PCLK_EDGE: where a pclk edge lies against the clk edge it belongs to
+//   0  the same time, both clocks from one event: at such an edge each side
+//      samples the other side's old values. This is the hardware, whose hold
+//      checks guarantee it
+//   1  1 ns late: registers on pclk sample the new values of clk registers.
+//      This is what an RTL simulation of a divided clock does, the SoC's too
+//   2  2 ns early: registers on clk sample the new values of pclk registers
+// The bridges must work with each.
 `include "obi/typedef.svh"
 `timescale 1ns/1ps
 
 module tb_oab #(
   parameter int unsigned O2A_MAX = 4,
-  parameter int unsigned A2O_MAX = 4
+  parameter int unsigned A2O_MAX = 4,
+  parameter int unsigned PCLK_DIV   = 4,
+  parameter bit          APB_SYNC   = 1'b0,
+  parameter int unsigned PCLK_EDGE  = 1
 );
   import uvm_pkg::*;
   import oab_uvm_pkg::*;
@@ -20,7 +34,39 @@ module tb_oab #(
 
   logic clk = 1'b0;
   logic rst_n = 1'b0;
-  always #5 clk = ~clk;
+  logic clk_lead = 1'b0;            // clk, 2 ns early
+  always #5 clk_lead = ~clk_lead;
+  logic pclk_lead, pclk, apb_clk;
+  pclk_gen #(.Div(PCLK_DIV)) i_pclk_gen (.clk_i(clk_lead), .rst_ni(rst_n), .pclk_o(pclk_lead));
+  // one event for both, 2 ns later
+  logic pclk_same = 1'b0;
+  always begin
+    @(clk_lead);
+    #2;
+    clk       = clk_lead;
+    pclk_same = pclk_lead;
+  end
+  if (PCLK_EDGE == 0) begin : gen_same
+    assign pclk = pclk_same;
+  end else if (PCLK_EDGE == 1) begin : gen_late
+    initial pclk = 1'b0;
+    always @(pclk_same) pclk <= #1 pclk_same;
+  end else begin : gen_early
+    assign pclk = pclk_lead;
+  end
+  // is the order at a common edge the one asked for?
+  logic probe_c = 1'b0, probe_pc = 1'b0, probe_p = 1'b0, probe_cp = 1'b0;
+  always_ff @(posedge clk)  begin probe_c <= !probe_c; probe_cp <= probe_p; end
+  always_ff @(posedge pclk) begin probe_p <= !probe_p; probe_pc <= probe_c; end
+  always @(posedge pclk) if (rst_n) begin
+    #3;                               // after both edges
+    // clk toggled probe_c at this edge: probe_pc is the old value or the new
+    if ((probe_pc == probe_c) != (PCLK_EDGE == 1))
+      $error("[SVA] testbench: pclk samples the wrong side of the clk edge (PCLK_EDGE %0d)", PCLK_EDGE);
+    if ((probe_cp == probe_p) != (PCLK_EDGE == 2))
+      $error("[SVA] testbench: clk samples the wrong side of the pclk edge (PCLK_EDGE %0d)", PCLK_EDGE);
+  end
+  assign apb_clk = APB_SYNC ? clk : pclk;
   initial begin
     repeat (10) @(posedge clk);
     rst_n <= 1'b1;
@@ -31,7 +77,10 @@ module tb_oab #(
   oab_axi_if a2o_axi (.clk, .rst_n);
   oab_obi_if a2o_obi (.clk, .rst_n);
   oab_obi_if o2p_obi (.clk, .rst_n);
-  oab_apb_if o2p_apb (.clk, .rst_n);
+  // the APB agent; with early pclk edges its setup phase begins just before a
+  // clk edge, so the assertions sample at that edge
+  oab_apb_if o2p_apb (.clk(apb_clk), .rst_n, .sva_pos(PCLK_EDGE == 2));
+  oab_apb_if o2p_pclk (.clk(pclk), .rst_n, .sva_pos(1'b1));      // obi_to_apb4's port, for its assertions
 
   // ---------------------------------------------------------------------------
   // OBI types (as croc_pkg: SbrObiCfg with a 3-bit ID, MgrObiCfg with 1 bit)
@@ -223,7 +272,7 @@ module tb_oab #(
   assign o2p_obi.err    = o2p_rsp.r.err;
 
   logic [11:0] o2p_paddr;
-  assign o2p_apb.paddr = {20'h0, o2p_paddr};
+  assign o2p_pclk.paddr = {20'h0, o2p_paddr};
 
   obi_to_apb4 #(
     .ObiCfg       ( SbrCfg    ),
@@ -235,17 +284,62 @@ module tb_oab #(
     .rst_ni    ( rst_n           ),
     .obi_req_i ( o2p_req         ),
     .obi_rsp_o ( o2p_rsp         ),
-    .paddr_o   ( o2p_paddr       ),
-    .pprot_o   ( o2p_apb.pprot   ),
-    .psel_o    ( o2p_apb.psel    ),
-    .penable_o ( o2p_apb.penable ),
-    .pwrite_o  ( o2p_apb.pwrite  ),
-    .pwdata_o  ( o2p_apb.pwdata  ),
-    .pstrb_o   ( o2p_apb.pstrb   ),
-    .pready_i  ( o2p_apb.pready  ),
-    .prdata_i  ( o2p_apb.prdata  ),
-    .pslverr_i ( o2p_apb.pslverr )
+    .pclk_i    ( pclk             ),
+    .paddr_o   ( o2p_paddr        ),
+    .pprot_o   ( o2p_pclk.pprot   ),
+    .psel_o    ( o2p_pclk.psel    ),
+    .penable_o ( o2p_pclk.penable ),
+    .pwrite_o  ( o2p_pclk.pwrite  ),
+    .pwdata_o  ( o2p_pclk.pwdata  ),
+    .pstrb_o   ( o2p_pclk.pstrb   ),
+    .pready_i  ( o2p_pclk.pready  ),
+    .prdata_i  ( o2p_pclk.prdata  ),
+    .pslverr_i ( o2p_pclk.pslverr )
   );
+
+  // ---------------------------------------------------------------------------
+  // DUT 4: apb4_pclk_to_clk (APB_SYNC), or wires
+  // ---------------------------------------------------------------------------
+  if (APB_SYNC) begin : gen_apb_sync
+    logic [11:0] m_paddr;
+    assign o2p_apb.paddr = {20'h0, m_paddr};
+    apb4_pclk_to_clk #(.AddrWidth(12), .DataWidth(32)) i_p2c (
+      .clk_i       ( clk              ), .rst_ni     ( rst_n            ),
+      .s_paddr_i   ( o2p_paddr        ), .s_pprot_i  ( o2p_pclk.pprot   ),
+      .s_psel_i    ( o2p_pclk.psel    ), .s_penable_i( o2p_pclk.penable ),
+      .s_pwrite_i  ( o2p_pclk.pwrite  ), .s_pwdata_i ( o2p_pclk.pwdata  ),
+      .s_pstrb_i   ( o2p_pclk.pstrb   ), .s_pready_o ( o2p_pclk.pready  ),
+      .s_prdata_o  ( o2p_pclk.prdata  ), .s_pslverr_o( o2p_pclk.pslverr ),
+      .m_paddr_o   ( m_paddr          ), .m_pprot_o  ( o2p_apb.pprot    ),
+      .m_psel_o    ( o2p_apb.psel     ), .m_penable_o( o2p_apb.penable  ),
+      .m_pwrite_o  ( o2p_apb.pwrite   ), .m_pwdata_o ( o2p_apb.pwdata   ),
+      .m_pstrb_o   ( o2p_apb.pstrb    ), .m_pready_i ( o2p_apb.pready   ),
+      .m_prdata_i  ( o2p_apb.prdata   ), .m_pslverr_i( o2p_apb.pslverr  )
+    );
+  end else begin : gen_apb_wires
+    assign o2p_apb.paddr   = {20'h0, o2p_paddr};
+    assign o2p_apb.pprot   = o2p_pclk.pprot;
+    assign o2p_apb.psel    = o2p_pclk.psel;
+    assign o2p_apb.penable = o2p_pclk.penable;
+    assign o2p_apb.pwrite  = o2p_pclk.pwrite;
+    assign o2p_apb.pwdata  = o2p_pclk.pwdata;
+    assign o2p_apb.pstrb   = o2p_pclk.pstrb;
+    assign o2p_pclk.pready  = o2p_apb.pready;
+    assign o2p_pclk.prdata  = o2p_apb.prdata;
+    assign o2p_pclk.pslverr = o2p_apb.pslverr;
+  end
+
+  // pclk: Div cycles of clk per period, high for half of them
+  int unsigned pclk_n = 0;
+  logic        pclk_prev = 1'b0;
+  always @(negedge clk) if (rst_n) begin
+    pclk_n    <= (pclk != pclk_prev) ? 1 : pclk_n + 1;
+    pclk_prev <= pclk;
+    if (pclk != pclk_prev && pclk_n != PCLK_DIV / 2 && pclk_n > 1 && $time > 300)
+      $error("[SVA] pclk half period of %0d clk cycles, expected %0d", pclk_n, PCLK_DIV / 2);
+    if (pclk == pclk_prev && pclk_n > PCLK_DIV / 2)
+      $error("[SVA] pclk stopped");
+  end
 
   initial begin
     uvm_config_db #(virtual oab_obi_if)::set(null, "uvm_test_top", "o2p_obi_vif", o2p_obi);

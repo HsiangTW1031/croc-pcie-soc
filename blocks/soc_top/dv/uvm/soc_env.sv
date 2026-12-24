@@ -26,7 +26,7 @@ class soc_env_cfg extends uvm_object;
     rc.bar0_size_log2 = 12;
     rc.mps_supported  = 3'd0;          // 128 B
     rc.mps_program    = 3'd0;
-    rc.cto_tick_cycles = 250;
+    rc.cto_tick_cycles = 63;
     rc.clk_ns          = 50;
     rc.ep_bus         = 8'h01;
     rc.ep_dev         = 5'd0;

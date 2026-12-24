@@ -178,7 +178,8 @@ rtl/soc_platform/croc/rtl/obi_timer/obi_timer.sv
 rtl/soc_platform/croc/rtl/croc_domain.sv
 blocks/pcie_ep/rtl/pcie_tl_pkg.sv
 blocks/pcie_ep/rtl/axi/pcie_axi_pkg.sv
-blocks/pcie_ep/rtl/pcie_tl_fifo.sv
+blocks/soc_top/rtl/pcie_rx_fifo_sram.sv
+blocks/soc_top/rtl/pcie_tl_fifo.sv
 blocks/pcie_ep/rtl/pcie_tl_cfg_space.sv
 blocks/pcie_ep/rtl/pcie_tl_rx.sv
 blocks/pcie_ep/rtl/pcie_tl_tx.sv
@@ -197,5 +198,7 @@ blocks/obi_axi_bridge/rtl/oab_fifo.sv
 blocks/obi_axi_bridge/rtl/obi_to_axi4.sv
 blocks/obi_axi_bridge/rtl/axi4_to_obi.sv
 blocks/obi_axi_bridge/rtl/obi_to_apb4.sv
+blocks/obi_axi_bridge/rtl/pclk_gen.sv
+blocks/obi_axi_bridge/rtl/apb4_pclk_to_clk.sv
 blocks/soc_top/rtl/croc_pcie_user_domain.sv
 blocks/soc_top/rtl/croc_pcie_soc.sv

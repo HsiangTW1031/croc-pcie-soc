@@ -15,7 +15,7 @@ VERILATOR ?= verilator
 TEST      ?= soc_smoke_test
 SEED      ?= 1
 SEEDS     ?= 1 2 3
-OBJ       := $(abspath obj_soc)
+OBJ       ?= $(abspath obj_soc)
 LOGDIR    ?= logs
 FW        ?= $(ROOT)/fw/bin/pcie_soc_test.hex
 RUN_TIMEOUT ?= 3600
@@ -24,7 +24,10 @@ PLUSARGS  ?=
 TESTS := soc_smoke_test soc_backpressure_test soc_fast_link_test soc_ib_single_dw_test soc_rand_test
 
 DV := $(abspath .)
-TB := $(CROC)/rtl/test/tb_croc_pkg.sv $(CROC)/rtl/test/croc_vip.sv \
+# replaced by the CDC simulation (blocks/soc_top/cdc/tb)
+TB_PKG ?= $(CROC)/rtl/test/tb_croc_pkg.sv
+RTL_F  ?= blocks/soc_top/rtl/soc_rtl.f
+TB := $(TB_PKG) $(CROC)/rtl/test/croc_vip.sv \
       $(DV)/vip/pcie_rc/if/pcie_link_if.sv $(DV)/vip/pcie_rc/if/pcie_req_if.sv \
       $(DV)/vip/pcie_rc/if/pcie_tgt_if.sv $(DV)/if/soc_ctl_if.sv \
       $(DV)/vip/pcie_rc/pcie_rc_vip_pkg.sv $(DV)/uvm/soc_uvm_pkg.sv \
@@ -45,7 +48,7 @@ fw:
 	$(MAKE) -C $(ROOT)/fw
 
 sim:
-	cd $(ROOT) && $(VERILATOR) $(FLAGS) $(UVM_HOME)/uvm_pkg.sv -f blocks/soc_top/rtl/soc_rtl.f $(TB) \
+	cd $(ROOT) && $(VERILATOR) $(FLAGS) $(UVM_HOME)/uvm_pkg.sv -f $(RTL_F) $(TB) \
 	  --top-module tb_croc_pcie_soc -Mdir $(OBJ) -o Vtb_soc
 
 run:
