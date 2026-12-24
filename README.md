@@ -13,7 +13,16 @@ open-source tools only.
   root-complex agent and firmware running on the core (Verilator).
 - **Sign-off:** Yosys synthesis, OpenROAD / OpenSTA timing, eqy equivalence.
 
-Status: signed off, see `docs/verification/summary.md`.
+## Architecture
+
+[![croc_pcie_soc block diagram](docs/images/architecture.svg)](docs/architecture.md)
+
+Blocks, data paths and parameters: [`docs/architecture.md`](docs/architecture.md).
+Addresses: [`docs/memory_map.md`](docs/memory_map.md).
+
+## Status
+
+Signed off, see [`docs/verification/summary.md`](docs/verification/summary.md).
 
 | Check | Result |
 |---|---|
