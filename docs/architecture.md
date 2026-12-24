@@ -1,27 +1,15 @@
 # Architecture
 
-```
-                        croc_pcie_soc (sign-off top, no pads)
- ┌────────────────────────────────────────────────────────────────────────────┐
- │ rstgen                                                                     │
- │ ┌──────────────────────── croc_domain (Croc, unchanged) ─────────────────┐ │
- │ │  CVE2 RV32 ── OBI crossbar ── SRAM 4 x 2 KB (IHP macros)               │ │
- │ │  debug (JTAG)      │   ├── peripherals: SoC ctrl, UART, GPIO, timer,   │ │
- │ │  iDMA              │   │   CLINT, boot ROM                             │ │
- │ │                    │   └── user_sbr ───────────────┐   user_mgr ◄──┐   │ │
- │ └────────────────────┼───────────────────────────────┼───────────────┼───┘ │
- │ ┌────────────── croc_pcie_user_domain ───────────────▼───────────────┼───┐ │
- │ │  addr_decode + obi_demux                                           │   │ │
- │ │    0x2000_0000  ── obi_to_apb4 ──► APB4 ─┐                          │   │ │
- │ │    0x4000_0000  ── obi_to_axi4 ──► S_AXI ┤  pcie_tl_axi_top         │   │ │
- │ │    other        ── obi_err_sbr           │  (Transaction Layer +    │   │ │
- │ │                                          │   AXI4 / APB4 bridge)    │   │ │
- │ │                  axi4_to_obi ◄── M_AXI ──┘                         ─┘   │ │
- │ │                  irq ──► interrupts_o[0]                                │ │
- │ └──────────────────────────────────────────┬──────────────────────────────┘ │
- └────────────────────────────────────────────┼────────────────────────────────┘
-                     TLP TX/RX streams, flow-control credits, link_up (pins)
-```
+![croc_pcie_soc block diagram](images/architecture.svg)
+
+- **Left, `croc_domain`:** Croc as it comes, with 4 SRAM banks instead of 2.
+  Croc's optional iDMA is not built (`iDMAEnable = 0` in `croc_pkg`).
+- **Right, `croc_pcie_user_domain`:** the CPU reaches the PCIe registers at
+  0x2000_0000 and the PCIe outbound window at 0x4000_0000 through the user
+  demux. The PCIe host reaches the SRAM through `axi4_to_obi`.
+- **Not drawn:** the reset generator (`rstgen`), the clock, test and `status_o` pins, the
+  PCIe status pins (`pcie_cfg_*`, `pcie_err_o`), and the error subordinates of
+  `croc_domain`.
 
 ## Blocks
 

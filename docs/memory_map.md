@@ -12,7 +12,7 @@ CPU view (Croc's crossbar, `blocks/soc_top/rtl/croc_pkg.sv` and
 | 0x0300_2000 | 0x0300_3000 | 4 KB | UART | Croc |
 | 0x0300_5000 | 0x0300_6000 | 4 KB | GPIO | Croc |
 | 0x0300_A000 | 0x0300_B000 | 4 KB | OBI timer | Croc |
-| 0x0300_B000 | 0x0300_C000 | 4 KB | iDMA | Croc |
+| 0x0300_B000 | 0x0300_C000 | 4 KB | error subordinate | reserved for Croc's iDMA, which is not built (`iDMAEnable = 0`) |
 | 0x1000_0000 | 0x1000_1000 | 4 KB | SRAM banks 0, 1 | code, data, stack (`link.ld`) |
 | 0x1000_1000 | 0x1000_2000 | 4 KB | SRAM banks 2, 3 | PCIe BAR0 target (`IB_BASE`) |
 | 0x2000_0000 | 0x2000_1000 | 4 KB | PCIe bridge registers | APB4, `fw/include/pcie_ep.h` |

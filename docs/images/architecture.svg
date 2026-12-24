@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 800" width="1500" height="800" font-family="DejaVu Sans, Verdana, Arial, sans-serif" role="img" aria-labelledby="t d">
+<title id="t">croc_pcie_soc block diagram</title>
+<desc id="d">Croc's croc_domain (CVE2 core, debug, OBI crossbar, peripherals, 4 SRAM banks) connected over OBI to croc_pcie_user_domain, which holds the OBI, APB4 and AXI4 bridges and the PCIe Transaction Layer endpoint. TLP streams and flow-control credits leave the SoC as pins.</desc>
+<!-- Drawn for this project (MIT), in the style of Croc's doc/croc_arch.svg. Arrows point from manager to subordinate. -->
+<defs>
+<marker id="k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker>
+<marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#910569"/></marker>
+<marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b6e78"/></marker>
+</defs>
+<rect width="1500" height="800" fill="#fff"/>
+<rect x="80" y="45" width="1290" height="665" fill="#ececec"/>
+<text x="88" y="67" font-size="19" fill="#111">croc_pcie_soc<tspan font-size="15" fill="#444"> </tspan></text>
+<rect x="95" y="78" width="575" height="617" fill="#cbcbcb"/>
+<text x="103" y="100" font-size="19" fill="#111">croc_domain<tspan font-size="15" fill="#444"> (Croc, unchanged)</tspan></text>
+<rect x="700" y="78" width="655" height="617" fill="#cbcbcb"/>
+<text x="708" y="100" font-size="19" fill="#111">croc_pcie_user_domain<tspan font-size="15" fill="#444"> </tspan></text>
+<polygon points="262,232 308,258 308,614 262,640" fill="#168638"/>
+<text x="292.0" y="436.0" font-size="20" fill="#fff" text-anchor="middle" transform="rotate(-90 292.0 436.0)">OBI Demux</text>
+<rect x="112" y="262" width="112" height="40" fill="#910569"/>
+<text x="168.0" y="289.1" font-size="20" fill="#fff" text-anchor="middle" font-weight="normal">Bootrom</text>
+<polyline points="262,282 226,282" fill="none" stroke="#000" stroke-width="3.5" marker-end="url(#k)"/>
+<rect x="112" y="322" width="112" height="40" fill="#910569"/>
+<text x="168.0" y="349.1" font-size="20" fill="#fff" text-anchor="middle" font-weight="normal">CLINT</text>
+<polyline points="262,342 226,342" fill="none" stroke="#000" stroke-width="3.5" marker-end="url(#k)"/>
+<rect x="112" y="382" width="112" height="40" fill="#910569"/>
+<text x="168.0" y="409.1" font-size="20" fill="#fff" text-anchor="middle" font-weight="normal">SoC Regs</text>
+<polyline points="262,402 226,402" fill="none" stroke="#000" stroke-width="3.5" marker-end="url(#k)"/>
+<rect x="112" y="442" width="112" height="40" fill="#910569"/>
+<text x="168.0" y="469.1" font-size="20" fill="#fff" text-anchor="middle" font-weight="normal">UART</text>
+<polyline points="262,462 226,462" fill="none" stroke="#000" stroke-width="3.5" marker-end="url(#k)"/>
+<rect x="112" y="502" width="112" height="40" fill="#910569"/>
+<text x="168.0" y="529.1" font-size="20" fill="#fff" text-anchor="middle" font-weight="normal">GPIO</text>
+<polyline points="262,522 226,522" fill="none" stroke="#000" stroke-width="3.5" marker-end="url(#k)"/>
+<rect x="112" y="562" width="112" height="40" fill="#910569"/>
+<text x="168.0" y="589.1" font-size="20" fill="#fff" text-anchor="middle" font-weight="normal">Timer</text>
+<polyline points="262,582 226,582" fill="none" stroke="#000" stroke-width="3.5" marker-end="url(#k)"/>
+<text x="38" y="449" font-size="19" fill="#111" text-anchor="middle" font-weight="normal">uart</text>
+<polyline points="8,462 110,462" fill="none" stroke="#910569" stroke-width="3.5" marker-start="url(#p)" marker-end="url(#p)"/>
+<text x="38" y="509" font-size="19" fill="#111" text-anchor="middle" font-weight="normal">gpio</text>
+<polyline points="8,522 110,522" fill="none" stroke="#910569" stroke-width="3.5" marker-start="url(#p)" marker-end="url(#p)"/>
+<rect x="345" y="118" width="110" height="44" fill="#910569"/>
+<text x="400.0" y="147.1" font-size="20" fill="#fff" text-anchor="middle" font-weight="normal">JTAG</text>
+<text x="400" y="20" font-size="19" fill="#111" text-anchor="middle" font-weight="normal">jtag</text>
+<polyline points="400,28 400,116" fill="none" stroke="#910569" stroke-width="3.5" marker-start="url(#p)" marker-end="url(#p)"/>
+<rect x="345" y="188" width="110" height="48" fill="#910569"/>
+<text x="400.0" y="219.1" font-size="20" fill="#fff" text-anchor="middle" font-weight="normal">Debug</text>
+<polyline points="400,162 400,186" fill="none" stroke="#000" stroke-width="3.5" marker-end="url(#k)"/>
+<polyline points="400,236 400,282" fill="none" stroke="#000" stroke-width="3.5" marker-end="url(#k)"/>
+<polyline points="285,246 285,212 343,212" fill="none" stroke="#000" stroke-width="3.5" marker-end="url(#k)"/>
+<rect x="500" y="112" width="150" height="124" fill="#dd9591"/>
+<text x="508" y="131" font-size="16" fill="#111" text-anchor="start" font-weight="normal">core_wrap</text>
+<rect x="510" y="140" width="130" height="86" fill="#a8322d"/>
+<text x="575.0" y="181.5" font-size="24" fill="#fff" text-anchor="middle" font-weight="normal">CVE2</text>
+<text x="575.0" y="203.7" font-size="16" fill="#fff" text-anchor="middle" font-weight="normal">RV32</text>
+<polyline points="546,236 546,282" fill="none" stroke="#000" stroke-width="3.5" marker-end="url(#k)"/>
+<polyline points="604,236 604,282" fill="none" stroke="#000" stroke-width="3.5" marker-end="url(#k)"/>
+<polyline points="455,212 498,212" fill="none" stroke="#000" stroke-width="3.5" marker-end="url(#k)"/>
+<rect x="345" y="284" width="310" height="54" fill="#168638"/>
+<text x="500.0" y="319.2" font-size="23" fill="#fff" text-anchor="middle" font-weight="normal">OBI Crossbar</text>
+<polyline points="362,338 362,372 310,372" fill="none" stroke="#000" stroke-width="3.5" marker-end="url(#k)"/>
+<rect x="345" y="432" width="310" height="196" fill="#5a99ca"/>
+<rect x="355.0" y="442" width="67" height="146" fill="#1269b0"/>
+<text x="396.0" y="515" font-size="20" fill="#fff" text-anchor="middle" transform="rotate(-90 396.0 515)">Bank 0</text>
+<polyline points="389.0,338 389.0,440" fill="none" stroke="#000" stroke-width="3.5" marker-end="url(#k)"/>
+<rect x="429.5" y="442" width="67" height="146" fill="#1269b0"/>
+<text x="470.5" y="515" font-size="20" fill="#fff" text-anchor="middle" transform="rotate(-90 470.5 515)">Bank 1</text>
+<polyline points="463.5,338 463.5,440" fill="none" stroke="#000" stroke-width="3.5" marker-end="url(#k)"/>
+<rect x="504.0" y="442" width="67" height="146" fill="#1269b0"/>
+<text x="545.0" y="515" font-size="20" fill="#fff" text-anchor="middle" transform="rotate(-90 545.0 515)">Bank 2</text>
+<polyline points="538.0,338 538.0,440" fill="none" stroke="#000" stroke-width="3.5" marker-end="url(#k)"/>
+<rect x="578.5" y="442" width="67" height="146" fill="#1269b0"/>
+<text x="619.5" y="515" font-size="20" fill="#fff" text-anchor="middle" transform="rotate(-90 619.5 515)">Bank 3</text>
+<polyline points="612.5,338 612.5,440" fill="none" stroke="#000" stroke-width="3.5" marker-end="url(#k)"/>
+<text x="500" y="616" font-size="19" fill="#fff" text-anchor="middle" font-weight="normal">SRAM 4 × 2 KB</text>
+<polygon points="738,230 784,204 784,494 738,468" fill="#168638"/>
+<text x="768.0" y="349.0" font-size="20" fill="#fff" text-anchor="middle" transform="rotate(-90 768.0 349.0)">OBI Demux</text>
+<polyline points="655,300 736,300" fill="none" stroke="#000" stroke-width="3.5" marker-end="url(#k)"/>
+<text x="700" y="291" font-size="15" fill="#111" text-anchor="middle" font-weight="normal">OBI</text>
+<text x="728" y="580" font-size="15" fill="#111" text-anchor="middle" font-weight="normal">OBI</text>
+<rect x="822" y="232" width="140" height="58" fill="#b95504"/>
+<text x="892.0" y="267.7" font-size="19" fill="#fff" text-anchor="middle" font-weight="normal">obi_to_apb4</text>
+<rect x="822" y="336" width="140" height="58" fill="#b95504"/>
+<text x="892.0" y="371.7" font-size="19" fill="#fff" text-anchor="middle" font-weight="normal">obi_to_axi4</text>
+<rect x="822" y="424" width="140" height="46" fill="#168638"/>
+<text x="892.0" y="453.4" font-size="18" fill="#fff" text-anchor="middle" font-weight="normal">obi_err_sbr</text>
+<polyline points="784,261 820,261" fill="none" stroke="#000" stroke-width="3.5" marker-end="url(#k)"/>
+<polyline points="784,365 820,365" fill="none" stroke="#000" stroke-width="3.5" marker-end="url(#k)"/>
+<polyline points="784,447 820,447" fill="none" stroke="#000" stroke-width="3.5" marker-end="url(#k)"/>
+<rect x="822" y="560" width="140" height="58" fill="#b95504"/>
+<text x="892.0" y="595.7" font-size="19" fill="#fff" text-anchor="middle" font-weight="normal">axi4_to_obi</text>
+<polyline points="822,589 686,589 686,324 657,324" fill="none" stroke="#000" stroke-width="3.5" marker-end="url(#k)"/>
+<rect x="1020" y="112" width="322" height="568" fill="#a9d3d6"/>
+<text x="1028" y="133" font-size="18" fill="#111" text-anchor="start" font-weight="normal">pcie_tl_axi_top</text>
+<rect x="1036" y="232" width="140" height="58" fill="#0b6e78"/>
+<text x="1106.0" y="267.7" font-size="19" fill="#fff" text-anchor="middle" font-weight="normal">Registers</text>
+<rect x="1036" y="318" width="140" height="94" fill="#0b6e78"/>
+<text x="1106.0" y="351.1" font-size="19" fill="#fff" text-anchor="middle" font-weight="normal">Outbound</text>
+<text x="1106.0" y="374.9" font-size="19" fill="#fff" text-anchor="middle" font-weight="normal">bridge</text>
+<text x="1106.0" y="393.7" font-size="14" fill="#fff" text-anchor="middle" font-weight="normal">+ ATU (2 windows)</text>
+<rect x="1036" y="542" width="140" height="94" fill="#0b6e78"/>
+<text x="1106.0" y="575.1" font-size="19" fill="#fff" text-anchor="middle" font-weight="normal">Inbound</text>
+<text x="1106.0" y="598.9" font-size="19" fill="#fff" text-anchor="middle" font-weight="normal">bridge</text>
+<text x="1106.0" y="617.7" font-size="14" fill="#fff" text-anchor="middle" font-weight="normal">BAR0, 4 KB</text>
+<rect x="1214" y="172" width="116" height="484" fill="#0b6e78"/>
+<text x="1272" y="400" font-size="18" fill="#fff" text-anchor="middle" font-weight="normal">PCIe</text>
+<text x="1272" y="424" font-size="18" fill="#fff" text-anchor="middle" font-weight="normal">Transaction</text>
+<text x="1272" y="448" font-size="18" fill="#fff" text-anchor="middle" font-weight="normal">Layer</text>
+<rect x="1226" y="336" width="92" height="40" fill="#ffffff"/>
+<text x="1272" y="363" font-size="20" fill="#0b6e78" text-anchor="middle" font-weight="bold">TX</text>
+<rect x="1226" y="569" width="92" height="40" fill="#ffffff"/>
+<text x="1272" y="596" font-size="20" fill="#0b6e78" text-anchor="middle" font-weight="bold">RX</text>
+<polyline points="962,261 1034,261" fill="none" stroke="#000" stroke-width="3.5" marker-end="url(#k)"/>
+<text x="995" y="252" font-size="15" fill="#111" text-anchor="middle" font-weight="normal">APB4</text>
+<polyline points="962,365 1034,365" fill="none" stroke="#000" stroke-width="3.5" marker-end="url(#k)"/>
+<text x="995" y="356" font-size="15" fill="#111" text-anchor="middle" font-weight="normal">AXI4</text>
+<polyline points="1036,589 964,589" fill="none" stroke="#000" stroke-width="3.5" marker-end="url(#k)"/>
+<text x="1002" y="580" font-size="15" fill="#111" text-anchor="middle" font-weight="normal">AXI4</text>
+<polyline points="1176,356 1224,356" fill="none" stroke="#000" stroke-width="3.5" marker-end="url(#k)"/>
+<polyline points="1224,589 1178,589" fill="none" stroke="#000" stroke-width="3.5" marker-end="url(#k)"/>
+<polyline points="1106,232 1106,166 652,166" fill="none" stroke="#000" stroke-width="3.5" marker-end="url(#k)"/>
+<text x="905" y="158" font-size="16" fill="#111" text-anchor="middle" font-weight="normal">irq (CVE2 fast interrupt 4)</text>
+<polyline points="1330,356 1408,356" fill="none" stroke="#0b6e78" stroke-width="3.5" marker-end="url(#b)"/>
+<text x="1414" y="350" font-size="19" fill="#111" text-anchor="start" font-weight="normal">TLP</text>
+<text x="1414" y="372" font-size="19" fill="#111" text-anchor="start" font-weight="normal">TX</text>
+<polyline points="1408,589 1332,589" fill="none" stroke="#0b6e78" stroke-width="3.5" marker-end="url(#b)"/>
+<text x="1414" y="583" font-size="19" fill="#111" text-anchor="start" font-weight="normal">TLP</text>
+<text x="1414" y="605" font-size="19" fill="#111" text-anchor="start" font-weight="normal">RX</text>
+<polyline points="1408,472 1332,472" fill="none" stroke="#0b6e78" stroke-width="3.5" marker-start="url(#b)" marker-end="url(#b)"/>
+<text x="1414" y="466" font-size="19" fill="#111" text-anchor="start" font-weight="normal">FC</text>
+<text x="1414" y="488" font-size="19" fill="#111" text-anchor="start" font-weight="normal">credits</text>
+<polyline points="1408,240 1332,240" fill="none" stroke="#0b6e78" stroke-width="3.5" marker-end="url(#b)"/>
+<text x="1414" y="246" font-size="19" fill="#111" text-anchor="start" font-weight="normal">link_up</text>
+<rect x="96" y="735" width="20" height="20" fill="#910569"/>
+<text x="124" y="751" font-size="16" fill="#111" text-anchor="start" font-weight="normal">Croc peripheral</text>
+<rect x="286" y="735" width="20" height="20" fill="#168638"/>
+<text x="314" y="751" font-size="16" fill="#111" text-anchor="start" font-weight="normal">Croc OBI interconnect</text>
+<rect x="531" y="735" width="20" height="20" fill="#b95504"/>
+<text x="559" y="751" font-size="16" fill="#111" text-anchor="start" font-weight="normal">Bridge written for this project</text>
+<rect x="849" y="735" width="20" height="20" fill="#0b6e78"/>
+<text x="877" y="751" font-size="16" fill="#111" text-anchor="start" font-weight="normal">PCIe endpoint (pcie-tl-uvm)</text>
+<text x="96" y="783" font-size="15" fill="#444" text-anchor="start" font-weight="normal">Bus arrows point from the manager to the subordinate; responses and read data come back on the same bus.</text>
+</svg>
