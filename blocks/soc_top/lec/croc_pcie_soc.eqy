@@ -1,0 +1,63 @@
+# Copyright (c) 2026 HsiangTW1031
+# SPDX-License-Identifier: MIT
+#
+# Logic equivalence check of croc_pcie_soc: RTL (gold) against the
+# synthesized netlist (gate), with Yosys EQY.
+# Inputs are prepared by scripts/prep_gold.tcl, scripts/prep_gate.tcl and
+# scripts/lec_names.py (scripts/run_lec.sh runs all of it). Both sides are
+# cut only at ports and at flip-flops, every flip-flop named after its
+# register (lecq.<register>); every partition between them is proved
+# equivalent for all input sequences (SAT induction; ABC PDR and SBY
+# k-induction as fall-backs, see the strategies below). SRAM macros are black boxes on both sides.
+#
+# The check is hierarchical, in two runs: pcie_tl_rx (with its 2048-word
+# RX FIFO, two thirds of all flip-flops) is proved on its own in
+# croc_pcie_soc_rx.eqy, and is a black box here, on both sides. It is a
+# kept module, so its ports are the same in the RTL and in the netlist.
+# The two address translation units (pcie_axi_atu, combinational 64-bit
+# adders) are black boxes too: scripts/lec_cec.sh proves them with ABC.
+
+[options]
+splitnets off
+# the names of a net stay one net: no buffer chain between aliases, whose
+# order could differ between the two sides
+insbuf off
+
+[gold]
+read_rtlil work/gold.il
+blackbox pcie_tl_rx__i_user_i_pcie_u_tl_u_rx
+blackbox pcie_axi_atu__i_user_i_pcie_u_atu_rd pcie_axi_atu__i_user_i_pcie_u_atu_wr
+hierarchy -top croc_pcie_soc
+
+[gate]
+read_rtlil work/gate.il
+blackbox pcie_tl_rx__i_user_i_pcie_u_tl_u_rx
+blackbox pcie_axi_atu__i_user_i_pcie_u_atu_rd pcie_axi_atu__i_user_i_pcie_u_atu_wr
+hierarchy -top croc_pcie_soc
+
+[partition *]
+# one partition per memory word instead of one per bit: <mem>[<word>]_<bit>_
+merge /(.*\.mem\[\d+\])_0_/ /\1_\d+_/
+merge /(.*\.mem_q\[\d+\])_0_/ /\1_\d+_/
+
+# time limits (seconds): a partition that runs out of all three is
+# reported as not proved (lec_partitions.txt), it does not stop the run.
+# SAT induction first; then ABC's PDR on the bit-level model, an unbounded
+# proof; then SBY k-induction (yices stops with an SMT encoding error on
+# some partitions, and SBY then does not always return, so it goes last)
+[strategy sat]
+use sat
+depth 5
+timeout 120
+
+[strategy pdr]
+use sby
+engine abc pdr
+timeout 600
+
+# second fall-back: SBY k-induction with yices
+[strategy sby]
+use sby
+depth 20
+engine smtbmc yices
+timeout 600

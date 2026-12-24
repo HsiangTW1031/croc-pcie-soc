@@ -2,7 +2,25 @@
 
 ## Unreleased
 
-### P4 — SoC-level UVM (in progress)
+### P5 — sign-off
+- `scripts/run_synth.sh`: Yosys + slang to IHP SG13G2 cells and SRAM macros;
+  PCIe FIFOs and RAMs keep their hierarchy (`kept_modules.tcl`).
+- `scripts/run_sta.sh`: OpenSTA post-synthesis (tt, ff) and OpenROAD
+  placement, CTS and repair with estimated parasitics. Signed off at 40 MHz;
+  100 MHz and 50 MHz runs and the critical paths in
+  `docs/verification/sta_methodology.md`.
+- `scripts/run_lec.sh`: RTL against netlist, all proved.
+  - Flip-flops are paired by name (`lec_names.py`). RTL registers that
+    synthesis merged are paired with the survivor (`gold_merges.tcl`).
+  - EQY proves the design in partitions: SAT, then ABC PDR, then SBY.
+  - ABC checks three modules with their flip-flops cut into ports
+    (`lec_cec.sh`, `lec_cut.py`): the PCIe receive FIFO and the two address
+    translation units. Each check has a mutant as self-check.
+- `scripts/run_signoff.sh`: all flows and one summary,
+  `reports/sign_off/SUMMARY.txt`.
+- `docs/verification/summary.md`.
+
+### P4 — SoC-level UVM
 - `blocks/soc_top/dv`: UVM testbench of `croc_pcie_soc`. Croc's `croc_vip`
   loads the firmware over JTAG; the PCIe root-complex link agent of
   pcie-tl-uvm (vendored unchanged, `dv/vip/pcie_rc`) enumerates the function,

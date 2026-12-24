@@ -1,0 +1,912 @@
+Startpoint: i_rstgen.i_rstgen_bypass.synch_regs_q_3__reg
+            (rising edge-triggered flip-flop clocked by clk_sys)
+Endpoint: i_croc/all_periph_obi_rsp_316__reg
+          (recovery check against rising-edge clock clk_sys)
+Path Group: asynchronous
+Path Type: max
+
+Fanout      Cap     Slew    Delay     Time   Description
+---------------------------------------------------------------------------------
+                   0.200    0.000    0.000   clock clk_sys (rise edge)
+                            0.000    0.000   clock network delay (ideal)
+                   0.200    0.000    0.000 ^ i_rstgen.i_rstgen_bypass.synch_regs_q_3__reg/CK (DFFRQX1)
+     2    0.003    0.051    0.326    0.326 ^ i_rstgen.i_rstgen_bypass.synch_regs_q_3__reg/Q (DFFRQX1)
+  7874   24.642  112.836   77.950   78.275 ^ i_rstgen.i_rstgen_bypass.i_tc_clk_mux2_rst_no/i_mux/Y (MUX2X2)
+                 112.836    0.000   78.275 ^ i_croc/all_periph_obi_rsp_316__reg/RB (DFFRQX1)
+                                    78.275   data arrival time
+
+                   0.200   10.000   10.000   clock clk_sys (rise edge)
+                            0.000   10.000   clock network delay (ideal)
+                           -0.100    9.900   clock uncertainty
+                            0.000    9.900   clock reconvergence pessimism
+                                     9.900 ^ i_croc/all_periph_obi_rsp_316__reg/CK (DFFRQX1)
+                          -62.339  -52.439   library recovery time
+                                   -52.439   data required time
+---------------------------------------------------------------------------------
+                                   -52.439   data required time
+                                   -78.275   data arrival time
+---------------------------------------------------------------------------------
+                                  -130.714   slack (VIOLATED)
+
+
+Startpoint: i_rstgen.i_rstgen_bypass.synch_regs_q_3__reg
+            (rising edge-triggered flip-flop clocked by clk_sys)
+Endpoint: i_croc/all_periph_obi_rsp_43__reg
+          (recovery check against rising-edge clock clk_sys)
+Path Group: asynchronous
+Path Type: max
+
+Fanout      Cap     Slew    Delay     Time   Description
+---------------------------------------------------------------------------------
+                   0.200    0.000    0.000   clock clk_sys (rise edge)
+                            0.000    0.000   clock network delay (ideal)
+                   0.200    0.000    0.000 ^ i_rstgen.i_rstgen_bypass.synch_regs_q_3__reg/CK (DFFRQX1)
+     2    0.003    0.051    0.326    0.326 ^ i_rstgen.i_rstgen_bypass.synch_regs_q_3__reg/Q (DFFRQX1)
+  7874   24.642  112.836   77.950   78.275 ^ i_rstgen.i_rstgen_bypass.i_tc_clk_mux2_rst_no/i_mux/Y (MUX2X2)
+                 112.836    0.000   78.275 ^ i_croc/all_periph_obi_rsp_43__reg/RB (DFFRQX1)
+                                    78.275   data arrival time
+
+                   0.200   10.000   10.000   clock clk_sys (rise edge)
+                            0.000   10.000   clock network delay (ideal)
+                           -0.100    9.900   clock uncertainty
+                            0.000    9.900   clock reconvergence pessimism
+                                     9.900 ^ i_croc/all_periph_obi_rsp_43__reg/CK (DFFRQX1)
+                          -62.339  -52.439   library recovery time
+                                   -52.439   data required time
+---------------------------------------------------------------------------------
+                                   -52.439   data required time
+                                   -78.275   data arrival time
+---------------------------------------------------------------------------------
+                                  -130.714   slack (VIOLATED)
+
+
+Startpoint: i_rstgen.i_rstgen_bypass.synch_regs_q_3__reg
+            (rising edge-triggered flip-flop clocked by clk_sys)
+Endpoint: i_croc/all_periph_obi_rsp_4__reg
+          (recovery check against rising-edge clock clk_sys)
+Path Group: asynchronous
+Path Type: max
+
+Fanout      Cap     Slew    Delay     Time   Description
+---------------------------------------------------------------------------------
+                   0.200    0.000    0.000   clock clk_sys (rise edge)
+                            0.000    0.000   clock network delay (ideal)
+                   0.200    0.000    0.000 ^ i_rstgen.i_rstgen_bypass.synch_regs_q_3__reg/CK (DFFRQX1)
+     2    0.003    0.051    0.326    0.326 ^ i_rstgen.i_rstgen_bypass.synch_regs_q_3__reg/Q (DFFRQX1)
+  7874   24.642  112.836   77.950   78.275 ^ i_rstgen.i_rstgen_bypass.i_tc_clk_mux2_rst_no/i_mux/Y (MUX2X2)
+                 112.836    0.000   78.275 ^ i_croc/all_periph_obi_rsp_4__reg/RB (DFFRQX1)
+                                    78.275   data arrival time
+
+                   0.200   10.000   10.000   clock clk_sys (rise edge)
+                            0.000   10.000   clock network delay (ideal)
+                           -0.100    9.900   clock uncertainty
+                            0.000    9.900   clock reconvergence pessimism
+                                     9.900 ^ i_croc/all_periph_obi_rsp_4__reg/CK (DFFRQX1)
+                          -62.339  -52.439   library recovery time
+                                   -52.439   data required time
+---------------------------------------------------------------------------------
+                                   -52.439   data required time
+                                   -78.275   data arrival time
+---------------------------------------------------------------------------------
+                                  -130.714   slack (VIOLATED)
+
+
+Startpoint: i_rstgen.i_rstgen_bypass.synch_regs_q_3__reg
+            (rising edge-triggered flip-flop clocked by clk_sys)
+Endpoint: i_croc/all_sbr_obi_rsp_121__reg
+          (recovery check against rising-edge clock clk_sys)
+Path Group: asynchronous
+Path Type: max
+
+Fanout      Cap     Slew    Delay     Time   Description
+---------------------------------------------------------------------------------
+                   0.200    0.000    0.000   clock clk_sys (rise edge)
+                            0.000    0.000   clock network delay (ideal)
+                   0.200    0.000    0.000 ^ i_rstgen.i_rstgen_bypass.synch_regs_q_3__reg/CK (DFFRQX1)
+     2    0.003    0.051    0.326    0.326 ^ i_rstgen.i_rstgen_bypass.synch_regs_q_3__reg/Q (DFFRQX1)
+  7874   24.642  112.836   77.950   78.275 ^ i_rstgen.i_rstgen_bypass.i_tc_clk_mux2_rst_no/i_mux/Y (MUX2X2)
+                 112.836    0.000   78.275 ^ i_croc/all_sbr_obi_rsp_121__reg/RB (DFFRQX1)
+                                    78.275   data arrival time
+
+                   0.200   10.000   10.000   clock clk_sys (rise edge)
+                            0.000   10.000   clock network delay (ideal)
+                           -0.100    9.900   clock uncertainty
+                            0.000    9.900   clock reconvergence pessimism
+                                     9.900 ^ i_croc/all_sbr_obi_rsp_121__reg/CK (DFFRQX1)
+                          -62.339  -52.439   library recovery time
+                                   -52.439   data required time
+---------------------------------------------------------------------------------
+                                   -52.439   data required time
+                                   -78.275   data arrival time
+---------------------------------------------------------------------------------
+                                  -130.714   slack (VIOLATED)
+
+
+Startpoint: i_rstgen.i_rstgen_bypass.synch_regs_q_3__reg
+            (rising edge-triggered flip-flop clocked by clk_sys)
+Endpoint: i_croc/all_sbr_obi_rsp_160__reg
+          (recovery check against rising-edge clock clk_sys)
+Path Group: asynchronous
+Path Type: max
+
+Fanout      Cap     Slew    Delay     Time   Description
+---------------------------------------------------------------------------------
+                   0.200    0.000    0.000   clock clk_sys (rise edge)
+                            0.000    0.000   clock network delay (ideal)
+                   0.200    0.000    0.000 ^ i_rstgen.i_rstgen_bypass.synch_regs_q_3__reg/CK (DFFRQX1)
+     2    0.003    0.051    0.326    0.326 ^ i_rstgen.i_rstgen_bypass.synch_regs_q_3__reg/Q (DFFRQX1)
+  7874   24.642  112.836   77.950   78.275 ^ i_rstgen.i_rstgen_bypass.i_tc_clk_mux2_rst_no/i_mux/Y (MUX2X2)
+                 112.836    0.000   78.275 ^ i_croc/all_sbr_obi_rsp_160__reg/RB (DFFRQX1)
+                                    78.275   data arrival time
+
+                   0.200   10.000   10.000   clock clk_sys (rise edge)
+                            0.000   10.000   clock network delay (ideal)
+                           -0.100    9.900   clock uncertainty
+                            0.000    9.900   clock reconvergence pessimism
+                                     9.900 ^ i_croc/all_sbr_obi_rsp_160__reg/CK (DFFRQX1)
+                          -62.339  -52.439   library recovery time
+                                   -52.439   data required time
+---------------------------------------------------------------------------------
+                                   -52.439   data required time
+                                   -78.275   data arrival time
+---------------------------------------------------------------------------------
+                                  -130.714   slack (VIOLATED)
+
+
+Startpoint: i_rstgen.i_rstgen_bypass.synch_regs_q_3__reg
+            (rising edge-triggered flip-flop clocked by clk_sys)
+Endpoint: i_croc/all_sbr_obi_rsp_199__reg
+          (recovery check against rising-edge clock clk_sys)
+Path Group: asynchronous
+Path Type: max
+
+Fanout      Cap     Slew    Delay     Time   Description
+---------------------------------------------------------------------------------
+                   0.200    0.000    0.000   clock clk_sys (rise edge)
+                            0.000    0.000   clock network delay (ideal)
+                   0.200    0.000    0.000 ^ i_rstgen.i_rstgen_bypass.synch_regs_q_3__reg/CK (DFFRQX1)
+     2    0.003    0.051    0.326    0.326 ^ i_rstgen.i_rstgen_bypass.synch_regs_q_3__reg/Q (DFFRQX1)
+  7874   24.642  112.836   77.950   78.275 ^ i_rstgen.i_rstgen_bypass.i_tc_clk_mux2_rst_no/i_mux/Y (MUX2X2)
+                 112.836    0.000   78.275 ^ i_croc/all_sbr_obi_rsp_199__reg/RB (DFFRQX1)
+                                    78.275   data arrival time
+
+                   0.200   10.000   10.000   clock clk_sys (rise edge)
+                            0.000   10.000   clock network delay (ideal)
+                           -0.100    9.900   clock uncertainty
+                            0.000    9.900   clock reconvergence pessimism
+                                     9.900 ^ i_croc/all_sbr_obi_rsp_199__reg/CK (DFFRQX1)
+                          -62.339  -52.439   library recovery time
+                                   -52.439   data required time
+---------------------------------------------------------------------------------
+                                   -52.439   data required time
+                                   -78.275   data arrival time
+---------------------------------------------------------------------------------
+                                  -130.714   slack (VIOLATED)
+
+
+Startpoint: i_rstgen.i_rstgen_bypass.synch_regs_q_3__reg
+            (rising edge-triggered flip-flop clocked by clk_sys)
+Endpoint: i_croc/all_sbr_obi_rsp_238__reg
+          (recovery check against rising-edge clock clk_sys)
+Path Group: asynchronous
+Path Type: max
+
+Fanout      Cap     Slew    Delay     Time   Description
+---------------------------------------------------------------------------------
+                   0.200    0.000    0.000   clock clk_sys (rise edge)
+                            0.000    0.000   clock network delay (ideal)
+                   0.200    0.000    0.000 ^ i_rstgen.i_rstgen_bypass.synch_regs_q_3__reg/CK (DFFRQX1)
+     2    0.003    0.051    0.326    0.326 ^ i_rstgen.i_rstgen_bypass.synch_regs_q_3__reg/Q (DFFRQX1)
+  7874   24.642  112.836   77.950   78.275 ^ i_rstgen.i_rstgen_bypass.i_tc_clk_mux2_rst_no/i_mux/Y (MUX2X2)
+                 112.836    0.000   78.275 ^ i_croc/all_sbr_obi_rsp_238__reg/RB (DFFRQX1)
+                                    78.275   data arrival time
+
+                   0.200   10.000   10.000   clock clk_sys (rise edge)
+                            0.000   10.000   clock network delay (ideal)
+                           -0.100    9.900   clock uncertainty
+                            0.000    9.900   clock reconvergence pessimism
+                                     9.900 ^ i_croc/all_sbr_obi_rsp_238__reg/CK (DFFRQX1)
+                          -62.339  -52.439   library recovery time
+                                   -52.439   data required time
+---------------------------------------------------------------------------------
+                                   -52.439   data required time
+                                   -78.275   data arrival time
+---------------------------------------------------------------------------------
+                                  -130.714   slack (VIOLATED)
+
+
+Startpoint: i_rstgen.i_rstgen_bypass.synch_regs_q_3__reg
+            (rising edge-triggered flip-flop clocked by clk_sys)
+Endpoint: i_croc/all_sbr_obi_rsp_4__reg
+          (recovery check against rising-edge clock clk_sys)
+Path Group: asynchronous
+Path Type: max
+
+Fanout      Cap     Slew    Delay     Time   Description
+---------------------------------------------------------------------------------
+                   0.200    0.000    0.000   clock clk_sys (rise edge)
+                            0.000    0.000   clock network delay (ideal)
+                   0.200    0.000    0.000 ^ i_rstgen.i_rstgen_bypass.synch_regs_q_3__reg/CK (DFFRQX1)
+     2    0.003    0.051    0.326    0.326 ^ i_rstgen.i_rstgen_bypass.synch_regs_q_3__reg/Q (DFFRQX1)
+  7874   24.642  112.836   77.950   78.275 ^ i_rstgen.i_rstgen_bypass.i_tc_clk_mux2_rst_no/i_mux/Y (MUX2X2)
+                 112.836    0.000   78.275 ^ i_croc/all_sbr_obi_rsp_4__reg/RB (DFFRQX1)
+                                    78.275   data arrival time
+
+                   0.200   10.000   10.000   clock clk_sys (rise edge)
+                            0.000   10.000   clock network delay (ideal)
+                           -0.100    9.900   clock uncertainty
+                            0.000    9.900   clock reconvergence pessimism
+                                     9.900 ^ i_croc/all_sbr_obi_rsp_4__reg/CK (DFFRQX1)
+                          -62.339  -52.439   library recovery time
+                                   -52.439   data required time
+---------------------------------------------------------------------------------
+                                   -52.439   data required time
+                                   -78.275   data arrival time
+---------------------------------------------------------------------------------
+                                  -130.714   slack (VIOLATED)
+
+
+Startpoint: i_rstgen.i_rstgen_bypass.synch_regs_q_3__reg
+            (rising edge-triggered flip-flop clocked by clk_sys)
+Endpoint: i_croc/gen_no_dma.i_obi_err_sbr_idma_cfg.i_id_fifo.status_cnt_q_1__reg
+          (recovery check against rising-edge clock clk_sys)
+Path Group: asynchronous
+Path Type: max
+
+Fanout      Cap     Slew    Delay     Time   Description
+---------------------------------------------------------------------------------
+                   0.200    0.000    0.000   clock clk_sys (rise edge)
+                            0.000    0.000   clock network delay (ideal)
+                   0.200    0.000    0.000 ^ i_rstgen.i_rstgen_bypass.synch_regs_q_3__reg/CK (DFFRQX1)
+     2    0.003    0.051    0.326    0.326 ^ i_rstgen.i_rstgen_bypass.synch_regs_q_3__reg/Q (DFFRQX1)
+  7874   24.642  112.836   77.950   78.275 ^ i_rstgen.i_rstgen_bypass.i_tc_clk_mux2_rst_no/i_mux/Y (MUX2X2)
+                 112.836    0.000   78.275 ^ i_croc/gen_no_dma.i_obi_err_sbr_idma_cfg.i_id_fifo.status_cnt_q_1__reg/RB (DFFRQX1)
+                                    78.275   data arrival time
+
+                   0.200   10.000   10.000   clock clk_sys (rise edge)
+                            0.000   10.000   clock network delay (ideal)
+                           -0.100    9.900   clock uncertainty
+                            0.000    9.900   clock reconvergence pessimism
+                                     9.900 ^ i_croc/gen_no_dma.i_obi_err_sbr_idma_cfg.i_id_fifo.status_cnt_q_1__reg/CK (DFFRQX1)
+                          -62.339  -52.439   library recovery time
+                                   -52.439   data required time
+---------------------------------------------------------------------------------
+                                   -52.439   data required time
+                                   -78.275   data arrival time
+---------------------------------------------------------------------------------
+                                  -130.714   slack (VIOLATED)
+
+
+Startpoint: i_rstgen.i_rstgen_bypass.synch_regs_q_3__reg
+            (rising edge-triggered flip-flop clocked by clk_sys)
+Endpoint: i_croc/gen_no_dma.i_obi_err_sbr_idma_cfg.i_id_fifo.usage_o_reg
+          (recovery check against rising-edge clock clk_sys)
+Path Group: asynchronous
+Path Type: max
+
+Fanout      Cap     Slew    Delay     Time   Description
+---------------------------------------------------------------------------------
+                   0.200    0.000    0.000   clock clk_sys (rise edge)
+                            0.000    0.000   clock network delay (ideal)
+                   0.200    0.000    0.000 ^ i_rstgen.i_rstgen_bypass.synch_regs_q_3__reg/CK (DFFRQX1)
+     2    0.003    0.051    0.326    0.326 ^ i_rstgen.i_rstgen_bypass.synch_regs_q_3__reg/Q (DFFRQX1)
+  7874   24.642  112.836   77.950   78.275 ^ i_rstgen.i_rstgen_bypass.i_tc_clk_mux2_rst_no/i_mux/Y (MUX2X2)
+                 112.836    0.000   78.275 ^ i_croc/gen_no_dma.i_obi_err_sbr_idma_cfg.i_id_fifo.usage_o_reg/RB (DFFRQX1)
+                                    78.275   data arrival time
+
+                   0.200   10.000   10.000   clock clk_sys (rise edge)
+                            0.000   10.000   clock network delay (ideal)
+                           -0.100    9.900   clock uncertainty
+                            0.000    9.900   clock reconvergence pessimism
+                                     9.900 ^ i_croc/gen_no_dma.i_obi_err_sbr_idma_cfg.i_id_fifo.usage_o_reg/CK (DFFRQX1)
+                          -62.339  -52.439   library recovery time
+                                   -52.439   data required time
+---------------------------------------------------------------------------------
+                                   -52.439   data required time
+                                   -78.275   data arrival time
+---------------------------------------------------------------------------------
+                                  -130.714   slack (VIOLATED)
+
+
+Startpoint: testmode_i (input port)
+Endpoint: i_rstgen.i_rstgen_bypass.i_tc_clk_mux2_init_no/i_mux/Y
+          (internal path endpoint)
+Path Group: path delay
+Path Type: max
+
+Fanout      Cap     Slew    Delay     Time   Description
+---------------------------------------------------------------------------------
+                            2.500    2.500 v input external delay
+     4    0.013    0.058    0.039    2.539 v testmode_i (in)
+     0    0.000    0.034    0.139    2.679 v i_rstgen.i_rstgen_bypass.i_tc_clk_mux2_init_no/i_mux/Y (MUX2X2)
+                                     2.679   data arrival time
+
+                           10.000   10.000   max_delay
+                            0.000   10.000   output external delay
+                                    10.000   data required time
+---------------------------------------------------------------------------------
+                                    10.000   data required time
+                                    -2.679   data arrival time
+---------------------------------------------------------------------------------
+                                     7.321   slack (MET)
+
+
+Startpoint: i_croc/i_dmi_jtag/td_o_reg
+            (rising edge-triggered flip-flop clocked by clk_jtg')
+Endpoint: jtag_tdo_o (output port clocked by clk_jtg)
+Path Group: clk_jtg
+Path Type: max
+
+Fanout      Cap     Slew    Delay     Time   Description
+---------------------------------------------------------------------------------
+                   0.200   12.500   12.500   clock clk_jtg' (rise edge)
+                            0.000   12.500   clock network delay (ideal)
+                   0.200    0.000   12.500 ^ i_croc/i_dmi_jtag/td_o_reg/CK (DFFRQX1)
+     1    0.015    0.152    0.407   12.907 ^ i_croc/i_dmi_jtag/td_o_reg/Q (DFFRQX1)
+                   0.152    0.000   12.907 ^ jtag_tdo_o (out)
+                                    12.907   data arrival time
+
+                   0.200   25.000   25.000   clock clk_jtg (rise edge)
+                            0.000   25.000   clock network delay (ideal)
+                           -0.100   24.900   clock uncertainty
+                            0.000   24.900   clock reconvergence pessimism
+                           -5.000   19.900   output external delay
+                                    19.900   data required time
+---------------------------------------------------------------------------------
+                                    19.900   data required time
+                                   -12.907   data arrival time
+---------------------------------------------------------------------------------
+                                     6.993   slack (MET)
+
+
+Startpoint: i_croc/i_dmi_jtag/i_dmi_jtag_tap.tap_state_q_1__reg
+            (rising edge-triggered flip-flop clocked by clk_jtg)
+Endpoint: i_croc/i_dmi_jtag/td_o_reg
+          (rising edge-triggered flip-flop clocked by clk_jtg')
+Path Group: clk_jtg
+Path Type: max
+
+Fanout      Cap     Slew    Delay     Time   Description
+---------------------------------------------------------------------------------
+                   0.200    0.000    0.000   clock clk_jtg (rise edge)
+                            0.000    0.000   clock network delay (ideal)
+                   0.200    0.000    0.000 ^ i_croc/i_dmi_jtag/i_dmi_jtag_tap.tap_state_q_1__reg/CK (DFFRQX1)
+     1    0.002    0.045    0.320    0.320 ^ i_croc/i_dmi_jtag/i_dmi_jtag_tap.tap_state_q_1__reg/Q (DFFRQX1)
+    10    0.018    0.047    0.105    0.426 ^ i_croc/i_dmi_jtag/_0705_/Y (BUFX6)
+     5    0.010    0.207    0.201    0.627 ^ i_croc/i_dmi_jtag/_0759_/Y (NOR2BX1)
+     5    0.008    0.211    0.232    0.859 v i_croc/i_dmi_jtag/_0760_/Y (NAND3X1)
+     1    0.002    0.096    0.129    0.988 ^ i_croc/i_dmi_jtag/_0832_/Y (OAI21X1)
+                   0.096    0.000    0.988 ^ i_croc/i_dmi_jtag/td_o_reg/D (DFFRQX1)
+                                     0.988   data arrival time
+
+                   0.200   12.500   12.500   clock clk_jtg' (rise edge)
+                            0.000   12.500   clock network delay (ideal)
+                           -0.100   12.400   clock uncertainty
+                            0.000   12.400   clock reconvergence pessimism
+                                    12.400 ^ i_croc/i_dmi_jtag/td_o_reg/CK (DFFRQX1)
+                           -0.098   12.302   library setup time
+                                    12.302   data required time
+---------------------------------------------------------------------------------
+                                    12.302   data required time
+                                    -0.988   data arrival time
+---------------------------------------------------------------------------------
+                                    11.314   slack (MET)
+
+
+Startpoint: i_croc/i_dmi_jtag/i_dmi_jtag_tap.tap_state_q_1__reg
+            (rising edge-triggered flip-flop clocked by clk_jtg)
+Endpoint: i_croc/i_dmi_jtag/tdo_oe_o_reg
+          (rising edge-triggered flip-flop clocked by clk_jtg')
+Path Group: clk_jtg
+Path Type: max
+
+Fanout      Cap     Slew    Delay     Time   Description
+---------------------------------------------------------------------------------
+                   0.200    0.000    0.000   clock clk_jtg (rise edge)
+                            0.000    0.000   clock network delay (ideal)
+                   0.200    0.000    0.000 ^ i_croc/i_dmi_jtag/i_dmi_jtag_tap.tap_state_q_1__reg/CK (DFFRQX1)
+     1    0.002    0.045    0.320    0.320 ^ i_croc/i_dmi_jtag/i_dmi_jtag_tap.tap_state_q_1__reg/Q (DFFRQX1)
+    10    0.018    0.047    0.105    0.426 ^ i_croc/i_dmi_jtag/_0705_/Y (BUFX6)
+     5    0.010    0.207    0.201    0.627 ^ i_croc/i_dmi_jtag/_0759_/Y (NOR2BX1)
+     5    0.008    0.211    0.232    0.859 v i_croc/i_dmi_jtag/_0760_/Y (NAND3X1)
+     1    0.002    0.065    0.092    0.951 ^ i_croc/i_dmi_jtag/_0761_/Y (NAND2BX1)
+                   0.065    0.000    0.951 ^ i_croc/i_dmi_jtag/tdo_oe_o_reg/D (DFFRQX1)
+                                     0.951   data arrival time
+
+                   0.200   12.500   12.500   clock clk_jtg' (rise edge)
+                            0.000   12.500   clock network delay (ideal)
+                           -0.100   12.400   clock uncertainty
+                            0.000   12.400   clock reconvergence pessimism
+                                    12.400 ^ i_croc/i_dmi_jtag/tdo_oe_o_reg/CK (DFFRQX1)
+                           -0.092   12.308   library setup time
+                                    12.308   data required time
+---------------------------------------------------------------------------------
+                                    12.308   data required time
+                                    -0.951   data arrival time
+---------------------------------------------------------------------------------
+                                    11.357   slack (MET)
+
+
+Startpoint: jtag_tms_i (input port clocked by clk_jtg)
+Endpoint: i_croc/i_dmi_jtag/i_dmi_jtag_tap.tap_state_q_2__reg
+          (rising edge-triggered flip-flop clocked by clk_jtg)
+Path Group: clk_jtg
+Path Type: max
+
+Fanout      Cap     Slew    Delay     Time   Description
+---------------------------------------------------------------------------------
+                   0.200    0.000    0.000   clock clk_jtg (rise edge)
+                            0.000    0.000   clock network delay (ideal)
+                            7.500    7.500 v input external delay
+     1    0.002    0.021    0.006    7.506 v jtag_tms_i (in)
+     8    0.016    0.069    0.110    7.616 v i_croc/i_dmi_jtag/_0837_/Y (BUFX2)
+     2    0.003    0.061    0.062    7.678 ^ i_croc/i_dmi_jtag/_0838_/Y (NAND2X1)
+     1    0.002    0.029    0.051    7.729 v i_croc/i_dmi_jtag/_0839_/Y (NOR2BX1)
+     1    0.002    0.136    0.171    7.900 ^ i_croc/i_dmi_jtag/_0842_/Y (AOI221X1)
+                   0.136    0.000    7.900 ^ i_croc/i_dmi_jtag/i_dmi_jtag_tap.tap_state_q_2__reg/D (DFFRQX1)
+                                     7.900   data arrival time
+
+                   0.200   25.000   25.000   clock clk_jtg (rise edge)
+                            0.000   25.000   clock network delay (ideal)
+                           -0.100   24.900   clock uncertainty
+                            0.000   24.900   clock reconvergence pessimism
+                                    24.900 ^ i_croc/i_dmi_jtag/i_dmi_jtag_tap.tap_state_q_2__reg/CK (DFFRQX1)
+                           -0.107   24.793   library setup time
+                                    24.793   data required time
+---------------------------------------------------------------------------------
+                                    24.793   data required time
+                                    -7.900   data arrival time
+---------------------------------------------------------------------------------
+                                    16.893   slack (MET)
+
+
+Startpoint: jtag_tms_i (input port clocked by clk_jtg)
+Endpoint: i_croc/i_dmi_jtag/i_dmi_jtag_tap.tap_state_q_1__reg
+          (rising edge-triggered flip-flop clocked by clk_jtg)
+Path Group: clk_jtg
+Path Type: max
+
+Fanout      Cap     Slew    Delay     Time   Description
+---------------------------------------------------------------------------------
+                   0.200    0.000    0.000   clock clk_jtg (rise edge)
+                            0.000    0.000   clock network delay (ideal)
+                            7.500    7.500 ^ input external delay
+     1    0.002    0.022    0.006    7.506 ^ jtag_tms_i (in)
+     8    0.016    0.084    0.111    7.617 ^ i_croc/i_dmi_jtag/_0837_/Y (BUFX2)
+     1    0.002    0.044    0.196    7.813 ^ i_croc/i_dmi_jtag/_0904_/Y (OA211X2)
+     1    0.002    0.033    0.091    7.904 ^ i_croc/i_dmi_jtag/_0906_/Y (AO211X2)
+                   0.033    0.000    7.904 ^ i_croc/i_dmi_jtag/i_dmi_jtag_tap.tap_state_q_1__reg/D (DFFRQX1)
+                                     7.904   data arrival time
+
+                   0.200   25.000   25.000   clock clk_jtg (rise edge)
+                            0.000   25.000   clock network delay (ideal)
+                           -0.100   24.900   clock uncertainty
+                            0.000   24.900   clock reconvergence pessimism
+                                    24.900 ^ i_croc/i_dmi_jtag/i_dmi_jtag_tap.tap_state_q_1__reg/CK (DFFRQX1)
+                           -0.085   24.815   library setup time
+                                    24.815   data required time
+---------------------------------------------------------------------------------
+                                    24.815   data required time
+                                    -7.904   data arrival time
+---------------------------------------------------------------------------------
+                                    16.912   slack (MET)
+
+
+Startpoint: jtag_tms_i (input port clocked by clk_jtg)
+Endpoint: i_croc/i_dmi_jtag/i_dmi_jtag_tap.tap_state_q_0__reg
+          (rising edge-triggered flip-flop clocked by clk_jtg)
+Path Group: clk_jtg
+Path Type: max
+
+Fanout      Cap     Slew    Delay     Time   Description
+---------------------------------------------------------------------------------
+                   0.200    0.000    0.000   clock clk_jtg (rise edge)
+                            0.000    0.000   clock network delay (ideal)
+                            7.500    7.500 v input external delay
+     1    0.002    0.021    0.006    7.506 v jtag_tms_i (in)
+     8    0.016    0.069    0.110    7.616 v i_croc/i_dmi_jtag/_0837_/Y (BUFX2)
+     2    0.003    0.061    0.062    7.678 ^ i_croc/i_dmi_jtag/_0838_/Y (NAND2X1)
+     1    0.002    0.053    0.072    7.750 v i_croc/i_dmi_jtag/_0897_/Y (OAI21X1)
+     1    0.002    0.137    0.116    7.866 ^ i_croc/i_dmi_jtag/_0900_/Y (AOI221X1)
+                   0.137    0.000    7.866 ^ i_croc/i_dmi_jtag/i_dmi_jtag_tap.tap_state_q_0__reg/D (DFFRQX1)
+                                     7.866   data arrival time
+
+                   0.200   25.000   25.000   clock clk_jtg (rise edge)
+                            0.000   25.000   clock network delay (ideal)
+                           -0.100   24.900   clock uncertainty
+                            0.000   24.900   clock reconvergence pessimism
+                                    24.900 ^ i_croc/i_dmi_jtag/i_dmi_jtag_tap.tap_state_q_0__reg/CK (DFFRQX1)
+                           -0.107   24.793   library setup time
+                                    24.793   data required time
+---------------------------------------------------------------------------------
+                                    24.793   data required time
+                                    -7.866   data arrival time
+---------------------------------------------------------------------------------
+                                    16.927   slack (MET)
+
+
+Startpoint: jtag_tms_i (input port clocked by clk_jtg)
+Endpoint: i_croc/i_dmi_jtag/i_dmi_jtag_tap.tap_state_q_3__reg
+          (rising edge-triggered flip-flop clocked by clk_jtg)
+Path Group: clk_jtg
+Path Type: max
+
+Fanout      Cap     Slew    Delay     Time   Description
+---------------------------------------------------------------------------------
+                   0.200    0.000    0.000   clock clk_jtg (rise edge)
+                            0.000    0.000   clock network delay (ideal)
+                            7.500    7.500 v input external delay
+     1    0.002    0.021    0.006    7.506 v jtag_tms_i (in)
+     8    0.016    0.069    0.110    7.616 v i_croc/i_dmi_jtag/_0837_/Y (BUFX2)
+     1    0.002    0.061    0.115    7.731 v i_croc/i_dmi_jtag/_0909_/Y (MUXI2X1)
+     1    0.002    0.089    0.122    7.853 ^ i_croc/i_dmi_jtag/_0910_/Y (NOR3BX1)
+                   0.089    0.000    7.853 ^ i_croc/i_dmi_jtag/i_dmi_jtag_tap.tap_state_q_3__reg/D (DFFRQX1)
+                                     7.853   data arrival time
+
+                   0.200   25.000   25.000   clock clk_jtg (rise edge)
+                            0.000   25.000   clock network delay (ideal)
+                           -0.100   24.900   clock uncertainty
+                            0.000   24.900   clock reconvergence pessimism
+                                    24.900 ^ i_croc/i_dmi_jtag/i_dmi_jtag_tap.tap_state_q_3__reg/CK (DFFRQX1)
+                           -0.097   24.803   library setup time
+                                    24.803   data required time
+---------------------------------------------------------------------------------
+                                    24.803   data required time
+                                    -7.853   data arrival time
+---------------------------------------------------------------------------------
+                                    16.951   slack (MET)
+
+
+Startpoint: jtag_tdi_i (input port clocked by clk_jtg)
+Endpoint: i_croc/i_dmi_jtag/i_dmi_jtag_tap.jtag_ir_shift_q_4__reg
+          (rising edge-triggered flip-flop clocked by clk_jtg)
+Path Group: clk_jtg
+Path Type: max
+
+Fanout      Cap     Slew    Delay     Time   Description
+---------------------------------------------------------------------------------
+                   0.200    0.000    0.000   clock clk_jtg (rise edge)
+                            0.000    0.000   clock network delay (ideal)
+                            7.500    7.500 ^ input external delay
+     5    0.009    0.053    0.031    7.531 ^ jtag_tdi_i (in)
+     1    0.002    0.098    0.100    7.631 ^ i_croc/i_dmi_jtag/_0781_/Y (OAI2B2BX1)
+     1    0.002    0.041    0.156    7.787 ^ i_croc/i_dmi_jtag/_0785_/Y (AO22X2)
+                   0.041    0.000    7.787 ^ i_croc/i_dmi_jtag/i_dmi_jtag_tap.jtag_ir_shift_q_4__reg/D (DFFRQX1)
+                                     7.787   data arrival time
+
+                   0.200   25.000   25.000   clock clk_jtg (rise edge)
+                            0.000   25.000   clock network delay (ideal)
+                           -0.100   24.900   clock uncertainty
+                            0.000   24.900   clock reconvergence pessimism
+                                    24.900 ^ i_croc/i_dmi_jtag/i_dmi_jtag_tap.jtag_ir_shift_q_4__reg/CK (DFFRQX1)
+                           -0.086   24.814   library setup time
+                                    24.814   data required time
+---------------------------------------------------------------------------------
+                                    24.814   data required time
+                                    -7.787   data arrival time
+---------------------------------------------------------------------------------
+                                    17.026   slack (MET)
+
+
+Startpoint: jtag_tdi_i (input port clocked by clk_jtg)
+Endpoint: i_croc/i_dmi_jtag/dmi_40__reg
+          (rising edge-triggered flip-flop clocked by clk_jtg)
+Path Group: clk_jtg
+Path Type: max
+
+Fanout      Cap     Slew    Delay     Time   Description
+---------------------------------------------------------------------------------
+                   0.200    0.000    0.000   clock clk_jtg (rise edge)
+                            0.000    0.000   clock network delay (ideal)
+                            7.500    7.500 ^ input external delay
+     5    0.009    0.053    0.031    7.531 ^ jtag_tdi_i (in)
+     1    0.002    0.053    0.078    7.609 v i_croc/i_dmi_jtag/_1478_/Y (AOI21X1)
+     1    0.002    0.115    0.116    7.725 ^ i_croc/i_dmi_jtag/_1482_/Y (OAI221X1)
+                   0.115    0.000    7.725 ^ i_croc/i_dmi_jtag/dmi_40__reg/D (DFFRQX1)
+                                     7.725   data arrival time
+
+                   0.200   25.000   25.000   clock clk_jtg (rise edge)
+                            0.000   25.000   clock network delay (ideal)
+                           -0.100   24.900   clock uncertainty
+                            0.000   24.900   clock reconvergence pessimism
+                                    24.900 ^ i_croc/i_dmi_jtag/dmi_40__reg/CK (DFFRQX1)
+                           -0.102   24.798   library setup time
+                                    24.798   data required time
+---------------------------------------------------------------------------------
+                                    24.798   data required time
+                                    -7.725   data arrival time
+---------------------------------------------------------------------------------
+                                    17.072   slack (MET)
+
+
+Startpoint: jtag_tdi_i (input port clocked by clk_jtg)
+Endpoint: i_croc/i_dmi_jtag/i_dmi_jtag_tap.bypass_q_reg
+          (rising edge-triggered flip-flop clocked by clk_jtg)
+Path Group: clk_jtg
+Path Type: max
+
+Fanout      Cap     Slew    Delay     Time   Description
+---------------------------------------------------------------------------------
+                   0.200    0.000    0.000   clock clk_jtg (rise edge)
+                            0.000    0.000   clock network delay (ideal)
+                            7.500    7.500 ^ input external delay
+     5    0.009    0.053    0.031    7.531 ^ jtag_tdi_i (in)
+     1    0.002    0.044    0.059    7.590 v i_croc/i_dmi_jtag/_0833_/Y (NAND2X1)
+     1    0.002    0.106    0.098    7.688 ^ i_croc/i_dmi_jtag/_0836_/Y (OAOI211X1)
+                   0.106    0.000    7.688 ^ i_croc/i_dmi_jtag/i_dmi_jtag_tap.bypass_q_reg/D (DFFRQX1)
+                                     7.688   data arrival time
+
+                   0.200   25.000   25.000   clock clk_jtg (rise edge)
+                            0.000   25.000   clock network delay (ideal)
+                           -0.100   24.900   clock uncertainty
+                            0.000   24.900   clock reconvergence pessimism
+                                    24.900 ^ i_croc/i_dmi_jtag/i_dmi_jtag_tap.bypass_q_reg/CK (DFFRQX1)
+                           -0.100   24.800   library setup time
+                                    24.800   data required time
+---------------------------------------------------------------------------------
+                                    24.800   data required time
+                                    -7.688   data arrival time
+---------------------------------------------------------------------------------
+                                    17.112   slack (MET)
+
+
+Startpoint: testmode_i (input port)
+Endpoint: i_croc/all_periph_obi_rsp_316__reg
+          (rising edge-triggered flip-flop clocked by clk_sys)
+Path Group: clk_sys
+Path Type: max
+
+Fanout      Cap     Slew    Delay     Time   Description
+---------------------------------------------------------------------------------
+                            2.500    2.500 v input external delay
+     4    0.013    0.058    0.039    2.539 v testmode_i (in)
+  7874   24.642  112.836   77.975   80.514 ^ i_rstgen.i_rstgen_bypass.i_tc_clk_mux2_rst_no/i_mux/Y (MUX2X2)
+                 112.836    0.000   80.514 ^ i_croc/all_periph_obi_rsp_316__reg/RB (DFFRQX1)
+                                    80.514   data arrival time
+
+                           10.000   10.000   max_delay
+                           -0.100    9.900   clock uncertainty
+                            0.000    9.900   clock reconvergence pessimism
+                          -62.339  -52.439   library recovery time
+                                   -52.439   data required time
+---------------------------------------------------------------------------------
+                                   -52.439   data required time
+                                   -80.514   data arrival time
+---------------------------------------------------------------------------------
+                                  -132.953   slack (VIOLATED)
+
+
+Startpoint: testmode_i (input port)
+Endpoint: i_croc/all_periph_obi_rsp_43__reg
+          (rising edge-triggered flip-flop clocked by clk_sys)
+Path Group: clk_sys
+Path Type: max
+
+Fanout      Cap     Slew    Delay     Time   Description
+---------------------------------------------------------------------------------
+                            2.500    2.500 v input external delay
+     4    0.013    0.058    0.039    2.539 v testmode_i (in)
+  7874   24.642  112.836   77.975   80.514 ^ i_rstgen.i_rstgen_bypass.i_tc_clk_mux2_rst_no/i_mux/Y (MUX2X2)
+                 112.836    0.000   80.514 ^ i_croc/all_periph_obi_rsp_43__reg/RB (DFFRQX1)
+                                    80.514   data arrival time
+
+                           10.000   10.000   max_delay
+                           -0.100    9.900   clock uncertainty
+                            0.000    9.900   clock reconvergence pessimism
+                          -62.339  -52.439   library recovery time
+                                   -52.439   data required time
+---------------------------------------------------------------------------------
+                                   -52.439   data required time
+                                   -80.514   data arrival time
+---------------------------------------------------------------------------------
+                                  -132.953   slack (VIOLATED)
+
+
+Startpoint: testmode_i (input port)
+Endpoint: i_croc/all_periph_obi_rsp_4__reg
+          (rising edge-triggered flip-flop clocked by clk_sys)
+Path Group: clk_sys
+Path Type: max
+
+Fanout      Cap     Slew    Delay     Time   Description
+---------------------------------------------------------------------------------
+                            2.500    2.500 v input external delay
+     4    0.013    0.058    0.039    2.539 v testmode_i (in)
+  7874   24.642  112.836   77.975   80.514 ^ i_rstgen.i_rstgen_bypass.i_tc_clk_mux2_rst_no/i_mux/Y (MUX2X2)
+                 112.836    0.000   80.514 ^ i_croc/all_periph_obi_rsp_4__reg/RB (DFFRQX1)
+                                    80.514   data arrival time
+
+                           10.000   10.000   max_delay
+                           -0.100    9.900   clock uncertainty
+                            0.000    9.900   clock reconvergence pessimism
+                          -62.339  -52.439   library recovery time
+                                   -52.439   data required time
+---------------------------------------------------------------------------------
+                                   -52.439   data required time
+                                   -80.514   data arrival time
+---------------------------------------------------------------------------------
+                                  -132.953   slack (VIOLATED)
+
+
+Startpoint: testmode_i (input port)
+Endpoint: i_croc/all_sbr_obi_rsp_121__reg
+          (rising edge-triggered flip-flop clocked by clk_sys)
+Path Group: clk_sys
+Path Type: max
+
+Fanout      Cap     Slew    Delay     Time   Description
+---------------------------------------------------------------------------------
+                            2.500    2.500 v input external delay
+     4    0.013    0.058    0.039    2.539 v testmode_i (in)
+  7874   24.642  112.836   77.975   80.514 ^ i_rstgen.i_rstgen_bypass.i_tc_clk_mux2_rst_no/i_mux/Y (MUX2X2)
+                 112.836    0.000   80.514 ^ i_croc/all_sbr_obi_rsp_121__reg/RB (DFFRQX1)
+                                    80.514   data arrival time
+
+                           10.000   10.000   max_delay
+                           -0.100    9.900   clock uncertainty
+                            0.000    9.900   clock reconvergence pessimism
+                          -62.339  -52.439   library recovery time
+                                   -52.439   data required time
+---------------------------------------------------------------------------------
+                                   -52.439   data required time
+                                   -80.514   data arrival time
+---------------------------------------------------------------------------------
+                                  -132.953   slack (VIOLATED)
+
+
+Startpoint: testmode_i (input port)
+Endpoint: i_croc/all_sbr_obi_rsp_160__reg
+          (rising edge-triggered flip-flop clocked by clk_sys)
+Path Group: clk_sys
+Path Type: max
+
+Fanout      Cap     Slew    Delay     Time   Description
+---------------------------------------------------------------------------------
+                            2.500    2.500 v input external delay
+     4    0.013    0.058    0.039    2.539 v testmode_i (in)
+  7874   24.642  112.836   77.975   80.514 ^ i_rstgen.i_rstgen_bypass.i_tc_clk_mux2_rst_no/i_mux/Y (MUX2X2)
+                 112.836    0.000   80.514 ^ i_croc/all_sbr_obi_rsp_160__reg/RB (DFFRQX1)
+                                    80.514   data arrival time
+
+                           10.000   10.000   max_delay
+                           -0.100    9.900   clock uncertainty
+                            0.000    9.900   clock reconvergence pessimism
+                          -62.339  -52.439   library recovery time
+                                   -52.439   data required time
+---------------------------------------------------------------------------------
+                                   -52.439   data required time
+                                   -80.514   data arrival time
+---------------------------------------------------------------------------------
+                                  -132.953   slack (VIOLATED)
+
+
+Startpoint: testmode_i (input port)
+Endpoint: i_croc/all_sbr_obi_rsp_199__reg
+          (rising edge-triggered flip-flop clocked by clk_sys)
+Path Group: clk_sys
+Path Type: max
+
+Fanout      Cap     Slew    Delay     Time   Description
+---------------------------------------------------------------------------------
+                            2.500    2.500 v input external delay
+     4    0.013    0.058    0.039    2.539 v testmode_i (in)
+  7874   24.642  112.836   77.975   80.514 ^ i_rstgen.i_rstgen_bypass.i_tc_clk_mux2_rst_no/i_mux/Y (MUX2X2)
+                 112.836    0.000   80.514 ^ i_croc/all_sbr_obi_rsp_199__reg/RB (DFFRQX1)
+                                    80.514   data arrival time
+
+                           10.000   10.000   max_delay
+                           -0.100    9.900   clock uncertainty
+                            0.000    9.900   clock reconvergence pessimism
+                          -62.339  -52.439   library recovery time
+                                   -52.439   data required time
+---------------------------------------------------------------------------------
+                                   -52.439   data required time
+                                   -80.514   data arrival time
+---------------------------------------------------------------------------------
+                                  -132.953   slack (VIOLATED)
+
+
+Startpoint: testmode_i (input port)
+Endpoint: i_croc/all_sbr_obi_rsp_238__reg
+          (rising edge-triggered flip-flop clocked by clk_sys)
+Path Group: clk_sys
+Path Type: max
+
+Fanout      Cap     Slew    Delay     Time   Description
+---------------------------------------------------------------------------------
+                            2.500    2.500 v input external delay
+     4    0.013    0.058    0.039    2.539 v testmode_i (in)
+  7874   24.642  112.836   77.975   80.514 ^ i_rstgen.i_rstgen_bypass.i_tc_clk_mux2_rst_no/i_mux/Y (MUX2X2)
+                 112.836    0.000   80.514 ^ i_croc/all_sbr_obi_rsp_238__reg/RB (DFFRQX1)
+                                    80.514   data arrival time
+
+                           10.000   10.000   max_delay
+                           -0.100    9.900   clock uncertainty
+                            0.000    9.900   clock reconvergence pessimism
+                          -62.339  -52.439   library recovery time
+                                   -52.439   data required time
+---------------------------------------------------------------------------------
+                                   -52.439   data required time
+                                   -80.514   data arrival time
+---------------------------------------------------------------------------------
+                                  -132.953   slack (VIOLATED)
+
+
+Startpoint: testmode_i (input port)
+Endpoint: i_croc/all_sbr_obi_rsp_4__reg
+          (rising edge-triggered flip-flop clocked by clk_sys)
+Path Group: clk_sys
+Path Type: max
+
+Fanout      Cap     Slew    Delay     Time   Description
+---------------------------------------------------------------------------------
+                            2.500    2.500 v input external delay
+     4    0.013    0.058    0.039    2.539 v testmode_i (in)
+  7874   24.642  112.836   77.975   80.514 ^ i_rstgen.i_rstgen_bypass.i_tc_clk_mux2_rst_no/i_mux/Y (MUX2X2)
+                 112.836    0.000   80.514 ^ i_croc/all_sbr_obi_rsp_4__reg/RB (DFFRQX1)
+                                    80.514   data arrival time
+
+                           10.000   10.000   max_delay
+                           -0.100    9.900   clock uncertainty
+                            0.000    9.900   clock reconvergence pessimism
+                          -62.339  -52.439   library recovery time
+                                   -52.439   data required time
+---------------------------------------------------------------------------------
+                                   -52.439   data required time
+                                   -80.514   data arrival time
+---------------------------------------------------------------------------------
+                                  -132.953   slack (VIOLATED)
+
+
+Startpoint: testmode_i (input port)
+Endpoint: i_croc/gen_no_dma.i_obi_err_sbr_idma_cfg.i_id_fifo.status_cnt_q_1__reg
+          (rising edge-triggered flip-flop clocked by clk_sys)
+Path Group: clk_sys
+Path Type: max
+
+Fanout      Cap     Slew    Delay     Time   Description
+---------------------------------------------------------------------------------
+                            2.500    2.500 v input external delay
+     4    0.013    0.058    0.039    2.539 v testmode_i (in)
+  7874   24.642  112.836   77.975   80.514 ^ i_rstgen.i_rstgen_bypass.i_tc_clk_mux2_rst_no/i_mux/Y (MUX2X2)
+                 112.836    0.000   80.514 ^ i_croc/gen_no_dma.i_obi_err_sbr_idma_cfg.i_id_fifo.status_cnt_q_1__reg/RB (DFFRQX1)
+                                    80.514   data arrival time
+
+                           10.000   10.000   max_delay
+                           -0.100    9.900   clock uncertainty
+                            0.000    9.900   clock reconvergence pessimism
+                          -62.339  -52.439   library recovery time
+                                   -52.439   data required time
+---------------------------------------------------------------------------------
+                                   -52.439   data required time
+                                   -80.514   data arrival time
+---------------------------------------------------------------------------------
+                                  -132.953   slack (VIOLATED)
+
+
+Startpoint: testmode_i (input port)
+Endpoint: i_croc/gen_no_dma.i_obi_err_sbr_idma_cfg.i_id_fifo.usage_o_reg
+          (rising edge-triggered flip-flop clocked by clk_sys)
+Path Group: clk_sys
+Path Type: max
+
+Fanout      Cap     Slew    Delay     Time   Description
+---------------------------------------------------------------------------------
+                            2.500    2.500 v input external delay
+     4    0.013    0.058    0.039    2.539 v testmode_i (in)
+  7874   24.642  112.836   77.975   80.514 ^ i_rstgen.i_rstgen_bypass.i_tc_clk_mux2_rst_no/i_mux/Y (MUX2X2)
+                 112.836    0.000   80.514 ^ i_croc/gen_no_dma.i_obi_err_sbr_idma_cfg.i_id_fifo.usage_o_reg/RB (DFFRQX1)
+                                    80.514   data arrival time
+
+                           10.000   10.000   max_delay
+                           -0.100    9.900   clock uncertainty
+                            0.000    9.900   clock reconvergence pessimism
+                          -62.339  -52.439   library recovery time
+                                   -52.439   data required time
+---------------------------------------------------------------------------------
+                                   -52.439   data required time
+                                   -80.514   data arrival time
+---------------------------------------------------------------------------------
+                                  -132.953   slack (VIOLATED)
+
+

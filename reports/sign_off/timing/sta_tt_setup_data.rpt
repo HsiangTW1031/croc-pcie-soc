@@ -1,0 +1,663 @@
+Startpoint: i_croc/i_dmi_jtag/i_dmi_jtag_tap.tap_state_q_1__reg
+            (rising edge-triggered flip-flop clocked by clk_jtg)
+Endpoint: i_croc/i_dmi_jtag/td_o_reg
+          (rising edge-triggered flip-flop clocked by clk_jtg')
+Path Group: clk_jtg
+Path Type: max
+
+Fanout      Cap     Slew    Delay     Time   Description
+---------------------------------------------------------------------------------
+                   0.200    0.000    0.000   clock clk_jtg (rise edge)
+                            0.000    0.000   clock network delay (ideal)
+                   0.200    0.000    0.000 ^ i_croc/i_dmi_jtag/i_dmi_jtag_tap.tap_state_q_1__reg/CK (DFFRQX1)
+     1    0.002    0.045    0.320    0.320 ^ i_croc/i_dmi_jtag/i_dmi_jtag_tap.tap_state_q_1__reg/Q (DFFRQX1)
+    10    0.018    0.047    0.105    0.426 ^ i_croc/i_dmi_jtag/_0705_/Y (BUFX6)
+     5    0.010    0.207    0.201    0.627 ^ i_croc/i_dmi_jtag/_0759_/Y (NOR2BX1)
+     5    0.008    0.211    0.232    0.859 v i_croc/i_dmi_jtag/_0760_/Y (NAND3X1)
+     1    0.002    0.096    0.129    0.988 ^ i_croc/i_dmi_jtag/_0832_/Y (OAI21X1)
+                   0.096    0.000    0.988 ^ i_croc/i_dmi_jtag/td_o_reg/D (DFFRQX1)
+                                     0.988   data arrival time
+
+                   0.200   12.500   12.500   clock clk_jtg' (rise edge)
+                            0.000   12.500   clock network delay (ideal)
+                           -0.100   12.400   clock uncertainty
+                            0.000   12.400   clock reconvergence pessimism
+                                    12.400 ^ i_croc/i_dmi_jtag/td_o_reg/CK (DFFRQX1)
+                           -0.098   12.302   library setup time
+                                    12.302   data required time
+---------------------------------------------------------------------------------
+                                    12.302   data required time
+                                    -0.988   data arrival time
+---------------------------------------------------------------------------------
+                                    11.314   slack (MET)
+
+
+Startpoint: i_croc/i_dmi_jtag/i_dmi_jtag_tap.tap_state_q_1__reg
+            (rising edge-triggered flip-flop clocked by clk_jtg)
+Endpoint: i_croc/i_dmi_jtag/tdo_oe_o_reg
+          (rising edge-triggered flip-flop clocked by clk_jtg')
+Path Group: clk_jtg
+Path Type: max
+
+Fanout      Cap     Slew    Delay     Time   Description
+---------------------------------------------------------------------------------
+                   0.200    0.000    0.000   clock clk_jtg (rise edge)
+                            0.000    0.000   clock network delay (ideal)
+                   0.200    0.000    0.000 ^ i_croc/i_dmi_jtag/i_dmi_jtag_tap.tap_state_q_1__reg/CK (DFFRQX1)
+     1    0.002    0.045    0.320    0.320 ^ i_croc/i_dmi_jtag/i_dmi_jtag_tap.tap_state_q_1__reg/Q (DFFRQX1)
+    10    0.018    0.047    0.105    0.426 ^ i_croc/i_dmi_jtag/_0705_/Y (BUFX6)
+     5    0.010    0.207    0.201    0.627 ^ i_croc/i_dmi_jtag/_0759_/Y (NOR2BX1)
+     5    0.008    0.211    0.232    0.859 v i_croc/i_dmi_jtag/_0760_/Y (NAND3X1)
+     1    0.002    0.065    0.092    0.951 ^ i_croc/i_dmi_jtag/_0761_/Y (NAND2BX1)
+                   0.065    0.000    0.951 ^ i_croc/i_dmi_jtag/tdo_oe_o_reg/D (DFFRQX1)
+                                     0.951   data arrival time
+
+                   0.200   12.500   12.500   clock clk_jtg' (rise edge)
+                            0.000   12.500   clock network delay (ideal)
+                           -0.100   12.400   clock uncertainty
+                            0.000   12.400   clock reconvergence pessimism
+                                    12.400 ^ i_croc/i_dmi_jtag/tdo_oe_o_reg/CK (DFFRQX1)
+                           -0.092   12.308   library setup time
+                                    12.308   data required time
+---------------------------------------------------------------------------------
+                                    12.308   data required time
+                                    -0.951   data arrival time
+---------------------------------------------------------------------------------
+                                    11.357   slack (MET)
+
+
+Startpoint: jtag_tms_i (input port clocked by clk_jtg)
+Endpoint: i_croc/i_dmi_jtag/i_dmi_jtag_tap.tap_state_q_2__reg
+          (rising edge-triggered flip-flop clocked by clk_jtg)
+Path Group: clk_jtg
+Path Type: max
+
+Fanout      Cap     Slew    Delay     Time   Description
+---------------------------------------------------------------------------------
+                   0.200    0.000    0.000   clock clk_jtg (rise edge)
+                            0.000    0.000   clock network delay (ideal)
+                            7.500    7.500 v input external delay
+     1    0.002    0.021    0.006    7.506 v jtag_tms_i (in)
+     8    0.016    0.069    0.110    7.616 v i_croc/i_dmi_jtag/_0837_/Y (BUFX2)
+     2    0.003    0.061    0.062    7.678 ^ i_croc/i_dmi_jtag/_0838_/Y (NAND2X1)
+     1    0.002    0.029    0.051    7.729 v i_croc/i_dmi_jtag/_0839_/Y (NOR2BX1)
+     1    0.002    0.136    0.171    7.900 ^ i_croc/i_dmi_jtag/_0842_/Y (AOI221X1)
+                   0.136    0.000    7.900 ^ i_croc/i_dmi_jtag/i_dmi_jtag_tap.tap_state_q_2__reg/D (DFFRQX1)
+                                     7.900   data arrival time
+
+                   0.200   25.000   25.000   clock clk_jtg (rise edge)
+                            0.000   25.000   clock network delay (ideal)
+                           -0.100   24.900   clock uncertainty
+                            0.000   24.900   clock reconvergence pessimism
+                                    24.900 ^ i_croc/i_dmi_jtag/i_dmi_jtag_tap.tap_state_q_2__reg/CK (DFFRQX1)
+                           -0.107   24.793   library setup time
+                                    24.793   data required time
+---------------------------------------------------------------------------------
+                                    24.793   data required time
+                                    -7.900   data arrival time
+---------------------------------------------------------------------------------
+                                    16.893   slack (MET)
+
+
+Startpoint: jtag_tms_i (input port clocked by clk_jtg)
+Endpoint: i_croc/i_dmi_jtag/i_dmi_jtag_tap.tap_state_q_1__reg
+          (rising edge-triggered flip-flop clocked by clk_jtg)
+Path Group: clk_jtg
+Path Type: max
+
+Fanout      Cap     Slew    Delay     Time   Description
+---------------------------------------------------------------------------------
+                   0.200    0.000    0.000   clock clk_jtg (rise edge)
+                            0.000    0.000   clock network delay (ideal)
+                            7.500    7.500 ^ input external delay
+     1    0.002    0.022    0.006    7.506 ^ jtag_tms_i (in)
+     8    0.016    0.084    0.111    7.617 ^ i_croc/i_dmi_jtag/_0837_/Y (BUFX2)
+     1    0.002    0.044    0.196    7.813 ^ i_croc/i_dmi_jtag/_0904_/Y (OA211X2)
+     1    0.002    0.033    0.091    7.904 ^ i_croc/i_dmi_jtag/_0906_/Y (AO211X2)
+                   0.033    0.000    7.904 ^ i_croc/i_dmi_jtag/i_dmi_jtag_tap.tap_state_q_1__reg/D (DFFRQX1)
+                                     7.904   data arrival time
+
+                   0.200   25.000   25.000   clock clk_jtg (rise edge)
+                            0.000   25.000   clock network delay (ideal)
+                           -0.100   24.900   clock uncertainty
+                            0.000   24.900   clock reconvergence pessimism
+                                    24.900 ^ i_croc/i_dmi_jtag/i_dmi_jtag_tap.tap_state_q_1__reg/CK (DFFRQX1)
+                           -0.085   24.815   library setup time
+                                    24.815   data required time
+---------------------------------------------------------------------------------
+                                    24.815   data required time
+                                    -7.904   data arrival time
+---------------------------------------------------------------------------------
+                                    16.912   slack (MET)
+
+
+Startpoint: jtag_tms_i (input port clocked by clk_jtg)
+Endpoint: i_croc/i_dmi_jtag/i_dmi_jtag_tap.tap_state_q_0__reg
+          (rising edge-triggered flip-flop clocked by clk_jtg)
+Path Group: clk_jtg
+Path Type: max
+
+Fanout      Cap     Slew    Delay     Time   Description
+---------------------------------------------------------------------------------
+                   0.200    0.000    0.000   clock clk_jtg (rise edge)
+                            0.000    0.000   clock network delay (ideal)
+                            7.500    7.500 v input external delay
+     1    0.002    0.021    0.006    7.506 v jtag_tms_i (in)
+     8    0.016    0.069    0.110    7.616 v i_croc/i_dmi_jtag/_0837_/Y (BUFX2)
+     2    0.003    0.061    0.062    7.678 ^ i_croc/i_dmi_jtag/_0838_/Y (NAND2X1)
+     1    0.002    0.053    0.072    7.750 v i_croc/i_dmi_jtag/_0897_/Y (OAI21X1)
+     1    0.002    0.137    0.116    7.866 ^ i_croc/i_dmi_jtag/_0900_/Y (AOI221X1)
+                   0.137    0.000    7.866 ^ i_croc/i_dmi_jtag/i_dmi_jtag_tap.tap_state_q_0__reg/D (DFFRQX1)
+                                     7.866   data arrival time
+
+                   0.200   25.000   25.000   clock clk_jtg (rise edge)
+                            0.000   25.000   clock network delay (ideal)
+                           -0.100   24.900   clock uncertainty
+                            0.000   24.900   clock reconvergence pessimism
+                                    24.900 ^ i_croc/i_dmi_jtag/i_dmi_jtag_tap.tap_state_q_0__reg/CK (DFFRQX1)
+                           -0.107   24.793   library setup time
+                                    24.793   data required time
+---------------------------------------------------------------------------------
+                                    24.793   data required time
+                                    -7.866   data arrival time
+---------------------------------------------------------------------------------
+                                    16.927   slack (MET)
+
+
+Startpoint: i_croc/i_core_wrap/i_core.id_stage_i.controller_i.instr_i_15__reg
+            (rising edge-triggered flip-flop clocked by clk_sys)
+Endpoint: i_user/i_axi4_to_obi/addr_q_19__reg
+          (rising edge-triggered flip-flop clocked by clk_sys)
+Path Group: clk_sys
+Path Type: max
+
+Fanout      Cap     Slew    Delay     Time   Description
+---------------------------------------------------------------------------------
+                   0.200    0.000    0.000   clock clk_sys (rise edge)
+                            0.000    0.000   clock network delay (ideal)
+                   0.200    0.000    0.000 ^ i_croc/i_core_wrap/i_core.id_stage_i.controller_i.instr_i_15__reg/CK (DFFRQX1)
+     6    0.015    0.149    0.405    0.405 ^ i_croc/i_core_wrap/i_core.id_stage_i.controller_i.instr_i_15__reg/Q (DFFRQX1)
+     7    0.060    0.055    0.151    0.557 ^ i_croc/i_core_wrap/i_core.register_file_i/_2910_/Y (BUFX16)
+    10    0.058    0.037    0.095    0.651 ^ i_croc/i_core_wrap/i_core.register_file_i/_2911_/Y (BUFX24)
+    10    0.022    0.055    0.108    0.760 ^ i_croc/i_core_wrap/i_core.register_file_i/_2912_/Y (BUFX6)
+    10    0.016    0.069    0.120    0.880 ^ i_croc/i_core_wrap/i_core.register_file_i/_3468_/Y (BUFX3)
+     1    0.002    0.042    0.070    0.950 v i_croc/i_core_wrap/i_core.register_file_i/_3527_/Y (NAND2X1)
+     1    0.002    0.054    0.240    1.190 v i_croc/i_core_wrap/i_core.register_file_i/_3532_/Y (MUX4X3)
+     1    0.002    0.087    0.097    1.287 ^ i_croc/i_core_wrap/i_core.register_file_i/_3550_/Y (OAI211X1)
+     1    0.002    0.057    0.148    1.435 ^ i_croc/i_core_wrap/_4801_/Y (AND3BX1)
+     1    0.002    0.032    0.113    1.548 ^ i_croc/i_core_wrap/_4802_/Y (OA21X2)
+     4    0.006    0.138    0.120    1.668 v i_croc/i_core_wrap/_4805_/Y (OAOI211X1)
+     9    0.016    0.166    0.174    1.842 ^ i_croc/i_core_wrap/_4878_/Y (INVX1)
+     7    0.011    0.191    0.214    2.056 v i_croc/i_core_wrap/_4879_/Y (OAI21X1)
+     1    0.003    0.192    0.210    2.266 ^ i_croc/i_core_wrap/_4882_/Y (AOI221X1)
+     1    0.002    0.072    0.109    2.375 v i_croc/i_core_wrap/_4885_/Y (AOI211X2)
+     7    0.011    0.067    0.203    2.578 v i_croc/i_core_wrap/_4886_/Y (AO21X2)
+     4    0.010    0.078    0.219    2.796 v i_croc/i_core_wrap/_4921_/Y (AO211X2)
+     5    0.012    0.230    0.160    2.956 ^ i_croc/i_core_wrap/_4936_/Y (OAOI211X2)
+     2    0.005    0.121    0.159    3.115 v i_croc/i_core_wrap/_4990_/Y (OAOI211X1)
+    10    0.023    0.077    0.162    3.276 v i_croc/i_core_wrap/_4991_/Y (BUFX3)
+     1    0.003    0.085    0.129    3.406 v i_croc/i_core_wrap/_5043_/Y (MUXI2X1)
+     6    0.010    0.163    0.186    3.592 v i_croc/i_core_wrap/_5047_/Y (XOR2X1)
+     1    0.002    0.136    0.197    3.790 ^ i_croc/i_core_wrap/_5529_/Y (AOI221X1)
+     2    0.003    0.069    0.091    3.880 v i_croc/i_core_wrap/_5530_/Y (AOI2B1X1)
+     2    0.003    0.037    0.099    3.979 v i_croc/i_core_wrap/_6082_/Y (AND2X1)
+     3    0.006    0.051    0.173    4.151 v i_croc/i_core_wrap/_6083_/Y (AO21X2)
+     3    0.005    0.063    0.147    4.298 v i_croc/i_core_wrap/_6153_/Y (MUX2X1)
+     7    0.013    0.261    0.231    4.529 ^ i_croc/_3979_/Y (NOR2X1)
+     1    0.002    0.069    0.106    4.635 v i_croc/_3985_/Y (NOR2X1)
+     1    0.002    0.035    0.150    4.785 v i_croc/_3986_/Y (AO31X2)
+     9    0.015    0.056    0.113    4.898 v i_croc/_3987_/Y (BUFX3)
+     1    0.002    0.053    0.109    5.007 v i_croc/_4003_/Y (XNOR2X1)
+     1    0.002    0.092    0.097    5.104 ^ i_croc/_4037_/Y (OAI211X1)
+     5    0.010    0.158    0.168    5.272 v i_croc/_4038_/Y (NAND2BX1)
+     4    0.010    0.062    0.190    5.463 v i_croc/_5071_/Y (OR2X2)
+     5    0.009    0.326    0.278    5.740 ^ i_croc/_5336_/Y (OAI31X1)
+     2    0.003    0.088    0.125    5.865 v i_croc/_5337_/Y (INVX1)
+     4    0.006    0.088    0.094    5.959 ^ i_croc/_5338_/Y (NAND2X1)
+     4    0.008    0.150    0.155    6.114 v i_croc/_5343_/Y (AOI21X1)
+     6    0.010    0.074    0.092    6.207 ^ i_croc/_5344_/Y (INVX2)
+    10    0.025    0.101    0.151    6.358 ^ i_croc/_5345_/Y (BUFX3)
+     4    0.007    0.182    0.202    6.560 ^ i_croc/_6003_/Y (MUXI2X1)
+     6    0.015    0.364    0.355    6.915 ^ i_user/_140_/Y (NOR4BX2)
+     1    0.003    0.138    0.227    7.142 ^ i_user/_149_/Y (NOR3BX1)
+     8    0.013    0.175    0.189    7.331 v i_user/_150_/Y (AOAI211X2)
+    10    0.016    0.060    0.164    7.495 v i_user/_321_/Y (BUFX3)
+     1    0.002    0.056    0.080    7.575 ^ i_user/_324_/Y (NOR2BX1)
+     9    0.017    0.073    0.124    7.699 ^ i_user/i_obi_to_axi4/_234_/Y (BUFX3)
+     3    0.006    0.091    0.157    7.856 ^ i_user/i_obi_to_axi4/_235_/Y (XNOR2X2)
+     1    0.002    0.062    0.084    7.940 v i_user/i_obi_to_axi4/_420_/Y (AOI21X1)
+     1    0.002    0.148    0.128    8.067 ^ i_user/i_obi_to_axi4/_421_/Y (NOR4X1)
+     2    0.005    0.066    0.166    8.233 ^ i_user/_172_/Y (MUX2X1)
+     1    0.002    0.056    0.077    8.310 v i_user/_349_/Y (MUXI2X1)
+     2    0.003    0.141    0.128    8.438 ^ i_user/_350_/Y (NOR3X1)
+     6    0.010    0.160    0.176    8.614 v i_croc/_5619_/Y (NAND2X1)
+     2    0.003    0.103    0.120    8.734 ^ i_croc/_6912_/Y (AND3BX1)
+     1    0.002    0.038    0.127    8.861 ^ i_croc/_6913_/Y (MUX2X1)
+     1    0.002    0.065    0.061    8.922 v i_croc/_6919_/Y (OAOI211X1)
+     2    0.003    0.086    0.092    9.014 ^ i_croc/_6926_/Y (AND3BX1)
+     3    0.005    0.053    0.072    9.086 v i_user/i_axi4_to_obi/_2174_/Y (INVX1)
+     1    0.002    0.071    0.081    9.167 ^ i_user/i_axi4_to_obi/_2175_/Y (OAI21X1)
+     3    0.005    0.193    0.211    9.378 v i_user/i_axi4_to_obi/_2177_/Y (NAND4BBX1)
+     1    0.002    0.038    0.192    9.569 v i_user/i_axi4_to_obi/_2417_/Y (AO21X2)
+    10    0.016    0.058    0.115    9.685 v i_user/i_axi4_to_obi/_2418_/Y (BUFX3)
+     4    0.006    0.077    0.084    9.769 ^ i_user/i_axi4_to_obi/_3615_/Y (NAND2X1)
+     6    0.010    0.172    0.171    9.940 v i_user/i_axi4_to_obi/_3692_/Y (OAI31X1)
+     1    0.002    0.113    0.167   10.107 ^ i_user/i_axi4_to_obi/_3693_/Y (OAOI211X1)
+     1    0.002    0.109    0.156   10.262 v i_user/i_axi4_to_obi/_3694_/Y (OAI221X1)
+     2    0.003    0.148    0.182   10.444 ^ i_user/i_axi4_to_obi/_3695_/Y (OAOI211X1)
+     1    0.002    0.067    0.097   10.541 v i_user/i_axi4_to_obi/_3699_/Y (OAI21X1)
+     1    0.002    0.036    0.144   10.685 v i_user/i_axi4_to_obi/_3700_/Y (AO22X1)
+                   0.036    0.000   10.685 v i_user/i_axi4_to_obi/addr_q_19__reg/D (DFFRQX1)
+                                    10.685   data arrival time
+
+                   0.200   10.000   10.000   clock clk_sys (rise edge)
+                            0.000   10.000   clock network delay (ideal)
+                           -0.100    9.900   clock uncertainty
+                            0.000    9.900   clock reconvergence pessimism
+                                     9.900 ^ i_user/i_axi4_to_obi/addr_q_19__reg/CK (DFFRQX1)
+                           -0.023    9.877   library setup time
+                                     9.877   data required time
+---------------------------------------------------------------------------------
+                                     9.877   data required time
+                                   -10.685   data arrival time
+---------------------------------------------------------------------------------
+                                    -0.808   slack (VIOLATED)
+
+
+Startpoint: i_croc/i_core_wrap/i_core.id_stage_i.controller_i.instr_i_15__reg
+            (rising edge-triggered flip-flop clocked by clk_sys)
+Endpoint: i_user/i_axi4_to_obi/addr_q_21__reg
+          (rising edge-triggered flip-flop clocked by clk_sys)
+Path Group: clk_sys
+Path Type: max
+
+Fanout      Cap     Slew    Delay     Time   Description
+---------------------------------------------------------------------------------
+                   0.200    0.000    0.000   clock clk_sys (rise edge)
+                            0.000    0.000   clock network delay (ideal)
+                   0.200    0.000    0.000 ^ i_croc/i_core_wrap/i_core.id_stage_i.controller_i.instr_i_15__reg/CK (DFFRQX1)
+     6    0.015    0.149    0.405    0.405 ^ i_croc/i_core_wrap/i_core.id_stage_i.controller_i.instr_i_15__reg/Q (DFFRQX1)
+     7    0.060    0.055    0.151    0.557 ^ i_croc/i_core_wrap/i_core.register_file_i/_2910_/Y (BUFX16)
+    10    0.058    0.037    0.095    0.651 ^ i_croc/i_core_wrap/i_core.register_file_i/_2911_/Y (BUFX24)
+    10    0.022    0.055    0.108    0.760 ^ i_croc/i_core_wrap/i_core.register_file_i/_2912_/Y (BUFX6)
+    10    0.016    0.069    0.120    0.880 ^ i_croc/i_core_wrap/i_core.register_file_i/_3468_/Y (BUFX3)
+     1    0.002    0.042    0.070    0.950 v i_croc/i_core_wrap/i_core.register_file_i/_3527_/Y (NAND2X1)
+     1    0.002    0.054    0.240    1.190 v i_croc/i_core_wrap/i_core.register_file_i/_3532_/Y (MUX4X3)
+     1    0.002    0.087    0.097    1.287 ^ i_croc/i_core_wrap/i_core.register_file_i/_3550_/Y (OAI211X1)
+     1    0.002    0.057    0.148    1.435 ^ i_croc/i_core_wrap/_4801_/Y (AND3BX1)
+     1    0.002    0.032    0.113    1.548 ^ i_croc/i_core_wrap/_4802_/Y (OA21X2)
+     4    0.006    0.138    0.120    1.668 v i_croc/i_core_wrap/_4805_/Y (OAOI211X1)
+     9    0.016    0.166    0.174    1.842 ^ i_croc/i_core_wrap/_4878_/Y (INVX1)
+     7    0.011    0.191    0.214    2.056 v i_croc/i_core_wrap/_4879_/Y (OAI21X1)
+     1    0.003    0.192    0.210    2.266 ^ i_croc/i_core_wrap/_4882_/Y (AOI221X1)
+     1    0.002    0.072    0.109    2.375 v i_croc/i_core_wrap/_4885_/Y (AOI211X2)
+     7    0.011    0.067    0.203    2.578 v i_croc/i_core_wrap/_4886_/Y (AO21X2)
+     4    0.010    0.078    0.219    2.796 v i_croc/i_core_wrap/_4921_/Y (AO211X2)
+     5    0.012    0.230    0.160    2.956 ^ i_croc/i_core_wrap/_4936_/Y (OAOI211X2)
+     2    0.005    0.121    0.159    3.115 v i_croc/i_core_wrap/_4990_/Y (OAOI211X1)
+    10    0.023    0.077    0.162    3.276 v i_croc/i_core_wrap/_4991_/Y (BUFX3)
+     1    0.003    0.085    0.129    3.406 v i_croc/i_core_wrap/_5043_/Y (MUXI2X1)
+     6    0.010    0.163    0.186    3.592 v i_croc/i_core_wrap/_5047_/Y (XOR2X1)
+     1    0.002    0.136    0.197    3.790 ^ i_croc/i_core_wrap/_5529_/Y (AOI221X1)
+     2    0.003    0.069    0.091    3.880 v i_croc/i_core_wrap/_5530_/Y (AOI2B1X1)
+     2    0.003    0.037    0.099    3.979 v i_croc/i_core_wrap/_6082_/Y (AND2X1)
+     3    0.006    0.051    0.173    4.151 v i_croc/i_core_wrap/_6083_/Y (AO21X2)
+     3    0.005    0.063    0.147    4.298 v i_croc/i_core_wrap/_6153_/Y (MUX2X1)
+     7    0.013    0.261    0.231    4.529 ^ i_croc/_3979_/Y (NOR2X1)
+     1    0.002    0.069    0.106    4.635 v i_croc/_3985_/Y (NOR2X1)
+     1    0.002    0.035    0.150    4.785 v i_croc/_3986_/Y (AO31X2)
+     9    0.015    0.056    0.113    4.898 v i_croc/_3987_/Y (BUFX3)
+     1    0.002    0.053    0.109    5.007 v i_croc/_4003_/Y (XNOR2X1)
+     1    0.002    0.092    0.097    5.104 ^ i_croc/_4037_/Y (OAI211X1)
+     5    0.010    0.158    0.168    5.272 v i_croc/_4038_/Y (NAND2BX1)
+     4    0.010    0.062    0.190    5.463 v i_croc/_5071_/Y (OR2X2)
+     5    0.009    0.326    0.278    5.740 ^ i_croc/_5336_/Y (OAI31X1)
+     2    0.003    0.088    0.125    5.865 v i_croc/_5337_/Y (INVX1)
+     4    0.006    0.088    0.094    5.959 ^ i_croc/_5338_/Y (NAND2X1)
+     4    0.008    0.150    0.155    6.114 v i_croc/_5343_/Y (AOI21X1)
+     6    0.010    0.074    0.092    6.207 ^ i_croc/_5344_/Y (INVX2)
+    10    0.025    0.101    0.151    6.358 ^ i_croc/_5345_/Y (BUFX3)
+     4    0.007    0.182    0.202    6.560 ^ i_croc/_6003_/Y (MUXI2X1)
+     6    0.015    0.364    0.355    6.915 ^ i_user/_140_/Y (NOR4BX2)
+     1    0.003    0.138    0.227    7.142 ^ i_user/_149_/Y (NOR3BX1)
+     8    0.013    0.175    0.189    7.331 v i_user/_150_/Y (AOAI211X2)
+    10    0.016    0.060    0.164    7.495 v i_user/_321_/Y (BUFX3)
+     1    0.002    0.056    0.080    7.575 ^ i_user/_324_/Y (NOR2BX1)
+     9    0.017    0.073    0.124    7.699 ^ i_user/i_obi_to_axi4/_234_/Y (BUFX3)
+     3    0.006    0.091    0.157    7.856 ^ i_user/i_obi_to_axi4/_235_/Y (XNOR2X2)
+     1    0.002    0.062    0.084    7.940 v i_user/i_obi_to_axi4/_420_/Y (AOI21X1)
+     1    0.002    0.148    0.128    8.067 ^ i_user/i_obi_to_axi4/_421_/Y (NOR4X1)
+     2    0.005    0.066    0.166    8.233 ^ i_user/_172_/Y (MUX2X1)
+     1    0.002    0.056    0.077    8.310 v i_user/_349_/Y (MUXI2X1)
+     2    0.003    0.141    0.128    8.438 ^ i_user/_350_/Y (NOR3X1)
+     6    0.010    0.160    0.176    8.614 v i_croc/_5619_/Y (NAND2X1)
+     2    0.003    0.103    0.120    8.734 ^ i_croc/_6912_/Y (AND3BX1)
+     1    0.002    0.038    0.127    8.861 ^ i_croc/_6913_/Y (MUX2X1)
+     1    0.002    0.065    0.061    8.922 v i_croc/_6919_/Y (OAOI211X1)
+     2    0.003    0.086    0.092    9.014 ^ i_croc/_6926_/Y (AND3BX1)
+     3    0.005    0.053    0.072    9.086 v i_user/i_axi4_to_obi/_2174_/Y (INVX1)
+     1    0.002    0.071    0.081    9.167 ^ i_user/i_axi4_to_obi/_2175_/Y (OAI21X1)
+     3    0.005    0.193    0.211    9.378 v i_user/i_axi4_to_obi/_2177_/Y (NAND4BBX1)
+     1    0.002    0.038    0.192    9.569 v i_user/i_axi4_to_obi/_2417_/Y (AO21X2)
+    10    0.016    0.058    0.115    9.685 v i_user/i_axi4_to_obi/_2418_/Y (BUFX3)
+     4    0.006    0.077    0.084    9.769 ^ i_user/i_axi4_to_obi/_3615_/Y (NAND2X1)
+     4    0.008    0.188    0.216    9.985 ^ i_user/i_axi4_to_obi/_3625_/Y (AOI21BX1)
+     1    0.002    0.050    0.224   10.209 ^ i_user/i_axi4_to_obi/_3629_/Y (OA211X1)
+    10    0.023    0.056    0.115   10.323 ^ i_user/i_axi4_to_obi/_3630_/Y (BUFX6)
+     1    0.002    0.062    0.138   10.462 ^ i_user/i_axi4_to_obi/_3678_/Y (AND3BX1)
+     1    0.002    0.034    0.099   10.560 ^ i_user/i_axi4_to_obi/_3679_/Y (AO211X1)
+                   0.034    0.000   10.560 ^ i_user/i_axi4_to_obi/addr_q_21__reg/D (DFFRQX1)
+                                    10.560   data arrival time
+
+                   0.200   10.000   10.000   clock clk_sys (rise edge)
+                            0.000   10.000   clock network delay (ideal)
+                           -0.100    9.900   clock uncertainty
+                            0.000    9.900   clock reconvergence pessimism
+                                     9.900 ^ i_user/i_axi4_to_obi/addr_q_21__reg/CK (DFFRQX1)
+                           -0.085    9.815   library setup time
+                                     9.815   data required time
+---------------------------------------------------------------------------------
+                                     9.815   data required time
+                                   -10.560   data arrival time
+---------------------------------------------------------------------------------
+                                    -0.745   slack (VIOLATED)
+
+
+Startpoint: i_croc/i_core_wrap/i_core.id_stage_i.controller_i.instr_i_15__reg
+            (rising edge-triggered flip-flop clocked by clk_sys)
+Endpoint: i_user/i_axi4_to_obi/addr_q_18__reg
+          (rising edge-triggered flip-flop clocked by clk_sys)
+Path Group: clk_sys
+Path Type: max
+
+Fanout      Cap     Slew    Delay     Time   Description
+---------------------------------------------------------------------------------
+                   0.200    0.000    0.000   clock clk_sys (rise edge)
+                            0.000    0.000   clock network delay (ideal)
+                   0.200    0.000    0.000 ^ i_croc/i_core_wrap/i_core.id_stage_i.controller_i.instr_i_15__reg/CK (DFFRQX1)
+     6    0.015    0.149    0.405    0.405 ^ i_croc/i_core_wrap/i_core.id_stage_i.controller_i.instr_i_15__reg/Q (DFFRQX1)
+     7    0.060    0.055    0.151    0.557 ^ i_croc/i_core_wrap/i_core.register_file_i/_2910_/Y (BUFX16)
+    10    0.058    0.037    0.095    0.651 ^ i_croc/i_core_wrap/i_core.register_file_i/_2911_/Y (BUFX24)
+    10    0.022    0.055    0.108    0.760 ^ i_croc/i_core_wrap/i_core.register_file_i/_2912_/Y (BUFX6)
+    10    0.016    0.069    0.120    0.880 ^ i_croc/i_core_wrap/i_core.register_file_i/_3468_/Y (BUFX3)
+     1    0.002    0.042    0.070    0.950 v i_croc/i_core_wrap/i_core.register_file_i/_3527_/Y (NAND2X1)
+     1    0.002    0.054    0.240    1.190 v i_croc/i_core_wrap/i_core.register_file_i/_3532_/Y (MUX4X3)
+     1    0.002    0.087    0.097    1.287 ^ i_croc/i_core_wrap/i_core.register_file_i/_3550_/Y (OAI211X1)
+     1    0.002    0.057    0.148    1.435 ^ i_croc/i_core_wrap/_4801_/Y (AND3BX1)
+     1    0.002    0.032    0.113    1.548 ^ i_croc/i_core_wrap/_4802_/Y (OA21X2)
+     4    0.006    0.138    0.120    1.668 v i_croc/i_core_wrap/_4805_/Y (OAOI211X1)
+     9    0.016    0.166    0.174    1.842 ^ i_croc/i_core_wrap/_4878_/Y (INVX1)
+     7    0.011    0.191    0.214    2.056 v i_croc/i_core_wrap/_4879_/Y (OAI21X1)
+     1    0.003    0.192    0.210    2.266 ^ i_croc/i_core_wrap/_4882_/Y (AOI221X1)
+     1    0.002    0.072    0.109    2.375 v i_croc/i_core_wrap/_4885_/Y (AOI211X2)
+     7    0.011    0.067    0.203    2.578 v i_croc/i_core_wrap/_4886_/Y (AO21X2)
+     4    0.010    0.078    0.219    2.796 v i_croc/i_core_wrap/_4921_/Y (AO211X2)
+     5    0.012    0.230    0.160    2.956 ^ i_croc/i_core_wrap/_4936_/Y (OAOI211X2)
+     2    0.005    0.121    0.159    3.115 v i_croc/i_core_wrap/_4990_/Y (OAOI211X1)
+    10    0.023    0.077    0.162    3.276 v i_croc/i_core_wrap/_4991_/Y (BUFX3)
+     1    0.003    0.085    0.129    3.406 v i_croc/i_core_wrap/_5043_/Y (MUXI2X1)
+     6    0.010    0.163    0.186    3.592 v i_croc/i_core_wrap/_5047_/Y (XOR2X1)
+     1    0.002    0.136    0.197    3.790 ^ i_croc/i_core_wrap/_5529_/Y (AOI221X1)
+     2    0.003    0.069    0.091    3.880 v i_croc/i_core_wrap/_5530_/Y (AOI2B1X1)
+     2    0.003    0.037    0.099    3.979 v i_croc/i_core_wrap/_6082_/Y (AND2X1)
+     3    0.006    0.051    0.173    4.151 v i_croc/i_core_wrap/_6083_/Y (AO21X2)
+     3    0.005    0.063    0.147    4.298 v i_croc/i_core_wrap/_6153_/Y (MUX2X1)
+     7    0.013    0.261    0.231    4.529 ^ i_croc/_3979_/Y (NOR2X1)
+     1    0.002    0.069    0.106    4.635 v i_croc/_3985_/Y (NOR2X1)
+     1    0.002    0.035    0.150    4.785 v i_croc/_3986_/Y (AO31X2)
+     9    0.015    0.056    0.113    4.898 v i_croc/_3987_/Y (BUFX3)
+     1    0.002    0.053    0.109    5.007 v i_croc/_4003_/Y (XNOR2X1)
+     1    0.002    0.092    0.097    5.104 ^ i_croc/_4037_/Y (OAI211X1)
+     5    0.010    0.158    0.168    5.272 v i_croc/_4038_/Y (NAND2BX1)
+     4    0.010    0.062    0.190    5.463 v i_croc/_5071_/Y (OR2X2)
+     5    0.009    0.326    0.278    5.740 ^ i_croc/_5336_/Y (OAI31X1)
+     2    0.003    0.088    0.125    5.865 v i_croc/_5337_/Y (INVX1)
+     4    0.006    0.088    0.094    5.959 ^ i_croc/_5338_/Y (NAND2X1)
+     4    0.008    0.150    0.155    6.114 v i_croc/_5343_/Y (AOI21X1)
+     6    0.010    0.074    0.092    6.207 ^ i_croc/_5344_/Y (INVX2)
+    10    0.025    0.101    0.151    6.358 ^ i_croc/_5345_/Y (BUFX3)
+     4    0.007    0.182    0.202    6.560 ^ i_croc/_6003_/Y (MUXI2X1)
+     6    0.015    0.364    0.355    6.915 ^ i_user/_140_/Y (NOR4BX2)
+     1    0.003    0.138    0.227    7.142 ^ i_user/_149_/Y (NOR3BX1)
+     8    0.013    0.175    0.189    7.331 v i_user/_150_/Y (AOAI211X2)
+    10    0.016    0.060    0.164    7.495 v i_user/_321_/Y (BUFX3)
+     1    0.002    0.056    0.080    7.575 ^ i_user/_324_/Y (NOR2BX1)
+     9    0.017    0.073    0.124    7.699 ^ i_user/i_obi_to_axi4/_234_/Y (BUFX3)
+     3    0.006    0.091    0.157    7.856 ^ i_user/i_obi_to_axi4/_235_/Y (XNOR2X2)
+     1    0.002    0.062    0.084    7.940 v i_user/i_obi_to_axi4/_420_/Y (AOI21X1)
+     1    0.002    0.148    0.128    8.067 ^ i_user/i_obi_to_axi4/_421_/Y (NOR4X1)
+     2    0.005    0.066    0.166    8.233 ^ i_user/_172_/Y (MUX2X1)
+     1    0.002    0.056    0.077    8.310 v i_user/_349_/Y (MUXI2X1)
+     2    0.003    0.141    0.128    8.438 ^ i_user/_350_/Y (NOR3X1)
+     6    0.010    0.160    0.176    8.614 v i_croc/_5619_/Y (NAND2X1)
+     2    0.003    0.103    0.120    8.734 ^ i_croc/_6912_/Y (AND3BX1)
+     1    0.002    0.038    0.127    8.861 ^ i_croc/_6913_/Y (MUX2X1)
+     1    0.002    0.065    0.061    8.922 v i_croc/_6919_/Y (OAOI211X1)
+     2    0.003    0.086    0.092    9.014 ^ i_croc/_6926_/Y (AND3BX1)
+     3    0.005    0.053    0.072    9.086 v i_user/i_axi4_to_obi/_2174_/Y (INVX1)
+     1    0.002    0.071    0.081    9.167 ^ i_user/i_axi4_to_obi/_2175_/Y (OAI21X1)
+     3    0.005    0.193    0.211    9.378 v i_user/i_axi4_to_obi/_2177_/Y (NAND4BBX1)
+     1    0.002    0.038    0.192    9.569 v i_user/i_axi4_to_obi/_2417_/Y (AO21X2)
+    10    0.016    0.058    0.115    9.685 v i_user/i_axi4_to_obi/_2418_/Y (BUFX3)
+     4    0.006    0.077    0.084    9.769 ^ i_user/i_axi4_to_obi/_3615_/Y (NAND2X1)
+     4    0.008    0.188    0.216    9.985 ^ i_user/i_axi4_to_obi/_3625_/Y (AOI21BX1)
+    10    0.016    0.073    0.168   10.153 ^ i_user/i_axi4_to_obi/_3636_/Y (BUFX3)
+     3    0.005    0.090    0.106   10.259 v i_user/i_axi4_to_obi/_3711_/Y (NAND2X1)
+     1    0.002    0.100    0.105   10.364 ^ i_user/i_axi4_to_obi/_3712_/Y (NOR3X1)
+     1    0.002    0.058    0.056   10.420 v i_user/i_axi4_to_obi/_3713_/Y (AOI21X1)
+     1    0.002    0.072    0.083   10.503 ^ i_user/i_axi4_to_obi/_3715_/Y (OAI21X1)
+                   0.072    0.000   10.503 ^ i_user/i_axi4_to_obi/addr_q_18__reg/D (DFFRQX1)
+                                    10.503   data arrival time
+
+                   0.200   10.000   10.000   clock clk_sys (rise edge)
+                            0.000   10.000   clock network delay (ideal)
+                           -0.100    9.900   clock uncertainty
+                            0.000    9.900   clock reconvergence pessimism
+                                     9.900 ^ i_user/i_axi4_to_obi/addr_q_18__reg/CK (DFFRQX1)
+                           -0.093    9.807   library setup time
+                                     9.807   data required time
+---------------------------------------------------------------------------------
+                                     9.807   data required time
+                                   -10.503   data arrival time
+---------------------------------------------------------------------------------
+                                    -0.696   slack (VIOLATED)
+
+
+Startpoint: i_croc/i_core_wrap/i_core.id_stage_i.controller_i.instr_i_15__reg
+            (rising edge-triggered flip-flop clocked by clk_sys)
+Endpoint: i_user/i_axi4_to_obi/addr_q_28__reg
+          (rising edge-triggered flip-flop clocked by clk_sys)
+Path Group: clk_sys
+Path Type: max
+
+Fanout      Cap     Slew    Delay     Time   Description
+---------------------------------------------------------------------------------
+                   0.200    0.000    0.000   clock clk_sys (rise edge)
+                            0.000    0.000   clock network delay (ideal)
+                   0.200    0.000    0.000 ^ i_croc/i_core_wrap/i_core.id_stage_i.controller_i.instr_i_15__reg/CK (DFFRQX1)
+     6    0.015    0.149    0.405    0.405 ^ i_croc/i_core_wrap/i_core.id_stage_i.controller_i.instr_i_15__reg/Q (DFFRQX1)
+     7    0.060    0.055    0.151    0.557 ^ i_croc/i_core_wrap/i_core.register_file_i/_2910_/Y (BUFX16)
+    10    0.058    0.037    0.095    0.651 ^ i_croc/i_core_wrap/i_core.register_file_i/_2911_/Y (BUFX24)
+    10    0.022    0.055    0.108    0.760 ^ i_croc/i_core_wrap/i_core.register_file_i/_2912_/Y (BUFX6)
+    10    0.016    0.069    0.120    0.880 ^ i_croc/i_core_wrap/i_core.register_file_i/_3468_/Y (BUFX3)
+     1    0.002    0.042    0.070    0.950 v i_croc/i_core_wrap/i_core.register_file_i/_3527_/Y (NAND2X1)
+     1    0.002    0.054    0.240    1.190 v i_croc/i_core_wrap/i_core.register_file_i/_3532_/Y (MUX4X3)
+     1    0.002    0.087    0.097    1.287 ^ i_croc/i_core_wrap/i_core.register_file_i/_3550_/Y (OAI211X1)
+     1    0.002    0.057    0.148    1.435 ^ i_croc/i_core_wrap/_4801_/Y (AND3BX1)
+     1    0.002    0.032    0.113    1.548 ^ i_croc/i_core_wrap/_4802_/Y (OA21X2)
+     4    0.006    0.138    0.120    1.668 v i_croc/i_core_wrap/_4805_/Y (OAOI211X1)
+     9    0.016    0.166    0.174    1.842 ^ i_croc/i_core_wrap/_4878_/Y (INVX1)
+     7    0.011    0.191    0.214    2.056 v i_croc/i_core_wrap/_4879_/Y (OAI21X1)
+     1    0.003    0.192    0.210    2.266 ^ i_croc/i_core_wrap/_4882_/Y (AOI221X1)
+     1    0.002    0.072    0.109    2.375 v i_croc/i_core_wrap/_4885_/Y (AOI211X2)
+     7    0.011    0.067    0.203    2.578 v i_croc/i_core_wrap/_4886_/Y (AO21X2)
+     4    0.010    0.078    0.219    2.796 v i_croc/i_core_wrap/_4921_/Y (AO211X2)
+     5    0.012    0.230    0.160    2.956 ^ i_croc/i_core_wrap/_4936_/Y (OAOI211X2)
+     2    0.005    0.121    0.159    3.115 v i_croc/i_core_wrap/_4990_/Y (OAOI211X1)
+    10    0.023    0.077    0.162    3.276 v i_croc/i_core_wrap/_4991_/Y (BUFX3)
+     1    0.003    0.085    0.129    3.406 v i_croc/i_core_wrap/_5043_/Y (MUXI2X1)
+     6    0.010    0.163    0.186    3.592 v i_croc/i_core_wrap/_5047_/Y (XOR2X1)
+     1    0.002    0.136    0.197    3.790 ^ i_croc/i_core_wrap/_5529_/Y (AOI221X1)
+     2    0.003    0.069    0.091    3.880 v i_croc/i_core_wrap/_5530_/Y (AOI2B1X1)
+     2    0.003    0.037    0.099    3.979 v i_croc/i_core_wrap/_6082_/Y (AND2X1)
+     3    0.006    0.051    0.173    4.151 v i_croc/i_core_wrap/_6083_/Y (AO21X2)
+     3    0.005    0.063    0.147    4.298 v i_croc/i_core_wrap/_6153_/Y (MUX2X1)
+     7    0.013    0.261    0.231    4.529 ^ i_croc/_3979_/Y (NOR2X1)
+     1    0.002    0.069    0.106    4.635 v i_croc/_3985_/Y (NOR2X1)
+     1    0.002    0.035    0.150    4.785 v i_croc/_3986_/Y (AO31X2)
+     9    0.015    0.056    0.113    4.898 v i_croc/_3987_/Y (BUFX3)
+     1    0.002    0.053    0.109    5.007 v i_croc/_4003_/Y (XNOR2X1)
+     1    0.002    0.092    0.097    5.104 ^ i_croc/_4037_/Y (OAI211X1)
+     5    0.010    0.158    0.168    5.272 v i_croc/_4038_/Y (NAND2BX1)
+     4    0.010    0.062    0.190    5.463 v i_croc/_5071_/Y (OR2X2)
+     5    0.009    0.326    0.278    5.740 ^ i_croc/_5336_/Y (OAI31X1)
+     2    0.003    0.088    0.125    5.865 v i_croc/_5337_/Y (INVX1)
+     4    0.006    0.088    0.094    5.959 ^ i_croc/_5338_/Y (NAND2X1)
+     4    0.008    0.150    0.155    6.114 v i_croc/_5343_/Y (AOI21X1)
+     6    0.010    0.074    0.092    6.207 ^ i_croc/_5344_/Y (INVX2)
+    10    0.025    0.101    0.151    6.358 ^ i_croc/_5345_/Y (BUFX3)
+     4    0.007    0.182    0.202    6.560 ^ i_croc/_6003_/Y (MUXI2X1)
+     6    0.015    0.364    0.355    6.915 ^ i_user/_140_/Y (NOR4BX2)
+     1    0.003    0.138    0.227    7.142 ^ i_user/_149_/Y (NOR3BX1)
+     8    0.013    0.175    0.189    7.331 v i_user/_150_/Y (AOAI211X2)
+    10    0.016    0.060    0.164    7.495 v i_user/_321_/Y (BUFX3)
+     1    0.002    0.056    0.080    7.575 ^ i_user/_324_/Y (NOR2BX1)
+     9    0.017    0.073    0.124    7.699 ^ i_user/i_obi_to_axi4/_234_/Y (BUFX3)
+     3    0.006    0.091    0.157    7.856 ^ i_user/i_obi_to_axi4/_235_/Y (XNOR2X2)
+     1    0.002    0.062    0.084    7.940 v i_user/i_obi_to_axi4/_420_/Y (AOI21X1)
+     1    0.002    0.148    0.128    8.067 ^ i_user/i_obi_to_axi4/_421_/Y (NOR4X1)
+     2    0.005    0.066    0.166    8.233 ^ i_user/_172_/Y (MUX2X1)
+     1    0.002    0.056    0.077    8.310 v i_user/_349_/Y (MUXI2X1)
+     2    0.003    0.141    0.128    8.438 ^ i_user/_350_/Y (NOR3X1)
+     6    0.010    0.160    0.176    8.614 v i_croc/_5619_/Y (NAND2X1)
+     2    0.003    0.103    0.120    8.734 ^ i_croc/_6912_/Y (AND3BX1)
+     1    0.002    0.038    0.127    8.861 ^ i_croc/_6913_/Y (MUX2X1)
+     1    0.002    0.065    0.061    8.922 v i_croc/_6919_/Y (OAOI211X1)
+     2    0.003    0.086    0.092    9.014 ^ i_croc/_6926_/Y (AND3BX1)
+     3    0.005    0.053    0.072    9.086 v i_user/i_axi4_to_obi/_2174_/Y (INVX1)
+     1    0.002    0.071    0.081    9.167 ^ i_user/i_axi4_to_obi/_2175_/Y (OAI21X1)
+     3    0.005    0.193    0.211    9.378 v i_user/i_axi4_to_obi/_2177_/Y (NAND4BBX1)
+     1    0.002    0.038    0.192    9.569 v i_user/i_axi4_to_obi/_2417_/Y (AO21X2)
+    10    0.016    0.058    0.115    9.685 v i_user/i_axi4_to_obi/_2418_/Y (BUFX3)
+     4    0.006    0.077    0.084    9.769 ^ i_user/i_axi4_to_obi/_3615_/Y (NAND2X1)
+     4    0.008    0.188    0.216    9.985 ^ i_user/i_axi4_to_obi/_3625_/Y (AOI21BX1)
+    10    0.016    0.073    0.168   10.153 ^ i_user/i_axi4_to_obi/_3636_/Y (BUFX3)
+    10    0.018    0.075    0.131   10.285 ^ i_user/i_axi4_to_obi/_3637_/Y (BUFX3)
+     1    0.002    0.058    0.078   10.363 v i_user/i_axi4_to_obi/_3640_/Y (OAI21X1)
+     1    0.002    0.109    0.111   10.474 ^ i_user/i_axi4_to_obi/_3641_/Y (AOI211X1)
+                   0.109    0.000   10.474 ^ i_user/i_axi4_to_obi/addr_q_28__reg/D (DFFRQX1)
+                                    10.474   data arrival time
+
+                   0.200   10.000   10.000   clock clk_sys (rise edge)
+                            0.000   10.000   clock network delay (ideal)
+                           -0.100    9.900   clock uncertainty
+                            0.000    9.900   clock reconvergence pessimism
+                                     9.900 ^ i_user/i_axi4_to_obi/addr_q_28__reg/CK (DFFRQX1)
+                           -0.101    9.799   library setup time
+                                     9.799   data required time
+---------------------------------------------------------------------------------
+                                     9.799   data required time
+                                   -10.474   data arrival time
+---------------------------------------------------------------------------------
+                                    -0.675   slack (VIOLATED)
+
+
+Startpoint: i_croc/i_core_wrap/i_core.id_stage_i.controller_i.instr_i_15__reg
+            (rising edge-triggered flip-flop clocked by clk_sys)
+Endpoint: i_user/i_axi4_to_obi/addr_q_17__reg
+          (rising edge-triggered flip-flop clocked by clk_sys)
+Path Group: clk_sys
+Path Type: max
+
+Fanout      Cap     Slew    Delay     Time   Description
+---------------------------------------------------------------------------------
+                   0.200    0.000    0.000   clock clk_sys (rise edge)
+                            0.000    0.000   clock network delay (ideal)
+                   0.200    0.000    0.000 ^ i_croc/i_core_wrap/i_core.id_stage_i.controller_i.instr_i_15__reg/CK (DFFRQX1)
+     6    0.015    0.149    0.405    0.405 ^ i_croc/i_core_wrap/i_core.id_stage_i.controller_i.instr_i_15__reg/Q (DFFRQX1)
+     7    0.060    0.055    0.151    0.557 ^ i_croc/i_core_wrap/i_core.register_file_i/_2910_/Y (BUFX16)
+    10    0.058    0.037    0.095    0.651 ^ i_croc/i_core_wrap/i_core.register_file_i/_2911_/Y (BUFX24)
+    10    0.022    0.055    0.108    0.760 ^ i_croc/i_core_wrap/i_core.register_file_i/_2912_/Y (BUFX6)
+    10    0.016    0.069    0.120    0.880 ^ i_croc/i_core_wrap/i_core.register_file_i/_3468_/Y (BUFX3)
+     1    0.002    0.042    0.070    0.950 v i_croc/i_core_wrap/i_core.register_file_i/_3527_/Y (NAND2X1)
+     1    0.002    0.054    0.240    1.190 v i_croc/i_core_wrap/i_core.register_file_i/_3532_/Y (MUX4X3)
+     1    0.002    0.087    0.097    1.287 ^ i_croc/i_core_wrap/i_core.register_file_i/_3550_/Y (OAI211X1)
+     1    0.002    0.057    0.148    1.435 ^ i_croc/i_core_wrap/_4801_/Y (AND3BX1)
+     1    0.002    0.032    0.113    1.548 ^ i_croc/i_core_wrap/_4802_/Y (OA21X2)
+     4    0.006    0.138    0.120    1.668 v i_croc/i_core_wrap/_4805_/Y (OAOI211X1)
+     9    0.016    0.166    0.174    1.842 ^ i_croc/i_core_wrap/_4878_/Y (INVX1)
+     7    0.011    0.191    0.214    2.056 v i_croc/i_core_wrap/_4879_/Y (OAI21X1)
+     1    0.003    0.192    0.210    2.266 ^ i_croc/i_core_wrap/_4882_/Y (AOI221X1)
+     1    0.002    0.072    0.109    2.375 v i_croc/i_core_wrap/_4885_/Y (AOI211X2)
+     7    0.011    0.067    0.203    2.578 v i_croc/i_core_wrap/_4886_/Y (AO21X2)
+     4    0.010    0.078    0.219    2.796 v i_croc/i_core_wrap/_4921_/Y (AO211X2)
+     5    0.012    0.230    0.160    2.956 ^ i_croc/i_core_wrap/_4936_/Y (OAOI211X2)
+     2    0.005    0.121    0.159    3.115 v i_croc/i_core_wrap/_4990_/Y (OAOI211X1)
+    10    0.023    0.077    0.162    3.276 v i_croc/i_core_wrap/_4991_/Y (BUFX3)
+     1    0.003    0.085    0.129    3.406 v i_croc/i_core_wrap/_5043_/Y (MUXI2X1)
+     6    0.010    0.163    0.186    3.592 v i_croc/i_core_wrap/_5047_/Y (XOR2X1)
+     1    0.002    0.136    0.197    3.790 ^ i_croc/i_core_wrap/_5529_/Y (AOI221X1)
+     2    0.003    0.069    0.091    3.880 v i_croc/i_core_wrap/_5530_/Y (AOI2B1X1)
+     2    0.003    0.037    0.099    3.979 v i_croc/i_core_wrap/_6082_/Y (AND2X1)
+     3    0.006    0.051    0.173    4.151 v i_croc/i_core_wrap/_6083_/Y (AO21X2)
+     3    0.005    0.063    0.147    4.298 v i_croc/i_core_wrap/_6153_/Y (MUX2X1)
+     7    0.013    0.261    0.231    4.529 ^ i_croc/_3979_/Y (NOR2X1)
+     1    0.002    0.069    0.106    4.635 v i_croc/_3985_/Y (NOR2X1)
+     1    0.002    0.035    0.150    4.785 v i_croc/_3986_/Y (AO31X2)
+     9    0.015    0.056    0.113    4.898 v i_croc/_3987_/Y (BUFX3)
+     1    0.002    0.053    0.109    5.007 v i_croc/_4003_/Y (XNOR2X1)
+     1    0.002    0.092    0.097    5.104 ^ i_croc/_4037_/Y (OAI211X1)
+     5    0.010    0.158    0.168    5.272 v i_croc/_4038_/Y (NAND2BX1)
+     4    0.010    0.062    0.190    5.463 v i_croc/_5071_/Y (OR2X2)
+     5    0.009    0.326    0.278    5.740 ^ i_croc/_5336_/Y (OAI31X1)
+     2    0.003    0.088    0.125    5.865 v i_croc/_5337_/Y (INVX1)
+     4    0.006    0.088    0.094    5.959 ^ i_croc/_5338_/Y (NAND2X1)
+     4    0.008    0.150    0.155    6.114 v i_croc/_5343_/Y (AOI21X1)
+     6    0.010    0.074    0.092    6.207 ^ i_croc/_5344_/Y (INVX2)
+    10    0.025    0.101    0.151    6.358 ^ i_croc/_5345_/Y (BUFX3)
+     4    0.007    0.182    0.202    6.560 ^ i_croc/_6003_/Y (MUXI2X1)
+     6    0.015    0.364    0.355    6.915 ^ i_user/_140_/Y (NOR4BX2)
+     1    0.003    0.138    0.227    7.142 ^ i_user/_149_/Y (NOR3BX1)
+     8    0.013    0.175    0.189    7.331 v i_user/_150_/Y (AOAI211X2)
+    10    0.016    0.060    0.164    7.495 v i_user/_321_/Y (BUFX3)
+     1    0.002    0.056    0.080    7.575 ^ i_user/_324_/Y (NOR2BX1)
+     9    0.017    0.073    0.124    7.699 ^ i_user/i_obi_to_axi4/_234_/Y (BUFX3)
+     3    0.006    0.091    0.157    7.856 ^ i_user/i_obi_to_axi4/_235_/Y (XNOR2X2)
+     1    0.002    0.062    0.084    7.940 v i_user/i_obi_to_axi4/_420_/Y (AOI21X1)
+     1    0.002    0.148    0.128    8.067 ^ i_user/i_obi_to_axi4/_421_/Y (NOR4X1)
+     2    0.005    0.066    0.166    8.233 ^ i_user/_172_/Y (MUX2X1)
+     1    0.002    0.056    0.077    8.310 v i_user/_349_/Y (MUXI2X1)
+     2    0.003    0.141    0.128    8.438 ^ i_user/_350_/Y (NOR3X1)
+     6    0.010    0.160    0.176    8.614 v i_croc/_5619_/Y (NAND2X1)
+     2    0.003    0.103    0.120    8.734 ^ i_croc/_6912_/Y (AND3BX1)
+     1    0.002    0.038    0.127    8.861 ^ i_croc/_6913_/Y (MUX2X1)
+     1    0.002    0.065    0.061    8.922 v i_croc/_6919_/Y (OAOI211X1)
+     2    0.003    0.086    0.092    9.014 ^ i_croc/_6926_/Y (AND3BX1)
+     3    0.005    0.053    0.072    9.086 v i_user/i_axi4_to_obi/_2174_/Y (INVX1)
+     1    0.002    0.071    0.081    9.167 ^ i_user/i_axi4_to_obi/_2175_/Y (OAI21X1)
+     3    0.005    0.193    0.211    9.378 v i_user/i_axi4_to_obi/_2177_/Y (NAND4BBX1)
+     1    0.002    0.038    0.192    9.569 v i_user/i_axi4_to_obi/_2417_/Y (AO21X2)
+    10    0.016    0.058    0.115    9.685 v i_user/i_axi4_to_obi/_2418_/Y (BUFX3)
+     4    0.006    0.077    0.084    9.769 ^ i_user/i_axi4_to_obi/_3615_/Y (NAND2X1)
+     4    0.008    0.188    0.216    9.985 ^ i_user/i_axi4_to_obi/_3625_/Y (AOI21BX1)
+    10    0.016    0.073    0.168   10.153 ^ i_user/i_axi4_to_obi/_3636_/Y (BUFX3)
+    10    0.018    0.075    0.131   10.285 ^ i_user/i_axi4_to_obi/_3637_/Y (BUFX3)
+     1    0.002    0.086    0.104   10.389 v i_user/i_axi4_to_obi/_3723_/Y (AOI31X1)
+     1    0.002    0.069    0.086   10.474 ^ i_user/i_axi4_to_obi/_3724_/Y (AOI21X1)
+                   0.069    0.000   10.474 ^ i_user/i_axi4_to_obi/addr_q_17__reg/D (DFFRQX1)
+                                    10.474   data arrival time
+
+                   0.200   10.000   10.000   clock clk_sys (rise edge)
+                            0.000   10.000   clock network delay (ideal)
+                           -0.100    9.900   clock uncertainty
+                            0.000    9.900   clock reconvergence pessimism
+                                     9.900 ^ i_user/i_axi4_to_obi/addr_q_17__reg/CK (DFFRQX1)
+                           -0.092    9.808   library setup time
+                                     9.808   data required time
+---------------------------------------------------------------------------------
+                                     9.808   data required time
+                                   -10.474   data arrival time
+---------------------------------------------------------------------------------
+                                    -0.667   slack (VIOLATED)
+
+

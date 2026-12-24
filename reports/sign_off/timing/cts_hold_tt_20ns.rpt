@@ -1,0 +1,956 @@
+Startpoint: i_rstgen.i_rstgen_bypass.synch_regs_q_3__reg
+            (rising edge-triggered flip-flop clocked by clk_sys)
+Endpoint: i_user/i_pcie/u_tl/u_rx/u_rx_fifo.rptr_5__reg
+          (removal check against rising-edge clock clk_sys)
+Path Group: asynchronous
+Path Type: min
+Corner: tt
+
+   Delay     Time   Description
+-----------------------------------------------------------
+   0.000    0.000   clock clk_sys (rise edge)
+   1.808    1.808   clock network delay (propagated)
+   0.000    1.808 ^ i_rstgen.i_rstgen_bypass.synch_regs_q_3__reg/CK (DFFRQX1)
+   0.251    2.060 ^ i_rstgen.i_rstgen_bypass.synch_regs_q_3__reg/Q (DFFRQX1)
+   0.433    2.492 ^ i_rstgen.i_rstgen_bypass.i_tc_clk_mux2_rst_no/i_mux/Y (MUX2X2)
+   0.588    3.080 ^ fanout16754/Y (BUFX2)
+   0.029    3.109 ^ i_user/i_pcie/u_tl/u_rx/u_rx_fifo.rptr_5__reg/RB (DFFRQX1)
+            3.109   data arrival time
+
+   0.000    0.000   clock clk_sys (rise edge)
+   1.932    1.932   clock network delay (propagated)
+   0.100    2.032   clock uncertainty
+  -0.049    1.983   clock reconvergence pessimism
+            1.983 ^ i_user/i_pcie/u_tl/u_rx/u_rx_fifo.rptr_5__reg/CK (DFFRQX1)
+  -0.192    1.790   library removal time
+            1.790   data required time
+-----------------------------------------------------------
+            1.790   data required time
+           -3.109   data arrival time
+-----------------------------------------------------------
+            1.319   slack (MET)
+
+
+Startpoint: i_rstgen.i_rstgen_bypass.synch_regs_q_3__reg
+            (rising edge-triggered flip-flop clocked by clk_sys)
+Endpoint: i_user/i_pcie/u_tl/u_rx/u_rx_fifo.rptr_6__reg
+          (removal check against rising-edge clock clk_sys)
+Path Group: asynchronous
+Path Type: min
+Corner: tt
+
+   Delay     Time   Description
+-----------------------------------------------------------
+   0.000    0.000   clock clk_sys (rise edge)
+   1.808    1.808   clock network delay (propagated)
+   0.000    1.808 ^ i_rstgen.i_rstgen_bypass.synch_regs_q_3__reg/CK (DFFRQX1)
+   0.251    2.060 ^ i_rstgen.i_rstgen_bypass.synch_regs_q_3__reg/Q (DFFRQX1)
+   0.433    2.492 ^ i_rstgen.i_rstgen_bypass.i_tc_clk_mux2_rst_no/i_mux/Y (MUX2X2)
+   0.588    3.080 ^ fanout16754/Y (BUFX2)
+   0.028    3.108 ^ i_user/i_pcie/u_tl/u_rx/u_rx_fifo.rptr_6__reg/RB (DFFRQX1)
+            3.108   data arrival time
+
+   0.000    0.000   clock clk_sys (rise edge)
+   1.929    1.929   clock network delay (propagated)
+   0.100    2.029   clock uncertainty
+  -0.049    1.980   clock reconvergence pessimism
+            1.980 ^ i_user/i_pcie/u_tl/u_rx/u_rx_fifo.rptr_6__reg/CK (DFFRQX1)
+  -0.192    1.788   library removal time
+            1.788   data required time
+-----------------------------------------------------------
+            1.788   data required time
+           -3.108   data arrival time
+-----------------------------------------------------------
+            1.321   slack (MET)
+
+
+Startpoint: i_rstgen.i_rstgen_bypass.synch_regs_q_3__reg
+            (rising edge-triggered flip-flop clocked by clk_sys)
+Endpoint: i_user/i_pcie/u_tl/u_requester/rsv_tag_196__reg
+          (removal check against rising-edge clock clk_sys)
+Path Group: asynchronous
+Path Type: min
+Corner: tt
+
+   Delay     Time   Description
+-----------------------------------------------------------
+   0.000    0.000   clock clk_sys (rise edge)
+   1.808    1.808   clock network delay (propagated)
+   0.000    1.808 ^ i_rstgen.i_rstgen_bypass.synch_regs_q_3__reg/CK (DFFRQX1)
+   0.251    2.060 ^ i_rstgen.i_rstgen_bypass.synch_regs_q_3__reg/Q (DFFRQX1)
+   0.433    2.492 ^ i_rstgen.i_rstgen_bypass.i_tc_clk_mux2_rst_no/i_mux/Y (MUX2X2)
+   0.588    3.080 ^ fanout16754/Y (BUFX2)
+   0.009    3.090 ^ i_user/i_pcie/u_tl/u_requester/rsv_tag_196__reg/RB (DFFRQX1)
+            3.090   data arrival time
+
+   0.000    0.000   clock clk_sys (rise edge)
+   1.919    1.919   clock network delay (propagated)
+   0.100    2.019   clock uncertainty
+  -0.066    1.953   clock reconvergence pessimism
+            1.953 ^ i_user/i_pcie/u_tl/u_requester/rsv_tag_196__reg/CK (DFFRQX1)
+  -0.192    1.762   library removal time
+            1.762   data required time
+-----------------------------------------------------------
+            1.762   data required time
+           -3.090   data arrival time
+-----------------------------------------------------------
+            1.328   slack (MET)
+
+
+Startpoint: i_rstgen.i_rstgen_bypass.synch_regs_q_3__reg
+            (rising edge-triggered flip-flop clocked by clk_sys)
+Endpoint: i_croc/i_core_wrap/i_core.register_file_i/rf_reg_994__reg
+          (removal check against rising-edge clock clk_sys)
+Path Group: asynchronous
+Path Type: min
+Corner: tt
+
+   Delay     Time   Description
+-----------------------------------------------------------
+   0.000    0.000   clock clk_sys (rise edge)
+   1.808    1.808   clock network delay (propagated)
+   0.000    1.808 ^ i_rstgen.i_rstgen_bypass.synch_regs_q_3__reg/CK (DFFRQX1)
+   0.251    2.060 ^ i_rstgen.i_rstgen_bypass.synch_regs_q_3__reg/Q (DFFRQX1)
+   0.433    2.492 ^ i_rstgen.i_rstgen_bypass.i_tc_clk_mux2_rst_no/i_mux/Y (MUX2X2)
+   0.302    2.795 ^ wire17346/Y (BUFX16)
+   0.449    3.244 ^ i_croc/i_core_wrap/fanout17285/Y (BUFX1)
+   0.003    3.247 ^ i_croc/i_core_wrap/i_core.register_file_i/rf_reg_994__reg/RB (DFFRQX1)
+            3.247   data arrival time
+
+   0.000    0.000   clock clk_sys (rise edge)
+   1.899    1.899   clock network delay (propagated)
+   0.100    1.999   clock uncertainty
+  -0.037    1.962   clock reconvergence pessimism
+            1.962 ^ i_croc/i_core_wrap/i_core.register_file_i/rf_reg_994__reg/CK (DFFRQX1)
+  -0.158    1.805   library removal time
+            1.805   data required time
+-----------------------------------------------------------
+            1.805   data required time
+           -3.247   data arrival time
+-----------------------------------------------------------
+            1.443   slack (MET)
+
+
+Startpoint: i_rstgen.i_rstgen_bypass.synch_regs_q_3__reg
+            (rising edge-triggered flip-flop clocked by clk_sys)
+Endpoint: i_croc/i_core_wrap/i_core.register_file_i/rf_reg_962__reg
+          (removal check against rising-edge clock clk_sys)
+Path Group: asynchronous
+Path Type: min
+Corner: tt
+
+   Delay     Time   Description
+-----------------------------------------------------------
+   0.000    0.000   clock clk_sys (rise edge)
+   1.808    1.808   clock network delay (propagated)
+   0.000    1.808 ^ i_rstgen.i_rstgen_bypass.synch_regs_q_3__reg/CK (DFFRQX1)
+   0.251    2.060 ^ i_rstgen.i_rstgen_bypass.synch_regs_q_3__reg/Q (DFFRQX1)
+   0.433    2.492 ^ i_rstgen.i_rstgen_bypass.i_tc_clk_mux2_rst_no/i_mux/Y (MUX2X2)
+   0.302    2.795 ^ wire17346/Y (BUFX16)
+   0.449    3.244 ^ i_croc/i_core_wrap/fanout17285/Y (BUFX1)
+   0.003    3.247 ^ i_croc/i_core_wrap/i_core.register_file_i/rf_reg_962__reg/RB (DFFRQX1)
+            3.247   data arrival time
+
+   0.000    0.000   clock clk_sys (rise edge)
+   1.897    1.897   clock network delay (propagated)
+   0.100    1.997   clock uncertainty
+  -0.037    1.960   clock reconvergence pessimism
+            1.960 ^ i_croc/i_core_wrap/i_core.register_file_i/rf_reg_962__reg/CK (DFFRQX1)
+  -0.158    1.802   library removal time
+            1.802   data required time
+-----------------------------------------------------------
+            1.802   data required time
+           -3.247   data arrival time
+-----------------------------------------------------------
+            1.445   slack (MET)
+
+
+Startpoint: i_rstgen.i_rstgen_bypass.synch_regs_q_3__reg
+            (rising edge-triggered flip-flop clocked by clk_sys)
+Endpoint: i_croc/i_core_wrap/i_core.register_file_i/rf_reg_845__reg
+          (removal check against rising-edge clock clk_sys)
+Path Group: asynchronous
+Path Type: min
+Corner: tt
+
+   Delay     Time   Description
+-----------------------------------------------------------
+   0.000    0.000   clock clk_sys (rise edge)
+   1.808    1.808   clock network delay (propagated)
+   0.000    1.808 ^ i_rstgen.i_rstgen_bypass.synch_regs_q_3__reg/CK (DFFRQX1)
+   0.251    2.060 ^ i_rstgen.i_rstgen_bypass.synch_regs_q_3__reg/Q (DFFRQX1)
+   0.433    2.492 ^ i_rstgen.i_rstgen_bypass.i_tc_clk_mux2_rst_no/i_mux/Y (MUX2X2)
+   0.302    2.795 ^ wire17346/Y (BUFX16)
+   0.449    3.244 ^ i_croc/i_core_wrap/fanout17285/Y (BUFX1)
+   0.003    3.247 ^ i_croc/i_core_wrap/i_core.register_file_i/rf_reg_845__reg/RB (DFFRQX1)
+            3.247   data arrival time
+
+   0.000    0.000   clock clk_sys (rise edge)
+   1.895    1.895   clock network delay (propagated)
+   0.100    1.995   clock uncertainty
+  -0.037    1.958   clock reconvergence pessimism
+            1.958 ^ i_croc/i_core_wrap/i_core.register_file_i/rf_reg_845__reg/CK (DFFRQX1)
+  -0.158    1.800   library removal time
+            1.800   data required time
+-----------------------------------------------------------
+            1.800   data required time
+           -3.247   data arrival time
+-----------------------------------------------------------
+            1.447   slack (MET)
+
+
+Startpoint: i_rstgen.i_rstgen_bypass.synch_regs_q_3__reg
+            (rising edge-triggered flip-flop clocked by clk_sys)
+Endpoint: i_croc/i_core_wrap/i_core.cs_registers_i/mscratch_q_17__reg
+          (removal check against rising-edge clock clk_sys)
+Path Group: asynchronous
+Path Type: min
+Corner: tt
+
+   Delay     Time   Description
+-----------------------------------------------------------
+   0.000    0.000   clock clk_sys (rise edge)
+   1.808    1.808   clock network delay (propagated)
+   0.000    1.808 ^ i_rstgen.i_rstgen_bypass.synch_regs_q_3__reg/CK (DFFRQX1)
+   0.251    2.060 ^ i_rstgen.i_rstgen_bypass.synch_regs_q_3__reg/Q (DFFRQX1)
+   0.433    2.492 ^ i_rstgen.i_rstgen_bypass.i_tc_clk_mux2_rst_no/i_mux/Y (MUX2X2)
+   0.302    2.795 ^ wire17346/Y (BUFX16)
+   0.495    3.290 ^ i_croc/i_core_wrap/fanout17266/Y (BUFX1)
+   0.003    3.293 ^ i_croc/i_core_wrap/i_core.cs_registers_i/mscratch_q_17__reg/RB (DFFRQX1)
+            3.293   data arrival time
+
+   0.000    0.000   clock clk_sys (rise edge)
+   1.917    1.917   clock network delay (propagated)
+   0.100    2.017   clock uncertainty
+  -0.037    1.980   clock reconvergence pessimism
+            1.980 ^ i_croc/i_core_wrap/i_core.cs_registers_i/mscratch_q_17__reg/CK (DFFRQX1)
+  -0.170    1.809   library removal time
+            1.809   data required time
+-----------------------------------------------------------
+            1.809   data required time
+           -3.293   data arrival time
+-----------------------------------------------------------
+            1.484   slack (MET)
+
+
+Startpoint: i_rstgen.i_rstgen_bypass.synch_regs_q_3__reg
+            (rising edge-triggered flip-flop clocked by clk_sys)
+Endpoint: i_croc/i_core_wrap/i_core.cs_registers_i/gen_trigger_regs.g_dbg_tmatch_reg[0].u_tmatch_value_csr.rd_data_o_7__reg
+          (removal check against rising-edge clock clk_sys)
+Path Group: asynchronous
+Path Type: min
+Corner: tt
+
+   Delay     Time   Description
+-----------------------------------------------------------
+   0.000    0.000   clock clk_sys (rise edge)
+   1.808    1.808   clock network delay (propagated)
+   0.000    1.808 ^ i_rstgen.i_rstgen_bypass.synch_regs_q_3__reg/CK (DFFRQX1)
+   0.251    2.060 ^ i_rstgen.i_rstgen_bypass.synch_regs_q_3__reg/Q (DFFRQX1)
+   0.433    2.492 ^ i_rstgen.i_rstgen_bypass.i_tc_clk_mux2_rst_no/i_mux/Y (MUX2X2)
+   0.302    2.795 ^ wire17346/Y (BUFX16)
+   0.495    3.290 ^ i_croc/i_core_wrap/fanout17266/Y (BUFX1)
+   0.003    3.293 ^ i_croc/i_core_wrap/i_core.cs_registers_i/gen_trigger_regs.g_dbg_tmatch_reg[0].u_tmatch_value_csr.rd_data_o_7__reg/RB (DFFRQX1)
+            3.293   data arrival time
+
+   0.000    0.000   clock clk_sys (rise edge)
+   1.916    1.916   clock network delay (propagated)
+   0.100    2.016   clock uncertainty
+  -0.037    1.980   clock reconvergence pessimism
+            1.980 ^ i_croc/i_core_wrap/i_core.cs_registers_i/gen_trigger_regs.g_dbg_tmatch_reg[0].u_tmatch_value_csr.rd_data_o_7__reg/CK (DFFRQX1)
+  -0.170    1.809   library removal time
+            1.809   data required time
+-----------------------------------------------------------
+            1.809   data required time
+           -3.293   data arrival time
+-----------------------------------------------------------
+            1.484   slack (MET)
+
+
+Startpoint: i_rstgen.i_rstgen_bypass.synch_regs_q_3__reg
+            (rising edge-triggered flip-flop clocked by clk_sys)
+Endpoint: i_croc/i_core_wrap/i_core.cs_registers_i/mstatus_q_2__reg
+          (removal check against rising-edge clock clk_sys)
+Path Group: asynchronous
+Path Type: min
+Corner: tt
+
+   Delay     Time   Description
+-----------------------------------------------------------
+   0.000    0.000   clock clk_sys (rise edge)
+   1.808    1.808   clock network delay (propagated)
+   0.000    1.808 ^ i_rstgen.i_rstgen_bypass.synch_regs_q_3__reg/CK (DFFRQX1)
+   0.251    2.060 ^ i_rstgen.i_rstgen_bypass.synch_regs_q_3__reg/Q (DFFRQX1)
+   0.433    2.492 ^ i_rstgen.i_rstgen_bypass.i_tc_clk_mux2_rst_no/i_mux/Y (MUX2X2)
+   0.302    2.795 ^ wire17346/Y (BUFX16)
+   0.495    3.290 ^ i_croc/i_core_wrap/fanout17266/Y (BUFX1)
+   0.003    3.293 ^ i_croc/i_core_wrap/i_core.cs_registers_i/mstatus_q_2__reg/RB (DFFRQX1)
+            3.293   data arrival time
+
+   0.000    0.000   clock clk_sys (rise edge)
+   1.907    1.907   clock network delay (propagated)
+   0.100    2.007   clock uncertainty
+  -0.037    1.970   clock reconvergence pessimism
+            1.970 ^ i_croc/i_core_wrap/i_core.cs_registers_i/mstatus_q_2__reg/CK (DFFRQX1)
+  -0.171    1.799   library removal time
+            1.799   data required time
+-----------------------------------------------------------
+            1.799   data required time
+           -3.293   data arrival time
+-----------------------------------------------------------
+            1.494   slack (MET)
+
+
+Startpoint: i_rstgen.i_rstgen_bypass.synch_regs_q_3__reg
+            (rising edge-triggered flip-flop clocked by clk_sys)
+Endpoint: i_croc/i_core_wrap/i_core.if_stage_i.prefetch_buffer_i.fifo_i.rdata_q_9__reg
+          (removal check against rising-edge clock clk_sys)
+Path Group: asynchronous
+Path Type: min
+Corner: tt
+
+   Delay     Time   Description
+-----------------------------------------------------------
+   0.000    0.000   clock clk_sys (rise edge)
+   1.808    1.808   clock network delay (propagated)
+   0.000    1.808 ^ i_rstgen.i_rstgen_bypass.synch_regs_q_3__reg/CK (DFFRQX1)
+   0.251    2.060 ^ i_rstgen.i_rstgen_bypass.synch_regs_q_3__reg/Q (DFFRQX1)
+   0.433    2.492 ^ i_rstgen.i_rstgen_bypass.i_tc_clk_mux2_rst_no/i_mux/Y (MUX2X2)
+   0.302    2.795 ^ wire17346/Y (BUFX16)
+   0.516    3.310 ^ i_croc/i_core_wrap/fanout17305/Y (BUFX1)
+   0.001    3.311 ^ i_croc/i_core_wrap/i_core.if_stage_i.prefetch_buffer_i.fifo_i.rdata_q_9__reg/RB (DFFRQX1)
+            3.311   data arrival time
+
+   0.000    0.000   clock clk_sys (rise edge)
+   1.921    1.921   clock network delay (propagated)
+   0.100    2.021   clock uncertainty
+  -0.037    1.984   clock reconvergence pessimism
+            1.984 ^ i_croc/i_core_wrap/i_core.if_stage_i.prefetch_buffer_i.fifo_i.rdata_q_9__reg/CK (DFFRQX1)
+  -0.176    1.808   library removal time
+            1.808   data required time
+-----------------------------------------------------------
+            1.808   data required time
+           -3.311   data arrival time
+-----------------------------------------------------------
+            1.503   slack (MET)
+
+
+Startpoint: i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_src/i_sync/reg_q_0__reg
+            (rising edge-triggered flip-flop clocked by clk_jtg)
+Endpoint: i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_src/i_sync/reg_q_1__reg
+          (rising edge-triggered flip-flop clocked by clk_jtg)
+Path Group: clk_jtg
+Path Type: min
+Corner: tt
+
+   Delay     Time   Description
+-----------------------------------------------------------
+   0.000    0.000   clock clk_jtg (rise edge)
+   1.361    1.361   clock network delay (propagated)
+   0.000    1.361 ^ i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_src/i_sync/reg_q_0__reg/CK (DFFRQX1)
+   0.221    1.582 v i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_src/i_sync/reg_q_0__reg/Q (DFFRQX1)
+   0.000    1.582 v i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_src/i_sync/reg_q_1__reg/D (DFFRQX1)
+            1.582   data arrival time
+
+   0.000    0.000   clock clk_jtg (rise edge)
+   1.421    1.421   clock network delay (propagated)
+   0.100    1.521   clock uncertainty
+  -0.053    1.468   clock reconvergence pessimism
+            1.468 ^ i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_src/i_sync/reg_q_1__reg/CK (DFFRQX1)
+   0.021    1.489   library hold time
+            1.489   data required time
+-----------------------------------------------------------
+            1.489   data required time
+           -1.582   data arrival time
+-----------------------------------------------------------
+            0.093   slack (MET)
+
+
+Startpoint: i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_cdc_reset_ctrlr/i_cdc_reset_ctrlr_half_a/i_state_transition_cdc_dst/i_sync/reg_q_0__reg
+            (rising edge-triggered flip-flop clocked by clk_jtg)
+Endpoint: i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_cdc_reset_ctrlr/i_cdc_reset_ctrlr_half_a/i_state_transition_cdc_dst/i_sync/serial_o_reg
+          (rising edge-triggered flip-flop clocked by clk_jtg)
+Path Group: clk_jtg
+Path Type: min
+Corner: tt
+
+   Delay     Time   Description
+-----------------------------------------------------------
+   0.000    0.000   clock clk_jtg (rise edge)
+   1.359    1.359   clock network delay (propagated)
+   0.000    1.359 ^ i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_cdc_reset_ctrlr/i_cdc_reset_ctrlr_half_a/i_state_transition_cdc_dst/i_sync/reg_q_0__reg/CK (DFFRQX1)
+   0.224    1.583 v i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_cdc_reset_ctrlr/i_cdc_reset_ctrlr_half_a/i_state_transition_cdc_dst/i_sync/reg_q_0__reg/Q (DFFRQX1)
+   0.000    1.583 v i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_cdc_reset_ctrlr/i_cdc_reset_ctrlr_half_a/i_state_transition_cdc_dst/i_sync/serial_o_reg/D (DFFRQX1)
+            1.583   data arrival time
+
+   0.000    0.000   clock clk_jtg (rise edge)
+   1.420    1.420   clock network delay (propagated)
+   0.100    1.520   clock uncertainty
+  -0.053    1.467   clock reconvergence pessimism
+            1.467 ^ i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_cdc_reset_ctrlr/i_cdc_reset_ctrlr_half_a/i_state_transition_cdc_dst/i_sync/serial_o_reg/CK (DFFRQX1)
+   0.022    1.489   library hold time
+            1.489   data required time
+-----------------------------------------------------------
+            1.489   data required time
+           -1.583   data arrival time
+-----------------------------------------------------------
+            0.094   slack (MET)
+
+
+Startpoint: i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_resp/i_cdc_reset_ctrlr/i_cdc_reset_ctrlr_half_b/i_state_transition_cdc_dst/i_sync/reg_q_0__reg
+            (rising edge-triggered flip-flop clocked by clk_jtg)
+Endpoint: i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_resp/i_cdc_reset_ctrlr/i_cdc_reset_ctrlr_half_b/i_state_transition_cdc_dst/i_sync/serial_o_reg
+          (rising edge-triggered flip-flop clocked by clk_jtg)
+Path Group: clk_jtg
+Path Type: min
+Corner: tt
+
+   Delay     Time   Description
+-----------------------------------------------------------
+   0.000    0.000   clock clk_jtg (rise edge)
+   1.357    1.357   clock network delay (propagated)
+   0.000    1.357 ^ i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_resp/i_cdc_reset_ctrlr/i_cdc_reset_ctrlr_half_b/i_state_transition_cdc_dst/i_sync/reg_q_0__reg/CK (DFFRQX1)
+   0.221    1.578 v i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_resp/i_cdc_reset_ctrlr/i_cdc_reset_ctrlr_half_b/i_state_transition_cdc_dst/i_sync/reg_q_0__reg/Q (DFFRQX1)
+   0.000    1.578 v i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_resp/i_cdc_reset_ctrlr/i_cdc_reset_ctrlr_half_b/i_state_transition_cdc_dst/i_sync/serial_o_reg/D (DFFRQX1)
+            1.578   data arrival time
+
+   0.000    0.000   clock clk_jtg (rise edge)
+   1.420    1.420   clock network delay (propagated)
+   0.100    1.520   clock uncertainty
+  -0.063    1.457   clock reconvergence pessimism
+            1.457 ^ i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_resp/i_cdc_reset_ctrlr/i_cdc_reset_ctrlr_half_b/i_state_transition_cdc_dst/i_sync/serial_o_reg/CK (DFFRQX1)
+   0.021    1.479   library hold time
+            1.479   data required time
+-----------------------------------------------------------
+            1.479   data required time
+           -1.578   data arrival time
+-----------------------------------------------------------
+            0.099   slack (MET)
+
+
+Startpoint: i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_src/i_sync/reg_q_1__reg
+            (rising edge-triggered flip-flop clocked by clk_jtg)
+Endpoint: i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_src/i_sync/serial_o_reg
+          (rising edge-triggered flip-flop clocked by clk_jtg)
+Path Group: clk_jtg
+Path Type: min
+Corner: tt
+
+   Delay     Time   Description
+-----------------------------------------------------------
+   0.000    0.000   clock clk_jtg (rise edge)
+   1.359    1.359   clock network delay (propagated)
+   0.000    1.359 ^ i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_src/i_sync/reg_q_1__reg/CK (DFFRQX1)
+   0.221    1.580 v i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_src/i_sync/reg_q_1__reg/Q (DFFRQX1)
+   0.000    1.580 v i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_src/i_sync/serial_o_reg/D (DFFRQX1)
+            1.580   data arrival time
+
+   0.000    0.000   clock clk_jtg (rise edge)
+   1.421    1.421   clock network delay (propagated)
+   0.100    1.521   clock uncertainty
+  -0.062    1.459   clock reconvergence pessimism
+            1.459 ^ i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_src/i_sync/serial_o_reg/CK (DFFRQX1)
+   0.021    1.480   library hold time
+            1.480   data required time
+-----------------------------------------------------------
+            1.480   data required time
+           -1.580   data arrival time
+-----------------------------------------------------------
+            0.100   slack (MET)
+
+
+Startpoint: i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_resp/i_dst/i_sync/reg_q_0__reg
+            (rising edge-triggered flip-flop clocked by clk_jtg)
+Endpoint: i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_resp/i_dst/i_sync/reg_q_1__reg
+          (rising edge-triggered flip-flop clocked by clk_jtg)
+Path Group: clk_jtg
+Path Type: min
+Corner: tt
+
+   Delay     Time   Description
+-----------------------------------------------------------
+   0.000    0.000   clock clk_jtg (rise edge)
+   1.358    1.358   clock network delay (propagated)
+   0.000    1.358 ^ i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_resp/i_dst/i_sync/reg_q_0__reg/CK (DFFRQX1)
+   0.225    1.583 v i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_resp/i_dst/i_sync/reg_q_0__reg/Q (DFFRQX1)
+   0.000    1.583 v i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_resp/i_dst/i_sync/reg_q_1__reg/D (DFFRQX1)
+            1.583   data arrival time
+
+   0.000    0.000   clock clk_jtg (rise edge)
+   1.421    1.421   clock network delay (propagated)
+   0.100    1.521   clock uncertainty
+  -0.063    1.458   clock reconvergence pessimism
+            1.458 ^ i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_resp/i_dst/i_sync/reg_q_1__reg/CK (DFFRQX1)
+   0.022    1.480   library hold time
+            1.480   data required time
+-----------------------------------------------------------
+            1.480   data required time
+           -1.583   data arrival time
+-----------------------------------------------------------
+            0.103   slack (MET)
+
+
+Startpoint: i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_cdc_reset_ctrlr/i_cdc_reset_ctrlr_half_a/i_state_transition_cdc_src/i_sync/reg_q_0__reg
+            (rising edge-triggered flip-flop clocked by clk_jtg)
+Endpoint: i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_cdc_reset_ctrlr/i_cdc_reset_ctrlr_half_a/i_state_transition_cdc_src/i_sync/serial_o_reg
+          (rising edge-triggered flip-flop clocked by clk_jtg)
+Path Group: clk_jtg
+Path Type: min
+Corner: tt
+
+   Delay     Time   Description
+-----------------------------------------------------------
+   0.000    0.000   clock clk_jtg (rise edge)
+   1.358    1.358   clock network delay (propagated)
+   0.000    1.358 ^ i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_cdc_reset_ctrlr/i_cdc_reset_ctrlr_half_a/i_state_transition_cdc_src/i_sync/reg_q_0__reg/CK (DFFRQX1)
+   0.226    1.584 v i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_cdc_reset_ctrlr/i_cdc_reset_ctrlr_half_a/i_state_transition_cdc_src/i_sync/reg_q_0__reg/Q (DFFRQX1)
+   0.000    1.584 v i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_cdc_reset_ctrlr/i_cdc_reset_ctrlr_half_a/i_state_transition_cdc_src/i_sync/serial_o_reg/D (DFFRQX1)
+            1.584   data arrival time
+
+   0.000    0.000   clock clk_jtg (rise edge)
+   1.421    1.421   clock network delay (propagated)
+   0.100    1.521   clock uncertainty
+  -0.063    1.458   clock reconvergence pessimism
+            1.458 ^ i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_cdc_reset_ctrlr/i_cdc_reset_ctrlr_half_a/i_state_transition_cdc_src/i_sync/serial_o_reg/CK (DFFRQX1)
+   0.022    1.480   library hold time
+            1.480   data required time
+-----------------------------------------------------------
+            1.480   data required time
+           -1.584   data arrival time
+-----------------------------------------------------------
+            0.104   slack (MET)
+
+
+Startpoint: i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_resp/i_dst/i_sync/reg_q_1__reg
+            (rising edge-triggered flip-flop clocked by clk_jtg)
+Endpoint: i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_resp/i_dst/i_sync/serial_o_reg
+          (rising edge-triggered flip-flop clocked by clk_jtg)
+Path Group: clk_jtg
+Path Type: min
+Corner: tt
+
+   Delay     Time   Description
+-----------------------------------------------------------
+   0.000    0.000   clock clk_jtg (rise edge)
+   1.358    1.358   clock network delay (propagated)
+   0.000    1.358 ^ i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_resp/i_dst/i_sync/reg_q_1__reg/CK (DFFRQX1)
+   0.227    1.585 v i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_resp/i_dst/i_sync/reg_q_1__reg/Q (DFFRQX1)
+   0.000    1.585 v i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_resp/i_dst/i_sync/serial_o_reg/D (DFFRQX1)
+            1.585   data arrival time
+
+   0.000    0.000   clock clk_jtg (rise edge)
+   1.421    1.421   clock network delay (propagated)
+   0.100    1.521   clock uncertainty
+  -0.063    1.458   clock reconvergence pessimism
+            1.458 ^ i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_resp/i_dst/i_sync/serial_o_reg/CK (DFFRQX1)
+   0.022    1.480   library hold time
+            1.480   data required time
+-----------------------------------------------------------
+            1.480   data required time
+           -1.585   data arrival time
+-----------------------------------------------------------
+            0.105   slack (MET)
+
+
+Startpoint: i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_resp/i_cdc_reset_ctrlr/i_cdc_reset_ctrlr_half_b/i_state_transition_cdc_src/i_sync/reg_q_0__reg
+            (rising edge-triggered flip-flop clocked by clk_jtg)
+Endpoint: i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_resp/i_cdc_reset_ctrlr/i_cdc_reset_ctrlr_half_b/i_state_transition_cdc_src/i_sync/serial_o_reg
+          (rising edge-triggered flip-flop clocked by clk_jtg)
+Path Group: clk_jtg
+Path Type: min
+Corner: tt
+
+   Delay     Time   Description
+-----------------------------------------------------------
+   0.000    0.000   clock clk_jtg (rise edge)
+   1.357    1.357   clock network delay (propagated)
+   0.000    1.357 ^ i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_resp/i_cdc_reset_ctrlr/i_cdc_reset_ctrlr_half_b/i_state_transition_cdc_src/i_sync/reg_q_0__reg/CK (DFFRQX1)
+   0.226    1.583 v i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_resp/i_cdc_reset_ctrlr/i_cdc_reset_ctrlr_half_b/i_state_transition_cdc_src/i_sync/reg_q_0__reg/Q (DFFRQX1)
+   0.000    1.583 v i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_resp/i_cdc_reset_ctrlr/i_cdc_reset_ctrlr_half_b/i_state_transition_cdc_src/i_sync/serial_o_reg/D (DFFRQX1)
+            1.583   data arrival time
+
+   0.000    0.000   clock clk_jtg (rise edge)
+   1.420    1.420   clock network delay (propagated)
+   0.100    1.520   clock uncertainty
+  -0.063    1.457   clock reconvergence pessimism
+            1.457 ^ i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_resp/i_cdc_reset_ctrlr/i_cdc_reset_ctrlr_half_b/i_state_transition_cdc_src/i_sync/serial_o_reg/CK (DFFRQX1)
+   0.021    1.478   library hold time
+            1.478   data required time
+-----------------------------------------------------------
+            1.478   data required time
+           -1.583   data arrival time
+-----------------------------------------------------------
+            0.105   slack (MET)
+
+
+Startpoint: i_croc/i_dmi_jtag/i_dmi_jtag_tap.idcode_q_8__reg
+            (rising edge-triggered flip-flop clocked by clk_jtg)
+Endpoint: i_croc/i_dmi_jtag/i_dmi_jtag_tap.idcode_q_7__reg
+          (rising edge-triggered flip-flop clocked by clk_jtg)
+Path Group: clk_jtg
+Path Type: min
+Corner: tt
+
+   Delay     Time   Description
+-----------------------------------------------------------
+   0.000    0.000   clock clk_jtg (rise edge)
+   1.359    1.359   clock network delay (propagated)
+   0.000    1.359 ^ i_croc/i_dmi_jtag/i_dmi_jtag_tap.idcode_q_8__reg/CK (DFFRQX1)
+   0.236    1.594 v i_croc/i_dmi_jtag/i_dmi_jtag_tap.idcode_q_8__reg/Q (DFFRQX1)
+   0.055    1.650 ^ i_croc/i_dmi_jtag/_0747_/Y (AOI22X1P5)
+   0.043    1.693 v i_croc/i_dmi_jtag/_0748_/Y (NOR2X1)
+   0.000    1.693 v i_croc/i_dmi_jtag/i_dmi_jtag_tap.idcode_q_7__reg/D (DFFRQX1)
+            1.693   data arrival time
+
+   0.000    0.000   clock clk_jtg (rise edge)
+   1.437    1.437   clock network delay (propagated)
+   0.100    1.537   clock uncertainty
+  -0.053    1.484   clock reconvergence pessimism
+            1.484 ^ i_croc/i_dmi_jtag/i_dmi_jtag_tap.idcode_q_7__reg/CK (DFFRQX1)
+   0.025    1.509   library hold time
+            1.509   data required time
+-----------------------------------------------------------
+            1.509   data required time
+           -1.693   data arrival time
+-----------------------------------------------------------
+            0.184   slack (MET)
+
+
+Startpoint: i_croc/i_dmi_jtag/i_dmi_jtag_tap.idcode_q_29__reg
+            (rising edge-triggered flip-flop clocked by clk_jtg)
+Endpoint: i_croc/i_dmi_jtag/i_dmi_jtag_tap.idcode_q_28__reg
+          (rising edge-triggered flip-flop clocked by clk_jtg)
+Path Group: clk_jtg
+Path Type: min
+Corner: tt
+
+   Delay     Time   Description
+-----------------------------------------------------------
+   0.000    0.000   clock clk_jtg (rise edge)
+   1.362    1.362   clock network delay (propagated)
+   0.000    1.362 ^ i_croc/i_dmi_jtag/i_dmi_jtag_tap.idcode_q_29__reg/CK (DFFRQX1)
+   0.256    1.619 ^ i_croc/i_dmi_jtag/i_dmi_jtag_tap.idcode_q_29__reg/Q (DFFRQX1)
+   0.077    1.696 v i_croc/i_dmi_jtag/_0722_/Y (OAOI211X1)
+   0.000    1.696 v i_croc/i_dmi_jtag/i_dmi_jtag_tap.idcode_q_28__reg/D (DFFRQX1)
+            1.696   data arrival time
+
+   0.000    0.000   clock clk_jtg (rise edge)
+   1.437    1.437   clock network delay (propagated)
+   0.100    1.537   clock uncertainty
+  -0.053    1.484   clock reconvergence pessimism
+            1.484 ^ i_croc/i_dmi_jtag/i_dmi_jtag_tap.idcode_q_28__reg/CK (DFFRQX1)
+   0.023    1.507   library hold time
+            1.507   data required time
+-----------------------------------------------------------
+            1.507   data required time
+           -1.696   data arrival time
+-----------------------------------------------------------
+            0.189   slack (MET)
+
+
+Startpoint: gpio_i_6_ (input port clocked by clk_sys)
+Endpoint: i_croc/i_gpio/gen_gpios[6].i_sync/reg_q_0__reg
+          (rising edge-triggered flip-flop clocked by clk_sys)
+Path Group: clk_sys
+Path Type: min
+Corner: tt
+
+   Delay     Time   Description
+-----------------------------------------------------------
+   0.000    0.000   clock clk_sys (rise edge)
+   0.000    0.000   clock network delay (propagated)
+   2.000    2.000 v input external delay
+   0.082    2.082 v gpio_i_6_ (in)
+   0.000    2.082 v i_croc/i_gpio/gen_gpios[6].i_sync/reg_q_0__reg/D (DFFRQX1)
+            2.082   data arrival time
+
+   0.000    0.000   clock clk_sys (rise edge)
+   1.926    1.926   clock network delay (propagated)
+   0.100    2.026   clock uncertainty
+   0.000    2.026   clock reconvergence pessimism
+            2.026 ^ i_croc/i_gpio/gen_gpios[6].i_sync/reg_q_0__reg/CK (DFFRQX1)
+   0.009    2.035   library hold time
+            2.035   data required time
+-----------------------------------------------------------
+            2.035   data required time
+           -2.082   data arrival time
+-----------------------------------------------------------
+            0.048   slack (MET)
+
+
+Startpoint: gpio_i_2_ (input port clocked by clk_sys)
+Endpoint: i_croc/i_gpio/gen_gpios[2].i_sync/reg_q_0__reg
+          (rising edge-triggered flip-flop clocked by clk_sys)
+Path Group: clk_sys
+Path Type: min
+Corner: tt
+
+   Delay     Time   Description
+-----------------------------------------------------------
+   0.000    0.000   clock clk_sys (rise edge)
+   0.000    0.000   clock network delay (propagated)
+   2.000    2.000 v input external delay
+   0.083    2.083 v gpio_i_2_ (in)
+   0.000    2.083 v i_croc/i_gpio/gen_gpios[2].i_sync/reg_q_0__reg/D (DFFRQX1)
+            2.083   data arrival time
+
+   0.000    0.000   clock clk_sys (rise edge)
+   1.926    1.926   clock network delay (propagated)
+   0.100    2.026   clock uncertainty
+   0.000    2.026   clock reconvergence pessimism
+            2.026 ^ i_croc/i_gpio/gen_gpios[2].i_sync/reg_q_0__reg/CK (DFFRQX1)
+   0.009    2.034   library hold time
+            2.034   data required time
+-----------------------------------------------------------
+            2.034   data required time
+           -2.083   data arrival time
+-----------------------------------------------------------
+            0.049   slack (MET)
+
+
+Startpoint: gpio_i_12_ (input port clocked by clk_sys)
+Endpoint: i_croc/i_gpio/gen_gpios[12].i_sync/reg_q_0__reg
+          (rising edge-triggered flip-flop clocked by clk_sys)
+Path Group: clk_sys
+Path Type: min
+Corner: tt
+
+   Delay     Time   Description
+-----------------------------------------------------------
+   0.000    0.000   clock clk_sys (rise edge)
+   0.000    0.000   clock network delay (propagated)
+   2.000    2.000 v input external delay
+   0.085    2.085 v gpio_i_12_ (in)
+   0.000    2.085 v i_croc/i_gpio/gen_gpios[12].i_sync/reg_q_0__reg/D (DFFRQX1)
+            2.085   data arrival time
+
+   0.000    0.000   clock clk_sys (rise edge)
+   1.926    1.926   clock network delay (propagated)
+   0.100    2.026   clock uncertainty
+   0.000    2.026   clock reconvergence pessimism
+            2.026 ^ i_croc/i_gpio/gen_gpios[12].i_sync/reg_q_0__reg/CK (DFFRQX1)
+   0.009    2.034   library hold time
+            2.034   data required time
+-----------------------------------------------------------
+            2.034   data required time
+           -2.085   data arrival time
+-----------------------------------------------------------
+            0.050   slack (MET)
+
+
+Startpoint: i_user/i_axi4_to_obi/obi_req_o[17]_reg
+            (rising edge-triggered flip-flop clocked by clk_sys)
+Endpoint: i_croc/gen_sram_bank[2].i_sram/gen_512x32xBx1.i_cut
+          (rising edge-triggered flip-flop clocked by clk_sys)
+Path Group: clk_sys
+Path Type: min
+Corner: tt
+
+   Delay     Time   Description
+-----------------------------------------------------------
+   0.000    0.000   clock clk_sys (rise edge)
+   1.789    1.789   clock network delay (propagated)
+   0.000    1.789 ^ i_user/i_axi4_to_obi/obi_req_o[17]_reg/CK (DFFRQX1)
+   0.422    2.211 v i_user/i_axi4_to_obi/obi_req_o[17]_reg/Q (DFFRQX1)
+   0.160    2.371 ^ i_croc/_4870_/Y (AOI31X1)
+   0.098    2.470 v i_croc/_4872_/Y (OAI22X1)
+   0.000    2.470 v i_croc/gen_sram_bank[2].i_sram/gen_512x32xBx1.i_cut/A_DIN[14] (RM_IHPSG13_1P_512x32_c2_bm_bist)
+            2.470   data arrival time
+
+   0.000    0.000   clock clk_sys (rise edge)
+   1.875    1.875   clock network delay (propagated)
+   0.100    1.975   clock uncertainty
+   0.000    1.975   clock reconvergence pessimism
+            1.975 ^ i_croc/gen_sram_bank[2].i_sram/gen_512x32xBx1.i_cut/A_CLK (RM_IHPSG13_1P_512x32_c2_bm_bist)
+   0.444    2.418   library hold time
+            2.418   data required time
+-----------------------------------------------------------
+            2.418   data required time
+           -2.470   data arrival time
+-----------------------------------------------------------
+            0.051   slack (MET)
+
+
+Startpoint: gpio_i_10_ (input port clocked by clk_sys)
+Endpoint: i_croc/i_gpio/gen_gpios[10].i_sync/reg_q_0__reg
+          (rising edge-triggered flip-flop clocked by clk_sys)
+Path Group: clk_sys
+Path Type: min
+Corner: tt
+
+   Delay     Time   Description
+-----------------------------------------------------------
+   0.000    0.000   clock clk_sys (rise edge)
+   0.000    0.000   clock network delay (propagated)
+   2.000    2.000 v input external delay
+   0.087    2.087 v gpio_i_10_ (in)
+   0.000    2.087 v i_croc/i_gpio/gen_gpios[10].i_sync/reg_q_0__reg/D (DFFRQX1)
+            2.087   data arrival time
+
+   0.000    0.000   clock clk_sys (rise edge)
+   1.925    1.925   clock network delay (propagated)
+   0.100    2.025   clock uncertainty
+   0.000    2.025   clock reconvergence pessimism
+            2.025 ^ i_croc/i_gpio/gen_gpios[10].i_sync/reg_q_0__reg/CK (DFFRQX1)
+   0.008    2.034   library hold time
+            2.034   data required time
+-----------------------------------------------------------
+            2.034   data required time
+           -2.087   data arrival time
+-----------------------------------------------------------
+            0.054   slack (MET)
+
+
+Startpoint: gpio_i_9_ (input port clocked by clk_sys)
+Endpoint: i_croc/i_gpio/gen_gpios[9].i_sync/reg_q_0__reg
+          (rising edge-triggered flip-flop clocked by clk_sys)
+Path Group: clk_sys
+Path Type: min
+Corner: tt
+
+   Delay     Time   Description
+-----------------------------------------------------------
+   0.000    0.000   clock clk_sys (rise edge)
+   0.000    0.000   clock network delay (propagated)
+   2.000    2.000 v input external delay
+   0.087    2.087 v gpio_i_9_ (in)
+   0.000    2.087 v i_croc/i_gpio/gen_gpios[9].i_sync/reg_q_0__reg/D (DFFRQX1)
+            2.087   data arrival time
+
+   0.000    0.000   clock clk_sys (rise edge)
+   1.926    1.926   clock network delay (propagated)
+   0.100    2.026   clock uncertainty
+   0.000    2.026   clock reconvergence pessimism
+            2.026 ^ i_croc/i_gpio/gen_gpios[9].i_sync/reg_q_0__reg/CK (DFFRQX1)
+   0.008    2.034   library hold time
+            2.034   data required time
+-----------------------------------------------------------
+            2.034   data required time
+           -2.087   data arrival time
+-----------------------------------------------------------
+            0.054   slack (MET)
+
+
+Startpoint: gpio_i_15_ (input port clocked by clk_sys)
+Endpoint: i_croc/i_gpio/gen_gpios[15].i_sync/reg_q_0__reg
+          (rising edge-triggered flip-flop clocked by clk_sys)
+Path Group: clk_sys
+Path Type: min
+Corner: tt
+
+   Delay     Time   Description
+-----------------------------------------------------------
+   0.000    0.000   clock clk_sys (rise edge)
+   0.000    0.000   clock network delay (propagated)
+   2.000    2.000 v input external delay
+   0.089    2.089 v gpio_i_15_ (in)
+   0.000    2.089 v i_croc/i_gpio/gen_gpios[15].i_sync/reg_q_0__reg/D (DFFRQX1)
+            2.089   data arrival time
+
+   0.000    0.000   clock clk_sys (rise edge)
+   1.927    1.927   clock network delay (propagated)
+   0.100    2.027   clock uncertainty
+   0.000    2.027   clock reconvergence pessimism
+            2.027 ^ i_croc/i_gpio/gen_gpios[15].i_sync/reg_q_0__reg/CK (DFFRQX1)
+   0.008    2.034   library hold time
+            2.034   data required time
+-----------------------------------------------------------
+            2.034   data required time
+           -2.089   data arrival time
+-----------------------------------------------------------
+            0.055   slack (MET)
+
+
+Startpoint: i_user/i_axi4_to_obi/obi_req_o[18]_reg
+            (rising edge-triggered flip-flop clocked by clk_sys)
+Endpoint: i_croc/gen_sram_bank[2].i_sram/gen_512x32xBx1.i_cut
+          (rising edge-triggered flip-flop clocked by clk_sys)
+Path Group: clk_sys
+Path Type: min
+Corner: tt
+
+   Delay     Time   Description
+-----------------------------------------------------------
+   0.000    0.000   clock clk_sys (rise edge)
+   1.789    1.789   clock network delay (propagated)
+   0.000    1.789 ^ i_user/i_axi4_to_obi/obi_req_o[18]_reg/CK (DFFRQX1)
+   0.429    2.218 v i_user/i_axi4_to_obi/obi_req_o[18]_reg/Q (DFFRQX1)
+   0.160    2.378 ^ i_croc/_4875_/Y (AOI31X1)
+   0.097    2.475 v i_croc/_4877_/Y (OAI22X1)
+   0.000    2.475 v i_croc/gen_sram_bank[2].i_sram/gen_512x32xBx1.i_cut/A_DIN[15] (RM_IHPSG13_1P_512x32_c2_bm_bist)
+            2.475   data arrival time
+
+   0.000    0.000   clock clk_sys (rise edge)
+   1.875    1.875   clock network delay (propagated)
+   0.100    1.975   clock uncertainty
+   0.000    1.975   clock reconvergence pessimism
+            1.975 ^ i_croc/gen_sram_bank[2].i_sram/gen_512x32xBx1.i_cut/A_CLK (RM_IHPSG13_1P_512x32_c2_bm_bist)
+   0.444    2.419   library hold time
+            2.419   data required time
+-----------------------------------------------------------
+            2.419   data required time
+           -2.475   data arrival time
+-----------------------------------------------------------
+            0.056   slack (MET)
+
+
+Startpoint: gpio_i_8_ (input port clocked by clk_sys)
+Endpoint: i_croc/i_gpio/gen_gpios[8].i_sync/reg_q_0__reg
+          (rising edge-triggered flip-flop clocked by clk_sys)
+Path Group: clk_sys
+Path Type: min
+Corner: tt
+
+   Delay     Time   Description
+-----------------------------------------------------------
+   0.000    0.000   clock clk_sys (rise edge)
+   0.000    0.000   clock network delay (propagated)
+   2.000    2.000 v input external delay
+   0.090    2.090 v gpio_i_8_ (in)
+   0.000    2.090 v i_croc/i_gpio/gen_gpios[8].i_sync/reg_q_0__reg/D (DFFRQX1)
+            2.090   data arrival time
+
+   0.000    0.000   clock clk_sys (rise edge)
+   1.926    1.926   clock network delay (propagated)
+   0.100    2.026   clock uncertainty
+   0.000    2.026   clock reconvergence pessimism
+            2.026 ^ i_croc/i_gpio/gen_gpios[8].i_sync/reg_q_0__reg/CK (DFFRQX1)
+   0.008    2.033   library hold time
+            2.033   data required time
+-----------------------------------------------------------
+            2.033   data required time
+           -2.090   data arrival time
+-----------------------------------------------------------
+            0.057   slack (MET)
+
+
+Startpoint: gpio_i_14_ (input port clocked by clk_sys)
+Endpoint: i_croc/i_gpio/gen_gpios[14].i_sync/reg_q_0__reg
+          (rising edge-triggered flip-flop clocked by clk_sys)
+Path Group: clk_sys
+Path Type: min
+Corner: tt
+
+   Delay     Time   Description
+-----------------------------------------------------------
+   0.000    0.000   clock clk_sys (rise edge)
+   0.000    0.000   clock network delay (propagated)
+   2.000    2.000 v input external delay
+   0.091    2.091 v gpio_i_14_ (in)
+   0.000    2.091 v i_croc/i_gpio/gen_gpios[14].i_sync/reg_q_0__reg/D (DFFRQX1)
+            2.091   data arrival time
+
+   0.000    0.000   clock clk_sys (rise edge)
+   1.927    1.927   clock network delay (propagated)
+   0.100    2.027   clock uncertainty
+   0.000    2.027   clock reconvergence pessimism
+            2.027 ^ i_croc/i_gpio/gen_gpios[14].i_sync/reg_q_0__reg/CK (DFFRQX1)
+   0.007    2.034   library hold time
+            2.034   data required time
+-----------------------------------------------------------
+            2.034   data required time
+           -2.091   data arrival time
+-----------------------------------------------------------
+            0.057   slack (MET)
+
+

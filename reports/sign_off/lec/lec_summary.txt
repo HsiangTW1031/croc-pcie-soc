@@ -1,0 +1,41 @@
+# Logic equivalence check: croc_pcie_soc RTL (gold) vs synthesized netlist (gate)
+# command : scripts/run_lec.sh
+# tool    : Yosys 0.69 (git sha1 9f75ca1f9, Release, GNU /usr/bin/c++ 13.3.0), EQY (Yosys EQY), solvers: yosys sat, ABC pdr (sby), yices (sby), ABC iprove
+# netlist : blocks/soc_top/syn/out/croc_pcie_soc_yosys.v
+# method  : hierarchical: three modules with ABC, then two EQY runs;
+#           see docs/verification/lec_methodology.md
+
+u_rx_fifo pcie_tl_fifo__i_user_i_pcie_u_tl_u_rx_u_rx_fifo (scripts/lec_cec.sh, ABC iprove): PASS
+  lec_cut: pcie_tl_fifo__i_user_i_pcie_u_tl_u_rx_u_rx_fifo: gold 69656 / gate 69656 flip-flops, 69656 with the same name
+  ABC iprove: UNSATISFIABLE  (Time =   419.85 sec)
+  self-check, netlist \cutd.mem[0]_0_ tied to 0: SATISFIABLE (expected SATISFIABLE)
+u_atu_rd pcie_axi_atu__i_user_i_pcie_u_atu_rd (scripts/lec_cec.sh, ABC iprove): PASS
+  lec_cut: pcie_axi_atu__i_user_i_pcie_u_atu_rd: gold 0 / gate 0 flip-flops, 0 with the same name
+  ABC iprove: UNSATISFIABLE  (Time =     0.34 sec)
+  self-check, netlist output \hit tied to 0: SATISFIABLE (expected SATISFIABLE)
+u_atu_wr pcie_axi_atu__i_user_i_pcie_u_atu_wr (scripts/lec_cec.sh, ABC iprove): PASS
+  lec_cut: pcie_axi_atu__i_user_i_pcie_u_atu_wr: gold 0 / gate 0 flip-flops, 0 with the same name
+  ABC iprove: UNSATISFIABLE  (Time =     0.31 sec)
+  self-check, netlist output \hit tied to 0: SATISFIABLE (expected SATISFIABLE)
+EQY run rx (croc_pcie_soc_rx.eqy): PASS
+  eqy wall 126.00 s, peak 2073632 KB
+EQY run soc (croc_pcie_soc.eqy): PASS
+  eqy wall 7015.31 s, peak 3486432 KB
+  eqy -c wall 1039.68 s, peak 2475108 KB
+LEC result: PASS
+
+partitions: 17784
+  run rx: 1005
+  run soc: 16779
+PASS     17784
+FAIL     0
+UNKNOWN  0
+NOT RUN  0
+  PASS by pdr: 15
+  PASS by sat: 17769
+
+## flip-flop pairing (scripts/lec_names.py)
+total                                                                    95397   94898   94890    672     42
+
+## partitions not proved
+none

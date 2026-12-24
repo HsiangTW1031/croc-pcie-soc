@@ -1,0 +1,77 @@
+# SoC regression: croc_pcie_soc, firmware fw/tests/pcie_soc_test.c on CVE2 + PCIe RC model (UVM, Verilator 5.052 2026-09-05 rev v5.052)
+# command: scripts/run_regression.sh (make -C blocks/soc_top/dv regress SEEDS="1 2 3 4 5 6 7 8 9 10")
+# PASS = "TEST PASSED", firmware return value 0 (CORESTATUS), no assertion / Verilator error
+
+soc_smoke_test             seed=1   PASS
+soc_backpressure_test      seed=1   PASS
+soc_fast_link_test         seed=1   PASS
+soc_ib_single_dw_test      seed=1   PASS
+soc_rand_test              seed=1   PASS
+soc_smoke_test             seed=2   PASS
+soc_backpressure_test      seed=2   PASS
+soc_fast_link_test         seed=2   PASS
+soc_ib_single_dw_test      seed=2   PASS
+soc_rand_test              seed=2   PASS
+soc_smoke_test             seed=3   PASS
+soc_backpressure_test      seed=3   PASS
+soc_fast_link_test         seed=3   PASS
+soc_ib_single_dw_test      seed=3   PASS
+soc_rand_test              seed=3   PASS
+soc_smoke_test             seed=4   PASS
+soc_backpressure_test      seed=4   PASS
+soc_fast_link_test         seed=4   PASS
+soc_ib_single_dw_test      seed=4   PASS
+soc_rand_test              seed=4   PASS
+soc_smoke_test             seed=5   PASS
+soc_backpressure_test      seed=5   PASS
+soc_fast_link_test         seed=5   PASS
+soc_ib_single_dw_test      seed=5   PASS
+soc_rand_test              seed=5   PASS
+soc_smoke_test             seed=6   PASS
+soc_backpressure_test      seed=6   PASS
+soc_fast_link_test         seed=6   PASS
+soc_ib_single_dw_test      seed=6   PASS
+soc_rand_test              seed=6   PASS
+soc_smoke_test             seed=7   PASS
+soc_backpressure_test      seed=7   PASS
+soc_fast_link_test         seed=7   PASS
+soc_ib_single_dw_test      seed=7   PASS
+soc_rand_test              seed=7   PASS
+soc_smoke_test             seed=8   PASS
+soc_backpressure_test      seed=8   PASS
+soc_fast_link_test         seed=8   PASS
+soc_ib_single_dw_test      seed=8   PASS
+soc_rand_test              seed=8   PASS
+soc_smoke_test             seed=9   PASS
+soc_backpressure_test      seed=9   PASS
+soc_fast_link_test         seed=9   PASS
+soc_ib_single_dw_test      seed=9   PASS
+soc_rand_test              seed=9   PASS
+soc_smoke_test             seed=10  PASS
+soc_backpressure_test      seed=10  PASS
+soc_fast_link_test         seed=10  PASS
+soc_ib_single_dw_test      seed=10  PASS
+soc_rand_test              seed=10  PASS
+-> 50 PASS, 0 FAIL
+
+## one run in detail: soc_smoke_test seed 1
+uvm_test_top [TEST] RC: tx_ready 80%, completions 2..40 cycles, split 50% at 64 B, credits PH 32 PD 256 NPH 16 NPD 16 (inf 110000), return 2..20 cycles, BAR0 TLPs <= 32 DW
+@          3164400000 | [UART] pcie_soc_test
+@          5487600000 | [UART] enabled, status 1000307
+uvm_test_top.env.rc.seqr@@fw_s [RC_FW] firmware step 1
+uvm_test_top.env.rc.seqr@@fw_s [RC_FW] firmware step 2
+uvm_test_top.env.rc.seqr@@fw_s [RC_FW] firmware step 3
+uvm_test_top.env.rc.seqr@@fw_s [RC_FW] firmware step 4
+uvm_test_top.env.rc.seqr@@fw_s [RC_FW] firmware step 5
+@          7854800000 | [UART] inbound block ok
+@          9306800000 | [UART] pcie_soc_test 
+@          9313150000 | [CORE] end of code, return value 0x0
+uvm_test_top [TEST] firmware returned 0
+uvm_test_top [TEST] BAR0: 21 MWr TLPs (260 DW), 14 MRd TLPs
+uvm_test_top.env.rc.mon [LINK_MON] TLPs RC->DUT: 164   DUT->RC: 493   FC violations: 0
+uvm_test_top.env.sb [SOC_SB] DUT->RC: 344 MWr, 119 MRd (33 through window 1, 64-bit), 30 Cpl | RC->DUT: 45 requests, 119 Cpl | TLP coverage 76.09%
+uvm_test_top [TEST] *** TEST PASSED ***
+[RC_FW]     5
+[SOC_SB]     1
+[TEST]     4
+- Verilator: $finish at 9ms; walltime 9.316 s; speed 999.791 us/s

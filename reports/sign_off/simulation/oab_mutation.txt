@@ -1,0 +1,25 @@
+# Mutation test: OBI <-> AXI4 / APB4 bridges
+# each mutant: one deliberate bug in blocks/obi_axi_bridge/rtl, the targeted tests run (seed 1);
+# KILLED = a test failed (scoreboard, SVA or RTL assertion). Bridge RTL at the time: same as the
+# committed RTL apart from comments. Mutants are listed in docs/verification/bridge_verification.md.
+
+M1_wrap_as_incr: KILLED
+    oab_a2o_fixed_wrap_test FAIL: UVM_ERROR @ 255000: uvm_test_top.env.a2o_sb [A2O_SB] beat 7: OBI RD addr=10000c10 be=3, expected RD addr=10000c00 be=3
+M2_no_fifo_reserve: KILLED
+    oab_a2o_backpressure_test FAIL: [1085000] %Error: axi4_to_obi.sv:437: Assertion failed in tb_oab.i_a2o.a_rf_room: axi4_to_obi: read data FIFO overflow
+    oab_a2o_long_test PASS
+M3_err_bit0: KILLED
+    oab_o2a_err_test FAIL: UVM_ERROR @ 3495000: uvm_test_top.env.o2a_sb [O2A_SB] OBI err 0 for AXI resp 2
+M4_mixed_dir: KILLED
+    oab_o2a_outstanding_test FAIL: UVM_ERROR @ 355000: uvm_test_top.env.o2a_sb [O2A_SB] AR accepted while 3 writes are outstanding: AXI RD id=0 addr=400000bc len=0 size=0 burst=1 resp0=0
+    oab_o2a_rand_test FAIL: [455000] %Error: obi_to_axi4.sv:299: Assertion failed in tb_oab.i_o2a.a_r_expected: obi_to_axi4: R without an outstanding read
+M5_apb_rd_strb: KILLED
+    oab_o2p_rand_test FAIL: [270000] %Error: oab_apb_if.sv:56: Assertion failed in tb_oab.o2p_apb.a_rd_strb: [SVA] APB pstrb not 0 on a read
+M6_narrow_be_full: KILLED
+    oab_a2o_narrow_test FAIL: UVM_ERROR @ 165000: uvm_test_top.env.a2o_sb [A2O_SB] beat 0: OBI RD addr=10000e0c be=f, expected RD addr=10000e0c be=3
+M7_apb_ready_in_setup: KILLED
+    oab_o2p_rand_test FAIL: [230000] %Error: oab_apb_if.sv:36: Assertion failed in tb_oab.o2p_apb.a_setup_access: [SVA] APB setup phase not followed by its access phase
+M8_bresp_ignore_err: KILLED
+    oab_a2o_err_test FAIL: UVM_ERROR @ 705000: uvm_test_top.env.a2o_sb [A2O_SB] bresp 0, expected 2 (bad size 0, OBI err 1)
+
+mutants: 8, killed: 8, survived: 0

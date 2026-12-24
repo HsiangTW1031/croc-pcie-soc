@@ -6,8 +6,8 @@
 | P1 | Skeleton: vendor Croc unchanged, APSOC-style folder layout, baseline run | Croc's own helloworld passes on Croc's own testbench (`reports/sign_off/simulation/croc_baseline.txt`) | done |
 | P2 | OBI ↔ AXI4 / APB4 bridges (`blocks/obi_axi_bridge/`), own design, with block-level UVM | lint clean; block UVM regression passes | done |
 | P3 | Integration: PCIe TL endpoint in Croc's user domain, SoC top, bare-metal driver | firmware smoke test on the SoC passes | done |
-| P4 | SoC-level UVM: PCIe root-complex link agent + firmware on CVE2 | SoC regression passes (`reports/sign_off/simulation/`) | in progress |
-| P5 | Sign-off with open-source tools: Yosys synthesis, OpenROAD / OpenSTA STA, eqy LEC | reports in `reports/sign_off/{synthesis,timing,lec}` | |
+| P4 | SoC-level UVM: PCIe root-complex link agent + firmware on CVE2 | SoC regression passes (`reports/sign_off/simulation/`) | done |
+| P5 | Sign-off with open-source tools: Yosys synthesis, OpenROAD / OpenSTA STA, eqy LEC | reports in `reports/sign_off/{synthesis,timing,lec}` | done (`docs/verification/summary.md`) |
 
 ## Decisions
 

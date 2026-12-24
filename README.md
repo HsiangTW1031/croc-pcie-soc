@@ -13,7 +13,15 @@ open-source tools only.
   root-complex agent and firmware running on the core (Verilator).
 - **Sign-off:** Yosys synthesis, OpenROAD / OpenSTA timing, eqy equivalence.
 
-Work in progress: see `docs/phase_plan.md`.
+Status: signed off, see `docs/verification/summary.md`.
+
+| Check | Result |
+|---|---|
+| Block UVM (bridges) | 195 / 195 PASS, 8 / 8 mutants caught |
+| SoC UVM (firmware + PCIe RC agent) | 50 / 50 PASS |
+| Synthesis (Yosys, IHP SG13G2) | 5.02 mm² cell area, about 833 k GE without SRAM macros |
+| Timing (OpenROAD placed, OpenSTA) | 40 MHz: setup +0.016 ns, hold +0.052 ns |
+| Equivalence (EQY + ABC) | netlist = RTL, 17,784 / 17,784 partitions proved |
 
 ## Quick start
 
@@ -25,6 +33,16 @@ scripts/bootstrap_check.sh
 
 ```bash
 scripts/run_croc_baseline.sh
+```
+
+```bash
+scripts/run_regression.sh
+```
+
+Every sign-off flow, one after another (several hours):
+
+```bash
+scripts/run_signoff.sh
 ```
 
 ## Layout

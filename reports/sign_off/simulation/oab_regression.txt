@@ -1,0 +1,221 @@
+# Block regression: OBI <-> AXI4 / APB4 bridges (UVM, Verilator 5.052 2026-09-05 rev v5.052)
+# command: scripts/run_regression.sh (make -C blocks/obi_axi_bridge/dv regress_all)
+# PASS = "TEST PASSED" and no assertion / Verilator error in the log
+
+## build m4: MaxTrans 4 (default)
+oab_smoke_test               seed=1   PASS
+oab_o2a_rand_test            seed=1   PASS
+oab_o2a_outstanding_test     seed=1   PASS
+oab_o2a_err_test             seed=1   PASS
+oab_a2o_incr_test            seed=1   PASS
+oab_a2o_fixed_wrap_test      seed=1   PASS
+oab_a2o_narrow_test          seed=1   PASS
+oab_a2o_bad_size_test        seed=1   PASS
+oab_a2o_err_test             seed=1   PASS
+oab_a2o_backpressure_test    seed=1   PASS
+oab_a2o_long_test            seed=1   PASS
+oab_o2p_rand_test            seed=1   PASS
+oab_rand_all_test            seed=1   PASS
+oab_smoke_test               seed=2   PASS
+oab_o2a_rand_test            seed=2   PASS
+oab_o2a_outstanding_test     seed=2   PASS
+oab_o2a_err_test             seed=2   PASS
+oab_a2o_incr_test            seed=2   PASS
+oab_a2o_fixed_wrap_test      seed=2   PASS
+oab_a2o_narrow_test          seed=2   PASS
+oab_a2o_bad_size_test        seed=2   PASS
+oab_a2o_err_test             seed=2   PASS
+oab_a2o_backpressure_test    seed=2   PASS
+oab_a2o_long_test            seed=2   PASS
+oab_o2p_rand_test            seed=2   PASS
+oab_rand_all_test            seed=2   PASS
+oab_smoke_test               seed=3   PASS
+oab_o2a_rand_test            seed=3   PASS
+oab_o2a_outstanding_test     seed=3   PASS
+oab_o2a_err_test             seed=3   PASS
+oab_a2o_incr_test            seed=3   PASS
+oab_a2o_fixed_wrap_test      seed=3   PASS
+oab_a2o_narrow_test          seed=3   PASS
+oab_a2o_bad_size_test        seed=3   PASS
+oab_a2o_err_test             seed=3   PASS
+oab_a2o_backpressure_test    seed=3   PASS
+oab_a2o_long_test            seed=3   PASS
+oab_o2p_rand_test            seed=3   PASS
+oab_rand_all_test            seed=3   PASS
+oab_smoke_test               seed=4   PASS
+oab_o2a_rand_test            seed=4   PASS
+oab_o2a_outstanding_test     seed=4   PASS
+oab_o2a_err_test             seed=4   PASS
+oab_a2o_incr_test            seed=4   PASS
+oab_a2o_fixed_wrap_test      seed=4   PASS
+oab_a2o_narrow_test          seed=4   PASS
+oab_a2o_bad_size_test        seed=4   PASS
+oab_a2o_err_test             seed=4   PASS
+oab_a2o_backpressure_test    seed=4   PASS
+oab_a2o_long_test            seed=4   PASS
+oab_o2p_rand_test            seed=4   PASS
+oab_rand_all_test            seed=4   PASS
+oab_smoke_test               seed=5   PASS
+oab_o2a_rand_test            seed=5   PASS
+oab_o2a_outstanding_test     seed=5   PASS
+oab_o2a_err_test             seed=5   PASS
+oab_a2o_incr_test            seed=5   PASS
+oab_a2o_fixed_wrap_test      seed=5   PASS
+oab_a2o_narrow_test          seed=5   PASS
+oab_a2o_bad_size_test        seed=5   PASS
+oab_a2o_err_test             seed=5   PASS
+oab_a2o_backpressure_test    seed=5   PASS
+oab_a2o_long_test            seed=5   PASS
+oab_o2p_rand_test            seed=5   PASS
+oab_rand_all_test            seed=5   PASS
+-> 65 PASS, 0 FAIL
+
+## build m2: MaxTrans 2 (SoC value)
+oab_smoke_test               seed=1   PASS
+oab_o2a_rand_test            seed=1   PASS
+oab_o2a_outstanding_test     seed=1   PASS
+oab_o2a_err_test             seed=1   PASS
+oab_a2o_incr_test            seed=1   PASS
+oab_a2o_fixed_wrap_test      seed=1   PASS
+oab_a2o_narrow_test          seed=1   PASS
+oab_a2o_bad_size_test        seed=1   PASS
+oab_a2o_err_test             seed=1   PASS
+oab_a2o_backpressure_test    seed=1   PASS
+oab_a2o_long_test            seed=1   PASS
+oab_o2p_rand_test            seed=1   PASS
+oab_rand_all_test            seed=1   PASS
+oab_smoke_test               seed=2   PASS
+oab_o2a_rand_test            seed=2   PASS
+oab_o2a_outstanding_test     seed=2   PASS
+oab_o2a_err_test             seed=2   PASS
+oab_a2o_incr_test            seed=2   PASS
+oab_a2o_fixed_wrap_test      seed=2   PASS
+oab_a2o_narrow_test          seed=2   PASS
+oab_a2o_bad_size_test        seed=2   PASS
+oab_a2o_err_test             seed=2   PASS
+oab_a2o_backpressure_test    seed=2   PASS
+oab_a2o_long_test            seed=2   PASS
+oab_o2p_rand_test            seed=2   PASS
+oab_rand_all_test            seed=2   PASS
+oab_smoke_test               seed=3   PASS
+oab_o2a_rand_test            seed=3   PASS
+oab_o2a_outstanding_test     seed=3   PASS
+oab_o2a_err_test             seed=3   PASS
+oab_a2o_incr_test            seed=3   PASS
+oab_a2o_fixed_wrap_test      seed=3   PASS
+oab_a2o_narrow_test          seed=3   PASS
+oab_a2o_bad_size_test        seed=3   PASS
+oab_a2o_err_test             seed=3   PASS
+oab_a2o_backpressure_test    seed=3   PASS
+oab_a2o_long_test            seed=3   PASS
+oab_o2p_rand_test            seed=3   PASS
+oab_rand_all_test            seed=3   PASS
+oab_smoke_test               seed=4   PASS
+oab_o2a_rand_test            seed=4   PASS
+oab_o2a_outstanding_test     seed=4   PASS
+oab_o2a_err_test             seed=4   PASS
+oab_a2o_incr_test            seed=4   PASS
+oab_a2o_fixed_wrap_test      seed=4   PASS
+oab_a2o_narrow_test          seed=4   PASS
+oab_a2o_bad_size_test        seed=4   PASS
+oab_a2o_err_test             seed=4   PASS
+oab_a2o_backpressure_test    seed=4   PASS
+oab_a2o_long_test            seed=4   PASS
+oab_o2p_rand_test            seed=4   PASS
+oab_rand_all_test            seed=4   PASS
+oab_smoke_test               seed=5   PASS
+oab_o2a_rand_test            seed=5   PASS
+oab_o2a_outstanding_test     seed=5   PASS
+oab_o2a_err_test             seed=5   PASS
+oab_a2o_incr_test            seed=5   PASS
+oab_a2o_fixed_wrap_test      seed=5   PASS
+oab_a2o_narrow_test          seed=5   PASS
+oab_a2o_bad_size_test        seed=5   PASS
+oab_a2o_err_test             seed=5   PASS
+oab_a2o_backpressure_test    seed=5   PASS
+oab_a2o_long_test            seed=5   PASS
+oab_o2p_rand_test            seed=5   PASS
+oab_rand_all_test            seed=5   PASS
+-> 65 PASS, 0 FAIL
+
+## build m1: MaxTrans 1
+oab_smoke_test               seed=1   PASS
+oab_o2a_rand_test            seed=1   PASS
+oab_o2a_outstanding_test     seed=1   PASS
+oab_o2a_err_test             seed=1   PASS
+oab_a2o_incr_test            seed=1   PASS
+oab_a2o_fixed_wrap_test      seed=1   PASS
+oab_a2o_narrow_test          seed=1   PASS
+oab_a2o_bad_size_test        seed=1   PASS
+oab_a2o_err_test             seed=1   PASS
+oab_a2o_backpressure_test    seed=1   PASS
+oab_a2o_long_test            seed=1   PASS
+oab_o2p_rand_test            seed=1   PASS
+oab_rand_all_test            seed=1   PASS
+oab_smoke_test               seed=2   PASS
+oab_o2a_rand_test            seed=2   PASS
+oab_o2a_outstanding_test     seed=2   PASS
+oab_o2a_err_test             seed=2   PASS
+oab_a2o_incr_test            seed=2   PASS
+oab_a2o_fixed_wrap_test      seed=2   PASS
+oab_a2o_narrow_test          seed=2   PASS
+oab_a2o_bad_size_test        seed=2   PASS
+oab_a2o_err_test             seed=2   PASS
+oab_a2o_backpressure_test    seed=2   PASS
+oab_a2o_long_test            seed=2   PASS
+oab_o2p_rand_test            seed=2   PASS
+oab_rand_all_test            seed=2   PASS
+oab_smoke_test               seed=3   PASS
+oab_o2a_rand_test            seed=3   PASS
+oab_o2a_outstanding_test     seed=3   PASS
+oab_o2a_err_test             seed=3   PASS
+oab_a2o_incr_test            seed=3   PASS
+oab_a2o_fixed_wrap_test      seed=3   PASS
+oab_a2o_narrow_test          seed=3   PASS
+oab_a2o_bad_size_test        seed=3   PASS
+oab_a2o_err_test             seed=3   PASS
+oab_a2o_backpressure_test    seed=3   PASS
+oab_a2o_long_test            seed=3   PASS
+oab_o2p_rand_test            seed=3   PASS
+oab_rand_all_test            seed=3   PASS
+oab_smoke_test               seed=4   PASS
+oab_o2a_rand_test            seed=4   PASS
+oab_o2a_outstanding_test     seed=4   PASS
+oab_o2a_err_test             seed=4   PASS
+oab_a2o_incr_test            seed=4   PASS
+oab_a2o_fixed_wrap_test      seed=4   PASS
+oab_a2o_narrow_test          seed=4   PASS
+oab_a2o_bad_size_test        seed=4   PASS
+oab_a2o_err_test             seed=4   PASS
+oab_a2o_backpressure_test    seed=4   PASS
+oab_a2o_long_test            seed=4   PASS
+oab_o2p_rand_test            seed=4   PASS
+oab_rand_all_test            seed=4   PASS
+oab_smoke_test               seed=5   PASS
+oab_o2a_rand_test            seed=5   PASS
+oab_o2a_outstanding_test     seed=5   PASS
+oab_o2a_err_test             seed=5   PASS
+oab_a2o_incr_test            seed=5   PASS
+oab_a2o_fixed_wrap_test      seed=5   PASS
+oab_a2o_narrow_test          seed=5   PASS
+oab_a2o_bad_size_test        seed=5   PASS
+oab_a2o_err_test             seed=5   PASS
+oab_a2o_backpressure_test    seed=5   PASS
+oab_a2o_long_test            seed=5   PASS
+oab_o2p_rand_test            seed=5   PASS
+oab_rand_all_test            seed=5   PASS
+-> 65 PASS, 0 FAIL
+
+## functional coverage, oab_rand_all_test seed 1, build m4
+uvm_test_top.env.cov [COV] functional coverage
+  cg_o2a_txn   100.00 %
+  cg_o2a_req   100.00 %
+  cg_a2o_burst  98.15 %
+  cg_a2o_hs    100.00 %
+  cg_o2p       100.00 %
+uvm_test_top.env.o2a_axi.sub [AXI_SUB] uvm_test_top.env.o2a_axi.sub: 1533 writes, 1467 reads, 192 error responses
+
+## scoreboards, oab_rand_all_test seed 1, build m4
+uvm_test_top.env.a2o_sb [A2O_SB] axi4_to_obi: 500 bursts (273 writes, 227 reads, 28 bad size, 154 with error), 12740 OBI beats, at most 4 OBI outstanding (MaxTrans 4)
+uvm_test_top.env.o2a_sb [O2A_SB] obi_to_axi4: 3000 transactions matched (1533 writes, 1467 reads of which 542 narrow, 192 error responses)
+uvm_test_top.env.o2p_sb [O2P_SB] obi_to_apb4: 1000 transfers matched (50 pslverr, 1932 wait states)

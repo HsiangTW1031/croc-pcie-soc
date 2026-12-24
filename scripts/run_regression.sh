@@ -52,7 +52,7 @@ ver=$("$ROOT/scripts/eda.sh" 'verilator --version')
   grep -A6 "functional coverage" "$OAB/logs/m4/oab_rand_all_test_1.log" | sed 's/^UVM_INFO @ [0-9]*: //' || echo "no log"
   echo
   echo "## scoreboards, oab_rand_all_test seed 1, build m4"
-  grep -h -E "\[(O2A_SB|A2O_SB|O2P_SB)\]" "$OAB/logs/m4/oab_rand_all_test_1.log" | sed 's/^UVM_INFO @ [0-9]*: //' || true
+  grep -h -E "^UVM_INFO.*\[(O2A_SB|A2O_SB|O2P_SB)\]" "$OAB/logs/m4/oab_rand_all_test_1.log" | sed 's/^UVM_INFO @ [0-9]*: //' || true
 } > "$OUT/oab_regression.txt"
 
 # ---- SoC ----

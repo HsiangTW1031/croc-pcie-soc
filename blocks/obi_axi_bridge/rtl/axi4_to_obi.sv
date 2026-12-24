@@ -7,8 +7,9 @@
 // the direction alternates. Restriction that follows: once an AW is taken,
 // no AR is taken until all its W beats have arrived, so a manager must be
 // able to send the W data of an accepted AW without waiting for read data
-// (the PCIe endpoint's M_AXI takes its write data from the received TLP). Each beat of the burst becomes one OBI
-// transaction on the word that holds it:
+// (the PCIe endpoint's M_AXI takes its write data from the received TLP).
+// Each beat of the burst becomes one OBI transaction on the word that holds
+// it:
 //   burst   FIXED, INCR and WRAP (len 1, 3, 7, 15) are supported
 //   size    1, 2 or 4 bytes (up to the bus width); a larger size is
 //           answered with SLVERR without touching OBI

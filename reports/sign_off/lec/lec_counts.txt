@@ -1,0 +1,9 @@
+partitions: 17784
+  run rx: 1005
+  run soc: 16779
+PASS     17784
+FAIL     0
+UNKNOWN  0
+NOT RUN  0
+  PASS by pdr: 15
+  PASS by sat: 17769

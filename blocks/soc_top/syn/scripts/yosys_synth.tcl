@@ -9,8 +9,9 @@
 # Based on Croc's yosys/scripts/yosys_synthesis.tcl and init_tech.tcl
 # (Authors: Philippe Sauter <phsauter@iis.ee.ethz.ch>), Croc 76a7693.
 # Changes: the top is croc_pcie_soc and the file list blocks/soc_top/syn/soc_syn.f;
-# more modules keep their hierarchy (the PCIe endpoint, the bridges, the user
-# domain) for the reports and the equivalence check; no IO cells; an optional
+# more modules keep their hierarchy (the PCIe endpoint, its FIFOs and RAMs,
+# the bridges, the user domain; scripts/kept_modules.tcl) for the reports and
+# the equivalence check; no IO cells; an optional
 # shorter ABC script (SYN_ABC=fast); outputs in blocks/soc_top/syn/{out,reports,tmp}.
 #
 # Run from blocks/soc_top/syn:  yosys -c scripts/yosys_synth.tcl
@@ -66,15 +67,8 @@ yosys read_slang --top $top_design -f $sv_flist \
 cd $syn_dir
 
 # hierarchy kept (Croc's list, plus this project's blocks)
-foreach m {
-  croc_domain croc_pcie_user_domain core_wrap cve2_register_file_ff cve2_cs_registers
-  dmi_jtag dm_top gpio clint bootrom obi_timer croc_idma obi_uart soc_ctrl_regs
-  tc_clk* tc_sram_impl cdc_reset* cdc*phase_* cdc*_src* cdc*_dst* sync
-  obi_to_axi4 axi4_to_obi obi_to_apb4
-  pcie_tl_axi_top pcie_tl_top pcie_tl_rx pcie_tl_tx pcie_tl_requester pcie_tl_completer
-  pcie_tl_cfg_space pcie_axi_regs pcie_axi_atu pcie_axi_ob_wr pcie_axi_ob_rd pcie_axi_ob_arb
-  pcie_axi_ib
-} {
+source $root/blocks/soc_top/syn/scripts/kept_modules.tcl
+foreach m $kept_modules {
   yosys setattr -set keep_hierarchy 1 "t:${m}\$*"
 }
 

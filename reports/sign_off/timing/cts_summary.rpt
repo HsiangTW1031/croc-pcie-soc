@@ -1,0 +1,1171 @@
+croc_pcie_soc placement-based STA (OpenROAD 26Q3-2443-g50432012f): after CTS, before timing repair
+netlist: croc_pcie_soc_yosys.v, propagated clocks after CTS, Steiner wire estimate (Metal3 RC)
+core: 3021.5 x 3020.6 um
+
+== design area / utilisation ==
+
+== worst slack and TNS, all scenes ==
+worst slack max -1.405
+worst slack min 0.011
+tns max -45.012
+tns min 0.000
+
+== clock skew ==
+Clock clk_jtg
+   1.42 source latency i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_resp/i_cdc_reset_ctrlr/i_cdc_reset_ctrlr_half_b/initiator_state_q_3__reg/CK ^
+  -1.34 target latency i_croc/i_dmi_jtag/error_q_1__reg/CK ^
+   0.10 clock uncertainty
+  -0.04 CRPR
+--------------
+   0.13 setup skew
+
+Clock clk_rtc
+No launch/capture paths found.
+
+Clock clk_sys
+   1.99 source latency i_user/i_pcie/u_tl/u_rx/u_rx_fifo/mem[1766]_32__reg/CK ^
+  -1.76 target latency i_user/i_pcie/u_ob_rd/tm_v_14__reg/CK ^
+   0.10 clock uncertainty
+  -0.04 CRPR
+--------------
+   0.29 setup skew
+
+Clock clk_jtg
+   1.34 source latency i_croc/i_dmi_jtag/i_dmi_jtag_tap.jtag_ir_q_2__reg/CK ^
+  -1.65 target latency i_croc/i_dmi_jtag/td_o_reg/CK ^
+  -0.10 clock uncertainty
+  -0.05 CRPR
+--------------
+  -0.45 hold skew
+
+Clock clk_rtc
+No launch/capture paths found.
+
+Clock clk_sys
+   1.76 source latency i_user/i_pcie/u_ob_rd/tm_v_14__reg/CK ^
+  -1.96 target latency i_user/i_pcie/u_ob_rd/u_rbuf/mem[254]_29__reg/CK ^
+  -0.10 clock uncertainty
+  -0.04 CRPR
+--------------
+  -0.34 hold skew
+
+
+== clock latency (min / max insertion delay) ==
+Clock clk_jtg
+rise -> rise
+    min     max
+   0.00    0.00 source latency
+   0.89         network latency i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_cdc_reset_ctrlr/i_cdc_reset_ctrlr_half_a/i_state_transition_cdc_src/i_sync/reg_q_0__reg/CK
+           1.49 network latency i_croc/i_dmi_jtag/td_o_reg/CK
+---------------
+   0.89    1.49 latency
+           0.61 skew
+
+rise -> fall
+    min     max
+   0.00    0.00 source latency
+   1.14         network latency i_croc/i_dmi_jtag/tdo_oe_o_reg/CK
+           1.82 network latency i_croc/i_dmi_jtag/td_o_reg/CK
+---------------
+   1.14    1.82 latency
+           0.68 skew
+
+fall -> rise
+    min     max
+   0.00    0.00 source latency
+   1.05         network latency i_croc/i_dmi_jtag/tdo_oe_o_reg/CK
+           1.65 network latency i_croc/i_dmi_jtag/td_o_reg/CK
+---------------
+   1.05    1.65 latency
+           0.60 skew
+
+fall -> fall
+    min     max
+   0.00    0.00 source latency
+   0.82         network latency i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_cdc_reset_ctrlr/i_cdc_reset_ctrlr_half_a/i_state_transition_cdc_src/i_sync/reg_q_0__reg/CK
+           1.38 network latency i_croc/i_dmi_jtag/td_o_reg/CK
+---------------
+   0.82    1.38 latency
+           0.56 skew
+
+
+Clock clk_rtc
+
+Clock clk_sys
+rise -> rise
+    min     max
+   0.00    0.00 source latency
+   1.18         network latency i_user/i_pcie/u_tl/u_requester/u_p_hdr/mem[1]_10__reg/CK
+           1.99 network latency i_user/i_pcie/u_tl/u_rx/u_rx_fifo/mem[1769]_31__reg/CK
+---------------
+   1.18    1.99 latency
+           0.81 skew
+
+fall -> fall
+    min     max
+   0.00    0.00 source latency
+   1.15         network latency i_user/i_pcie/u_tl/u_requester/u_p_hdr/mem[1]_10__reg/CK
+           1.91 network latency i_user/i_pcie/u_tl/u_rx/u_rx_fifo/mem[1769]_31__reg/CK
+---------------
+   1.15    1.91 latency
+           0.75 skew
+
+
+
+== worst setup endpoint per path group, scene tt ==
+max_delay/setup group asynchronous
+
+                                     Required  Actual
+Endpoint                               Delay   Delay   Slack
+------------------------------------------------------------
+i_user/i_pcie/u_regs/cnt_ob_mrd_19__reg/RB (DFFRQX1)   26.46    6.61   19.85 (MET)
+
+max_delay/setup group path delay
+
+                                     Required  Actual
+Endpoint                               Delay   Delay   Slack
+------------------------------------------------------------
+i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_dst/data_o[24]_reg/D (DFFQX1)    2.93    3.32   -0.39 (VIOLATED)
+
+max_delay/setup group clk_jtg
+
+                                     Required  Actual
+Endpoint                               Delay   Delay   Slack
+------------------------------------------------------------
+jtag_tdo_o (output)                    19.90   15.35    4.55 (MET)
+
+max_delay/setup group clk_sys
+
+                                     Required  Actual
+Endpoint                               Delay   Delay   Slack
+------------------------------------------------------------
+i_user/i_axi4_to_obi/addr_q_19__reg/D (DFFRQX1)   26.68   28.09   -1.40 (VIOLATED)
+
+
+== worst hold endpoint per path group, scene tt ==
+min_delay/hold group asynchronous
+
+                                     Required  Actual
+Endpoint                               Delay   Delay   Slack
+------------------------------------------------------------
+i_user/i_obi_to_axi4/m_axi_wdata[23]_reg/RB (DFFRQX1)    1.88    3.09    1.21 (MET)
+
+min_delay/hold group clk_jtg
+
+                                     Required  Actual
+Endpoint                               Delay   Delay   Slack
+------------------------------------------------------------
+i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_resp/i_cdc_reset_ctrlr/i_cdc_reset_ctrlr_half_b/i_state_transition_cdc_src/i_sync/serial_o_reg/D (DFFRQX1)    1.47    1.57    0.10 (MET)
+
+min_delay/hold group clk_sys
+
+                                     Required  Actual
+Endpoint                               Delay   Delay   Slack
+------------------------------------------------------------
+i_croc/gen_sram_bank[2].i_sram/gen_512x32xBx1.i_cut/A_DIN[9] (RM_IHPSG13_1P_512x32_c2_bm_bist)    2.43    2.46    0.04 (MET)
+
+
+== worst setup endpoint per path group, scene ff ==
+max_delay/setup group asynchronous
+
+                                     Required  Actual
+Endpoint                               Delay   Delay   Slack
+------------------------------------------------------------
+i_user/i_pcie/u_regs/cnt_ob_mrd_19__reg/RB (DFFRQX1)   25.95    4.30   21.66 (MET)
+
+max_delay/setup group path delay
+
+                                     Required  Actual
+Endpoint                               Delay   Delay   Slack
+------------------------------------------------------------
+i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_req/i_dst/data_o[24]_reg/D (DFFQX1)    2.96    2.12    0.83 (MET)
+
+max_delay/setup group clk_jtg
+
+                                     Required  Actual
+Endpoint                               Delay   Delay   Slack
+------------------------------------------------------------
+jtag_tdo_o (output)                    19.90   14.39    5.51 (MET)
+
+max_delay/setup group clk_sys
+
+                                     Required  Actual
+Endpoint                               Delay   Delay   Slack
+------------------------------------------------------------
+pcie_err_o_4_ (output)                 17.40   12.29    5.11 (MET)
+
+
+== worst hold endpoint per path group, scene ff ==
+min_delay/hold group asynchronous
+
+                                     Required  Actual
+Endpoint                               Delay   Delay   Slack
+------------------------------------------------------------
+i_user/i_pcie/u_tl/u_tx/fc_ph_cons[5]_reg/RB (DFFRQX1)    1.21    1.95    0.74 (MET)
+
+min_delay/hold group clk_jtg
+
+                                     Required  Actual
+Endpoint                               Delay   Delay   Slack
+------------------------------------------------------------
+i_croc/i_dmi_jtag/i_dmi_cdc.i_cdc_resp/i_cdc_reset_ctrlr/i_cdc_reset_ctrlr_half_b/i_state_transition_cdc_src/i_sync/serial_o_reg/D (DFFRQX1)    1.01    1.04    0.03 (MET)
+
+min_delay/hold group clk_sys
+
+                                     Required  Actual
+Endpoint                               Delay   Delay   Slack
+------------------------------------------------------------
+i_croc/gen_sram_bank[2].i_sram/gen_512x32xBx1.i_cut/A_DIN[9] (RM_IHPSG13_1P_512x32_c2_bm_bist)    1.63    1.64    0.01 (MET)
+
+
+== design rule violations ==
+max fanout
+
+Pin                                   Limit Fanout  Slack
+---------------------------------------------------------
+clkbuf_9_213__f_clk_i_regs/Y             16     22     -6 (VIOLATED)
+clkbuf_9_180__f_clk_i_regs/Y             16     20     -4 (VIOLATED)
+clkbuf_9_191__f_clk_i_regs/Y             16     19     -3 (VIOLATED)
+clkbuf_9_502__f_clk_i_regs/Y             16     19     -3 (VIOLATED)
+clkbuf_9_181__f_clk_i_regs/Y             16     18     -2 (VIOLATED)
+clkbuf_9_190__f_clk_i_regs/Y             16     18     -2 (VIOLATED)
+clkbuf_9_212__f_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_9_418__f_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_9_477__f_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_9_492__f_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_9_501__f_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_9_503__f_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_1000_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1001_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1002_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1005_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1008_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1009_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1010_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1011_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1013_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1014_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1015_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1016_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1017_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1018_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1019_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1020_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1021_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1022_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1025_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1026_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1028_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1029_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1030_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1031_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1033_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1034_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1035_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1045_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1048_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1049_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1050_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1051_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1052_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1053_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1054_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1055_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1056_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1057_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1059_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1060_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1061_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1062_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1064_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1065_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1066_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1067_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1070_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1071_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1072_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1073_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1088_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1089_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1091_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1092_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1097_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1098_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1099_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_10_jtag_tck_i_regs/Y         16     17        (VIOLATED)
+clkbuf_leaf_1101_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1102_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1103_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1108_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1122_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1123_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1170_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1171_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1172_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1174_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1175_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1177_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1178_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1179_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1182_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1185_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1186_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1187_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1188_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1189_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1190_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1191_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1192_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1193_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1197_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_11_jtag_tck_i_regs/Y         16     17        (VIOLATED)
+clkbuf_leaf_1205_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1220_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1221_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1222_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1224_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1225_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1226_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1227_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1228_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1229_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1231_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1232_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1233_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1234_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1235_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1236_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1237_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1238_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1239_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1241_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1242_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1244_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1245_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1246_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1247_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1248_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1249_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1250_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1251_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1252_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1253_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1254_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1256_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1257_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1258_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1259_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1260_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1261_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1267_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1268_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1269_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1270_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1271_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1282_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1283_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1284_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1285_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1286_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1287_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1288_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1289_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1290_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1291_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1292_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1294_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1296_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1297_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1298_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1299_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_12_jtag_tck_i_regs/Y         16     17        (VIOLATED)
+clkbuf_leaf_1300_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1301_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1302_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1303_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1354_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1356_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1357_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1358_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1360_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1361_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1364_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1365_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1366_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1367_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1368_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1370_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1371_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1373_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1374_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1375_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1376_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1377_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1378_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1381_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1382_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1383_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1384_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1386_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1393_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1398_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1401_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1402_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1403_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1404_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1420_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1442_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1443_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1444_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1445_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1471_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1472_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1473_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1474_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1475_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1476_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1477_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1480_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1481_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1489_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1492_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1493_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1494_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1495_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1496_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1498_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1499_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_14_jtag_tck_i_regs/Y         16     17        (VIOLATED)
+clkbuf_leaf_1503_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1504_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1522_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1527_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1528_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1529_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1541_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1542_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1544_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1546_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1547_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1548_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1551_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1554_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1555_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1556_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1557_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1558_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1559_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1560_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1563_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1564_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1578_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1583_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1584_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1733_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1734_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1735_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1746_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1747_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1748_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1752_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1753_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1754_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1755_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1756_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1757_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1897_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1901_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1902_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1903_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1916_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1917_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1918_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1919_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1922_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1923_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1924_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1925_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1926_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1927_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1928_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1929_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1930_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1931_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1932_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1938_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1939_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1940_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1941_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1942_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1943_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1944_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1945_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1946_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1952_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1953_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1954_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1961_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1962_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1963_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1964_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1965_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1966_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1967_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1988_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1989_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1997_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_1998_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_2002_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_2003_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_2004_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_2005_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_2006_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_2007_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_2008_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_2032_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_2033_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_2034_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_2035_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_2036_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_2038_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_2039_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_2040_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_2041_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_2042_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_2043_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_2144_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_2946_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_2947_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_3481_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_3484_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_3485_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_3486_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_3487_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_3488_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_3489_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_3490_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_3492_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_3496_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_3497_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_3498_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_3499_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_3500_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_3501_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_3502_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_3503_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_3504_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_3507_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_3508_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_3509_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_3514_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_3515_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_3516_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_3604_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_3605_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_3606_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_3649_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_3653_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_3655_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_3656_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_3657_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_3658_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_3659_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_3660_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_3662_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_3674_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_3694_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_3695_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_3696_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_3697_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_3699_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_3700_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_3703_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_371_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_372_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_373_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_380_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_381_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_382_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_383_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_384_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_386_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_387_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_388_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_389_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_391_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_392_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_393_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_394_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_396_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_397_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_398_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_399_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_403_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_404_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_405_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_436_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_437_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_438_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_440_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_443_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_444_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_449_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_452_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_453_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_454_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_456_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_4578_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_457_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_4582_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_4583_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_4584_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_4585_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_4588_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_4589_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_4590_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_4591_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_462_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_464_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_465_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_466_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_467_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_469_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_4702_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_4703_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_470_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_471_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_472_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_476_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_477_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_478_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_4862_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_4863_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_4864_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_4930_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_4931_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_4932_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_4933_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_4934_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_4935_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_4936_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_4_jtag_tck_i_regs/Y          16     17        (VIOLATED)
+clkbuf_leaf_5094_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_5118_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_5153_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_5160_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_5161_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_5162_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_5163_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_5164_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_5165_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_5166_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_5167_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_5168_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_5171_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_5172_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_5173_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_5174_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_5176_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_5180_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_5183_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_5184_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_5197_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_5198_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_5200_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_5201_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_5202_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_5203_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_5206_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_5207_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_5208_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_5209_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_5210_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_5212_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_5213_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_5214_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_5223_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_5224_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_5225_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_5226_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_5238_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_5239_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_5240_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_5241_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_5492_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_5493_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_5497_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_5498_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_5499_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_5500_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_5501_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_5502_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_5505_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_5506_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_5507_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_5508_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_5509_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_5514_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_5515_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_5516_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_5517_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_5518_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_5519_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_5520_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_5521_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_5522_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_5523_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_5524_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_5525_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_5526_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_5527_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_5528_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_5530_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_5531_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_5545_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_5546_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_5547_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_5551_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_5552_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_5553_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_5554_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_5557_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_5558_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_5559_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_5560_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_5562_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_5563_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_5564_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_5565_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_5566_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_5567_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_5568_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_5569_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_5570_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_5571_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_5573_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_5574_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_5575_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_5576_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_5591_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_5625_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_5640_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_5645_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_5646_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_5647_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_5648_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_5649_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_5650_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_5652_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_5653_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_5655_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_5656_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_5657_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_5660_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_5661_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_5662_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_5663_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_5664_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_5665_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_5671_clk_i_regs/Y            16     17        (VIOLATED)
+clkbuf_leaf_5_jtag_tck_i_regs/Y          16     17        (VIOLATED)
+clkbuf_leaf_639_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_640_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_641_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_662_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_663_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_664_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_667_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_668_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_669_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_670_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_671_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_673_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_674_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_675_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_676_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_678_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_679_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_683_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_686_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_687_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_690_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_692_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_693_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_694_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_695_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_696_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_697_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_699_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_6_jtag_tck_i_regs/Y          16     17        (VIOLATED)
+clkbuf_leaf_700_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_701_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_702_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_703_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_704_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_705_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_706_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_707_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_708_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_709_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_710_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_711_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_712_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_713_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_714_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_717_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_718_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_719_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_720_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_721_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_722_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_723_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_734_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_735_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_736_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_737_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_738_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_739_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_740_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_741_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_742_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_743_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_744_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_745_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_749_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_750_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_752_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_756_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_757_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_758_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_7_jtag_tck_i_regs/Y          16     17        (VIOLATED)
+clkbuf_leaf_810_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_814_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_815_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_817_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_818_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_819_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_820_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_821_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_822_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_823_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_824_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_825_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_829_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_834_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_842_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_844_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_845_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_848_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_849_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_850_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_851_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_852_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_854_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_855_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_856_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_857_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_858_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_859_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_860_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_861_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_862_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_863_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_864_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_866_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_867_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_878_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_879_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_880_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_881_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_883_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_884_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_885_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_886_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_889_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_890_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_893_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_8_jtag_tck_i_regs/Y          16     17        (VIOLATED)
+clkbuf_leaf_923_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_924_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_925_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_926_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_928_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_929_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_931_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_932_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_933_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_934_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_936_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_937_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_938_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_939_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_940_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_942_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_943_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_944_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_945_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_947_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_949_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_950_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_951_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_953_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_954_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_955_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_956_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_957_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_959_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_960_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_961_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_962_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_963_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_964_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_965_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_966_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_968_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_969_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_971_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_972_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_973_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_974_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_975_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_977_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_978_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_979_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_980_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_981_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_982_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_983_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_984_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_985_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_986_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_987_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_989_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_993_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_994_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_995_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_996_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_997_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_998_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_999_clk_i_regs/Y             16     17        (VIOLATED)
+clkbuf_leaf_9_jtag_tck_i_regs/Y          16     17        (VIOLATED)
+
+max capacitance
+
+Pin                                    Limit     Cap   Slack
+------------------------------------------------------------
+jtag_tck_i                              0.19    0.23   -0.04 (VIOLATED)
+
+i_user/i_pcie/u_tl/u_rx/u_rx_fifo/fanout14579/Y    0.09    0.12   -0.02 (VIOLATED)
+
+i_user/i_pcie/u_tl/u_rx/u_rx_fifo/fanout28097/Y    0.09    0.10   -0.01 (VIOLATED)
+
+i_user/i_pcie/u_tl/u_cfg/completer_id[7]_reg/Q    0.09    0.10   -0.01 (VIOLATED)
+
+i_user/i_pcie/u_ob_rd/u_rbuf/fanout12202/Y    0.09    0.10   -0.01 (VIOLATED)
+
+i_user/i_pcie/u_tl/u_rx/u_rx_fifo/fanout11978/Y    0.09    0.10   -0.00 (VIOLATED)
+
+i_user/i_pcie/u_tl/u_rx/u_rx_fifo/fanout13971/Y    0.09    0.10   -0.00 (VIOLATED)
+
+i_user/i_pcie/u_ob_rd/u_rbuf/fanout9427/Y    0.09    0.10   -0.00 (VIOLATED)
+
+i_user/i_pcie/u_ob_rd/u_rbuf/fanout9630/Y    0.09    0.10   -0.00 (VIOLATED)
+
+i_user/i_pcie/u_tl/u_rx/u_rx_fifo/fanout6444/Y    0.09    0.10   -0.00 (VIOLATED)
+
+i_user/i_pcie/u_tl/u_rx/u_rx_fifo/fanout4565/Y    0.09    0.10   -0.00 (VIOLATED)
+
+i_user/i_pcie/u_tl/u_rx/u_rx_fifo/fanout5665/Y    0.09    0.10   -0.00 (VIOLATED)
+
+i_user/i_pcie/u_tl/u_rx/u_rx_fifo/fanout3668/Y    0.09    0.10   -0.00 (VIOLATED)
+
+i_user/i_pcie/u_tl/u_rx/u_rx_fifo/fanout7168/Y    0.09    0.10   -0.00 (VIOLATED)
+
+i_user/i_pcie/u_tl/u_rx/u_rx_fifo/fanout3868/Y    0.09    0.10   -0.00 (VIOLATED)
+
+i_user/i_pcie/u_tl/u_rx/u_rx_fifo/fanout24495/Y    0.09    0.10   -0.00 (VIOLATED)
+
+i_user/i_pcie/u_tl/u_rx/u_rx_fifo/fanout13835/Y    0.09    0.10   -0.00 (VIOLATED)
+
+i_user/i_pcie/u_tl/u_rx/u_rx_fifo/fanout4348/Y    0.09    0.10   -0.00 (VIOLATED)
+
+i_user/i_pcie/u_tl/u_rx/u_rx_fifo/fanout16404/Y    0.09    0.10   -0.00 (VIOLATED)
+
+i_user/i_pcie/u_tl/u_rx/u_rx_fifo/fanout6994/Y    0.09    0.10   -0.00 (VIOLATED)
+
+i_user/i_pcie/u_tl/u_rx/u_rx_fifo/fanout13409/Y    0.09    0.10   -0.00 (VIOLATED)
+
+i_user/i_pcie/u_tl/u_rx/u_rx_fifo/fanout8727/Y    0.09    0.10   -0.00 (VIOLATED)
+
+i_user/i_pcie/u_tl/u_rx/u_rx_fifo/fanout17579/Y    0.09    0.10   -0.00 (VIOLATED)
+
+i_user/i_pcie/u_tl/u_rx/u_rx_fifo/fanout11654/Y    0.19    0.19   -0.00 (VIOLATED)
+
+i_user/i_pcie/u_tl/u_rx/u_rx_fifo/fanout3676/Y    0.09    0.10   -0.00 (VIOLATED)
+
+i_user/i_pcie/u_tl/u_rx/u_rx_fifo/fanout3063/Y    0.09    0.10   -0.00 (VIOLATED)
+
+i_user/i_pcie/u_tl/u_rx/u_rx_fifo/fanout18174/Y    0.09    0.10   -0.00 (VIOLATED)
+
+i_user/i_pcie/u_tl/u_rx/u_rx_fifo/fanout4279/Y    0.09    0.10   -0.00 (VIOLATED)
+
+i_user/i_pcie/u_tl/u_rx/u_rx_fifo/fanout3083/Y    0.09    0.10   -0.00 (VIOLATED)
+
+i_user/i_pcie/u_tl/u_rx/u_rx_fifo/fanout6771/Y    0.09    0.10   -0.00 (VIOLATED)
+
+i_user/i_pcie/u_ob_rd/u_rbuf/fanout1692/Y    0.09    0.10   -0.00 (VIOLATED)
+
+i_user/i_pcie/u_tl/u_rx/u_rx_fifo/fanout5302/Y    0.09    0.10   -0.00 (VIOLATED)
+
+i_user/i_pcie/u_tl/u_requester/u_p_data/fanout6649/Y    0.09    0.10   -0.00 (VIOLATED)
+
+i_user/i_pcie/u_tl/u_rx/u_rx_fifo/fanout5012/Y    0.09    0.10   -0.00 (VIOLATED)
+
+i_user/i_pcie/u_tl/u_rx/u_rx_fifo/fanout8849/Y    0.09    0.10   -0.00 (VIOLATED)
+
+i_user/i_pcie/u_tl/u_rx/u_rx_fifo/fanout9122/Y    0.09    0.10   -0.00 (VIOLATED)
+
+i_user/i_pcie/u_tl/u_rx/u_rx_fifo/fanout8724/Y    0.09    0.10   -0.00 (VIOLATED)
+
+i_user/i_pcie/u_tl/u_rx/u_rx_fifo/fanout5543/Y    0.09    0.10   -0.00 (VIOLATED)
+
+i_user/i_pcie/u_tl/u_rx/u_rx_fifo/fanout7430/Y    0.09    0.10   -0.00 (VIOLATED)
+
+i_user/i_pcie/u_tl/u_rx/u_rx_fifo/fanout6123/Y    0.09    0.10   -0.00 (VIOLATED)
+
+i_user/i_pcie/u_ob_rd/u_rbuf/fanout1766/Y    0.09    0.10   -0.00 (VIOLATED)
+
+i_user/i_pcie/u_tl/u_rx/u_rx_fifo/fanout3422/Y    0.09    0.10   -0.00 (VIOLATED)
+
+i_user/i_pcie/u_tl/u_rx/u_rx_fifo/fanout7798/Y    0.09    0.10   -0.00 (VIOLATED)
+
+i_user/i_pcie/u_tl/u_rx/u_rx_fifo/fanout4823/Y    0.09    0.10   -0.00 (VIOLATED)
+
+i_user/i_pcie/u_tl/u_rx/u_rx_fifo/fanout3407/Y    0.09    0.10   -0.00 (VIOLATED)
+
+i_user/i_pcie/u_tl/u_rx/u_rx_fifo/fanout6445/Y    0.09    0.10   -0.00 (VIOLATED)
+
+i_user/i_pcie/u_tl/u_rx/u_rx_fifo/fanout5632/Y    0.09    0.10   -0.00 (VIOLATED)
+
+i_user/i_pcie/u_tl/u_rx/u_rx_fifo/fanout4540/Y    0.09    0.10   -0.00 (VIOLATED)
+
+i_user/i_pcie/u_tl/u_rx/u_rx_fifo/fanout7700/Y    0.09    0.10   -0.00 (VIOLATED)
+
+i_user/i_pcie/u_tl/u_rx/u_rx_fifo/fanout4250/Y    0.09    0.10   -0.00 (VIOLATED)
+
+i_user/i_pcie/u_tl/u_rx/u_rx_fifo/fanout4208/Y    0.09    0.10   -0.00 (VIOLATED)
+
+i_user/i_pcie/u_ob_rd/u_rbuf/fanout2058/Y    0.09    0.10   -0.00 (VIOLATED)
+
+i_user/i_pcie/u_tl/u_rx/u_rx_fifo/fanout5306/Y    0.09    0.10   -0.00 (VIOLATED)
+
+i_user/i_pcie/u_tl/u_rx/u_rx_fifo/fanout4561/Y    0.09    0.10   -0.00 (VIOLATED)
+
+i_croc/i_core_wrap/i_core.register_file_i/fanout17331/Y    0.09    0.10   -0.00 (VIOLATED)
+
+i_user/i_pcie/u_tl/u_rx/u_rx_fifo/fanout6407/Y    0.09    0.10   -0.00 (VIOLATED)
+
+i_user/i_pcie/u_tl/u_rx/u_rx_fifo/fanout8435/Y    0.09    0.10   -0.00 (VIOLATED)
+
+i_user/i_pcie/u_tl/u_rx/u_rx_fifo/fanout18454/Y    0.09    0.10   -0.00 (VIOLATED)
+
+i_user/i_pcie/u_tl/u_rx/u_rx_fifo/fanout8115/Y    0.09    0.10   -0.00 (VIOLATED)
+
+i_user/i_pcie/u_tl/u_rx/u_rx_fifo/fanout8386/Y    0.09    0.10   -0.00 (VIOLATED)
+
+i_user/i_pcie/u_tl/u_rx/u_rx_fifo/fanout5114/Y    0.09    0.10   -0.00 (VIOLATED)
+
+i_user/i_pcie/u_tl/u_rx/u_rx_fifo/fanout7516/Y    0.09    0.10   -0.00 (VIOLATED)
+
+i_user/i_pcie/u_tl/u_rx/u_rx_fifo/fanout3566/Y    0.09    0.10   -0.00 (VIOLATED)
+
+i_user/i_pcie/u_tl/u_rx/u_rx_fifo/fanout20270/Y    0.09    0.10   -0.00 (VIOLATED)
+
+i_user/i_pcie/u_tl/u_rx/u_rx_fifo/fanout25073/Y    0.09    0.10   -0.00 (VIOLATED)
+
+i_croc/i_core_wrap/i_core.register_file_i/fanout17315/Y    0.09    0.10   -0.00 (VIOLATED)
+
+i_user/i_pcie/u_tl/u_rx/u_rx_fifo/fanout6590/Y    0.09    0.10   -0.00 (VIOLATED)
+
+i_user/i_pcie/u_tl/u_rx/u_rx_fifo/fanout5055/Y    0.09    0.10   -0.00 (VIOLATED)
+
+i_user/i_pcie/u_tl/u_rx/u_rx_fifo/fanout14522/Y    0.09    0.10   -0.00 (VIOLATED)
+
+i_user/i_pcie/u_tl/u_tx/fanout2917/Y    0.09    0.10   -0.00 (VIOLATED)
+
+i_user/i_pcie/u_tl/u_rx/u_rx_fifo/fanout4762/Y    0.09    0.10   -0.00 (VIOLATED)
+
+i_user/i_pcie/u_tl/u_rx/u_rx_fifo/fanout6541/Y    0.09    0.10   -0.00 (VIOLATED)
+
+i_user/i_pcie/u_tl/u_rx/u_rx_fifo/fanout7796/Y    0.09    0.10   -0.00 (VIOLATED)
+
+i_user/i_pcie/u_tl/u_rx/u_rx_fifo/fanout24600/Y    0.09    0.10   -0.00 (VIOLATED)
+
+i_user/i_pcie/u_tl/u_rx/u_rx_fifo/fanout7703/Y    0.09    0.10   -0.00 (VIOLATED)
+
+i_user/i_pcie/u_tl/u_rx/u_rx_fifo/fanout2933/Y    0.09    0.10   -0.00 (VIOLATED)
+
+i_user/i_pcie/u_tl/u_rx/u_rx_fifo/fanout22475/Y    0.09    0.10   -0.00 (VIOLATED)
+
+i_user/i_pcie/u_tl/u_rx/u_rx_fifo/fanout3203/Y    0.09    0.10   -0.00 (VIOLATED)
+
+i_user/i_pcie/u_ob_rd/u_rbuf/fanout2037/Y    0.09    0.10   -0.00 (VIOLATED)
+
+i_user/i_pcie/u_tl/u_rx/u_rx_fifo/fanout3179/Y    0.09    0.10   -0.00 (VIOLATED)
+
+i_user/i_pcie/u_tl/u_rx/u_rx_fifo/fanout4095/Y    0.09    0.10   -0.00 (VIOLATED)
+
+i_user/i_pcie/u_tl/u_rx/u_rx_fifo/fanout3127/Y    0.09    0.10   -0.00 (VIOLATED)
+
+i_user/i_pcie/u_tl/u_rx/u_rx_fifo/fanout24578/Y    0.09    0.10   -0.00 (VIOLATED)
+
+i_user/i_pcie/u_tl/u_rx/u_rx_fifo/fanout5597/Y    0.09    0.10   -0.00 (VIOLATED)
+
+i_user/i_pcie/u_tl/u_rx/u_rx_fifo/fanout6956/Y    0.09    0.10   -0.00 (VIOLATED)
+
+i_user/i_pcie/u_tl/u_rx/u_rx_fifo/fanout10225/Y    0.19    0.19   -0.00 (VIOLATED)
+
+i_user/i_pcie/u_tl/u_rx/u_rx_fifo/fanout9117/Y    0.09    0.10   -0.00 (VIOLATED)
+
+i_user/i_pcie/u_tl/u_rx/u_rx_fifo/fanout7517/Y    0.09    0.10   -0.00 (VIOLATED)
+
+i_user/i_pcie/u_tl/u_rx/u_rx_fifo/fanout6813/Y    0.09    0.10   -0.00 (VIOLATED)
+
+i_user/i_pcie/u_tl/u_rx/u_rx_fifo/fanout6964/Y    0.09    0.10   -0.00 (VIOLATED)
+
+i_user/i_pcie/u_tl/u_rx/u_rx_fifo/fanout8868/Y    0.09    0.10   -0.00 (VIOLATED)
+
+i_user/i_pcie/u_tl/u_rx/u_rx_fifo/fanout5689/Y    0.09    0.10   -0.00 (VIOLATED)
+
+i_user/i_pcie/u_tl/u_rx/u_rx_fifo/fanout4022/Y    0.09    0.10   -0.00 (VIOLATED)
+
+i_user/i_pcie/u_ob_rd/u_rbuf/fanout14349/Y    0.09    0.10   -0.00 (VIOLATED)
+
+i_user/i_pcie/u_tl/u_rx/u_rx_fifo/fanout5296/Y    0.09    0.10   -0.00 (VIOLATED)
+
+i_user/i_pcie/u_tl/u_rx/u_rx_fifo/fanout5684/Y    0.09    0.10   -0.00 (VIOLATED)
+
+i_user/i_pcie/u_tl/u_rx/u_rx_fifo/fanout4302/Y    0.09    0.10   -0.00 (VIOLATED)
+
+i_user/i_pcie/u_tl/u_rx/u_rx_fifo/fanout6737/Y    0.09    0.10   -0.00 (VIOLATED)
+
+i_user/i_pcie/u_tl/u_rx/u_rx_fifo/fanout4548/Y    0.09    0.10   -0.00 (VIOLATED)
+
+i_user/i_pcie/u_tl/u_rx/u_rx_fifo/fanout5650/Y    0.09    0.10   -0.00 (VIOLATED)
+
+i_user/i_pcie/u_tl/u_rx/u_rx_fifo/fanout5556/Y    0.09    0.10   -0.00 (VIOLATED)
+
+i_user/i_pcie/u_tl/u_completer/u_cpl_buf/fanout21380/Y    0.09    0.10   -0.00 (VIOLATED)
+
+i_user/i_pcie/u_tl/u_rx/u_rx_fifo/fanout7941/Y    0.09    0.10   -0.00 (VIOLATED)
+
+i_user/i_pcie/u_tl/u_rx/u_rx_fifo/fanout5319/Y    0.09    0.10   -0.00 (VIOLATED)
+
+i_user/i_pcie/u_tl/u_rx/u_rx_fifo/fanout8451/Y    0.09    0.10   -0.00 (VIOLATED)
+
+i_user/i_pcie/u_tl/u_rx/u_rx_fifo/fanout26405/Y    0.09    0.10   -0.00 (VIOLATED)
+
+i_user/i_pcie/u_tl/u_rx/u_rx_fifo/fanout2994/Y    0.09    0.10   -0.00 (VIOLATED)
+
+i_user/i_pcie/u_tl/u_rx/u_rx_fifo/fanout6416/Y    0.09    0.10   -0.00 (VIOLATED)
+
