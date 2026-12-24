@@ -18,11 +18,10 @@ Every file that upstream tracks at that commit, **except**:
 | Not copied | Why |
 |---|---|
 | `.github/` | upstream CI, irrelevant here |
-| `doc/` | upstream documentation images and text (read it upstream) |
-| `artistic/` | git submodule (layout artwork), not needed for any flow |
+| `artistic/` | logo and layout artwork (3 files and a git submodule), not needed for any flow; the ArtistIC links in Croc's README therefore only work upstream |
 | `ihp13/sg13g2/`, `ihp13/sg13cmos5l/` | git submodules holding the full IHP PDKs; the flows only use the trimmed mirror in `ihp13/pdk/`, which *is* copied |
 
-That is 421 of upstream's 423 tracked files (outside the excluded
+That is 424 of upstream's 426 tracked files (outside the excluded
 directories); the two missing entries are the two PDK submodules.
 
 ## Modifications
