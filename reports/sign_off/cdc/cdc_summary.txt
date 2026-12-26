@@ -8,8 +8,8 @@ simulation                     PASS
 CDC result: PASS
 
 ## rtl
-sys      clk_i          26445 flip-flops, 6 SRAM macros
-         of these 83 on i_user.i_pclk_gen.pclk_q_reg: the APB clock clk_apb = clk_i / 6, synchronous to clk_i
+sys      clk_i          27217 flip-flops, 6 SRAM macros
+         of these 84 on i_user.i_pclk_gen.pclk_q_reg: the APB clock clk_apb = clk_i / 6, synchronous to clk_i
 jtag     jtag_tck_i       289 flip-flops (1 on the falling edge), 0 SRAM macros
 ref      ref_clk_i          0 flip-flops, 0 SRAM macros
 == crossings: 903 flip-flops see another domain or an asynchronous port
@@ -33,11 +33,11 @@ synchronizers: 30
 == violations: 0
 
 ## netlist
-sys      clk_i          26169 flip-flops, 6 SRAM macros
-         of these 83 on i_user.i_pclk_gen.pclk_o_reg: the APB clock clk_apb = clk_i / 6, synchronous to clk_i
+sys      clk_i          26935 flip-flops, 6 SRAM macros
+         of these 84 on i_user.i_pclk_gen.pclk_o_reg: the APB clock clk_apb = clk_i / 6, synchronous to clk_i
 jtag     jtag_tck_i       289 flip-flops (1 on the falling edge), 0 SRAM macros
 ref      ref_clk_i          0 flip-flops, 0 SRAM macros
-== crossings: 880 flip-flops see another domain or an asynchronous port
+== crossings: 881 flip-flops see another domain or an asynchronous port
 synchronizers: 30
 == violations: 0
 
@@ -46,14 +46,14 @@ synchronizers: 30
 # (scripts/run_cdc.sh, blocks/soc_top/cdc/scripts/sta_cdc.tcl; JTAG 25 ns, system 16 ns)
 # allowed: synchronizer stages of the request x capture clock period
 crossing                                                       sources   sinks constrained  delay ns   allowed  result
-requests and acknowledges sys -> jtag                                6       6           6      0.75     25.00  ok
-requests and acknowledges jtag -> sys                                6       6           6      0.58     16.00  ok
-DMI request data (2-phase)                                          41      41          41      0.80     48.00  ok
-DMI request channel, clear phase half a -> b (4-phase)               2     597         597      3.65     32.00  ok
-DMI request channel, clear phase half b -> a (4-phase)               2      52          52      2.70     50.00  ok
-DMI response data (2-phase)                                         34      34          34      0.78     75.00  ok
-DMI response channel, clear phase half a -> b (4-phase)              2      86          86      3.16     50.00  ok
-DMI response channel, clear phase half b -> a (4-phase)              2      45          45      2.41     32.00  ok
+requests and acknowledges sys -> jtag                                6       6           6      0.46     25.00  ok
+requests and acknowledges jtag -> sys                                6       6           6      0.67     16.00  ok
+DMI request data (2-phase)                                          41      41          41      0.81     48.00  ok
+DMI request channel, clear phase half a -> b (4-phase)               2     598         598      4.88     32.00  ok
+DMI request channel, clear phase half b -> a (4-phase)               2      52          52      2.81     50.00  ok
+DMI response data (2-phase)                                         34      34          34      0.72     75.00  ok
+DMI response channel, clear phase half a -> b (4-phase)              2      86          86      3.49     50.00  ok
+DMI response channel, clear phase half b -> a (4-phase)              2      45          45      2.92     32.00  ok
 result: PASS
 
 

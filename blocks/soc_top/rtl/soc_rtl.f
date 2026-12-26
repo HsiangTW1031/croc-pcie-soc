@@ -201,5 +201,9 @@ blocks/obi_axi_bridge/rtl/axi4_to_obi.sv
 blocks/obi_axi_bridge/rtl/obi_to_apb4.sv
 blocks/obi_axi_bridge/rtl/pclk_gen.sv
 blocks/obi_axi_bridge/rtl/apb4_pclk_to_clk.sv
+blocks/pcie_dma/rtl/pcie_dma_pkg.sv
+blocks/pcie_dma/rtl/pcie_dma_regs.sv
+blocks/pcie_dma/rtl/pcie_dma.sv
+blocks/pcie_dma/rtl/axi4_wr_mux.sv
 blocks/soc_top/rtl/croc_pcie_user_domain.sv
 blocks/soc_top/rtl/croc_pcie_soc.sv

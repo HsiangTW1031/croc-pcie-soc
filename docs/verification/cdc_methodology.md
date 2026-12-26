@@ -19,8 +19,8 @@ ways, each of which sees something the others cannot:
 
 | Clock | Source | Constraint | Registers | Relation |
 |---|---|---|---|---|
-| `clk_sys` | pin `clk_i` | 16 ns (sign-off) | 26,445 in the RTL, 6 SRAM macros | |
-| `clk_apb` | `clk_i` ÷ 6, `pclk_gen` | generated clock, 96 ns | 83 of those | **synchronous** to `clk_sys` |
+| `clk_sys` | pin `clk_i` | 16 ns (sign-off) | 27,217 in the RTL, 6 SRAM macros | |
+| `clk_apb` | `clk_i` ÷ 6, `pclk_gen` | generated clock, 96 ns | 84 of those | **synchronous** to `clk_sys` |
 | `clk_jtg` | pin `jtag_tck_i` | 25 ns | 289 (one on the falling edge: TDO) | asynchronous |
 | `clk_rtc` | pin `ref_clk_i` | 50 ns | none | asynchronous |
 
@@ -138,14 +138,14 @@ real delay of every crossing on the placed design and compares
 
 | crossing | capturing registers | under a constraint | longest delay | allowed |
 |---|---|---|---|---|
-| requests and acknowledges sys → jtag | 6 | 6 | 0.75 ns | 25.00 ns |
-| requests and acknowledges jtag → sys | 6 | 6 | 0.58 ns | 16.00 ns |
-| DMI request data (2-phase) | 41 | 41 | 0.80 ns | 48.00 ns |
-| DMI request channel, clear phase half a → b (4-phase) | 597 | 597 | 3.65 ns | 32.00 ns |
-| DMI request channel, clear phase half b → a (4-phase) | 52 | 52 | 2.70 ns | 50.00 ns |
-| DMI response data (2-phase) | 34 | 34 | 0.78 ns | 75.00 ns |
-| DMI response channel, clear phase half a → b (4-phase) | 86 | 86 | 3.16 ns | 50.00 ns |
-| DMI response channel, clear phase half b → a (4-phase) | 45 | 45 | 2.41 ns | 32.00 ns |
+| requests and acknowledges sys → jtag | 6 | 6 | 0.46 ns | 25.00 ns |
+| requests and acknowledges jtag → sys | 6 | 6 | 0.67 ns | 16.00 ns |
+| DMI request data (2-phase) | 41 | 41 | 0.81 ns | 48.00 ns |
+| DMI request channel, clear phase half a → b (4-phase) | 598 | 598 | 4.88 ns | 32.00 ns |
+| DMI request channel, clear phase half b → a (4-phase) | 52 | 52 | 2.81 ns | 50.00 ns |
+| DMI response data (2-phase) | 34 | 34 | 0.72 ns | 75.00 ns |
+| DMI response channel, clear phase half a → b (4-phase) | 86 | 86 | 3.49 ns | 50.00 ns |
+| DMI response channel, clear phase half b → a (4-phase) | 45 | 45 | 2.92 ns | 32.00 ns |
 
 With the old constraints the same query found no constrained path at all.
 

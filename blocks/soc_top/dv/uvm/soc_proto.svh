@@ -33,3 +33,23 @@ localparam bit [31:0] STEP_FAIL         = 32'hFA11_0000;   // | check number
 localparam bit [31:0] IB_ERR_TARGET      = 32'h0800_0000;
 localparam bit [31:0] IB_ERR_RDATA_VALUE = 32'hDEAD_BEEF;
 localparam bit [31:0] PCIE_IB_SRAM_BASE  = 32'h1000_1000;
+
+// pcie_dma_test.c
+localparam int        DMA_JOB_OP       = 'hFC0;     // then SRC, DST, LEN, ARG
+localparam int        DMA_JOB_SEQ      = 'hFFC;
+localparam int        DMA_RES_CODE     = 'hF80;     // then INT, BYTES, PCIE_INT, IRQS, CPU
+localparam int        DMA_RES_SEQ      = 'hF9C;
+localparam bit [63:0] HOST_CPU_AREA    = HOST_BASE + 'h1800;
+localparam int        HOST_CPU_WORDS   = 64;
+localparam bit [63:0] HOST_DMA_FLAG    = HOST_BASE + 'h0010;
+localparam bit [31:0] DMA_OP_DMA       = 1;
+localparam bit [31:0] DMA_OP_ABORT     = 2;
+localparam bit [31:0] DMA_OP_CPU_COPY  = 3;
+localparam bit [31:0] DMA_OP_READ_BACK = 4;
+localparam bit [31:0] DMA_OP_END       = 5;
+localparam bit [31:0] DMA_ARG_POLL     = 1;
+localparam bit [31:0] DMA_ARG_NO_FLAG  = 2;
+localparam bit [31:0] DMA_ARG_CPU      = 4;
+localparam bit [31:0] DMA_ARG_CPU_FAULT = 8;
+localparam bit [31:0] DMA_OP_LINK_DOWN = 6;
+localparam bit [31:0] STEP_DMA_READY   = 32'h0000_0011;

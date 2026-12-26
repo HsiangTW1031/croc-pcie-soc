@@ -35,6 +35,8 @@ set kept_modules {
   obi_to_apb4
   pclk_gen
   apb4_pclk_to_clk
+  pcie_dma
+  axi4_wr_mux
   pcie_tl_axi_top
   pcie_tl_top
   pcie_tl_rx

@@ -17,8 +17,8 @@ patched in place.
 | Croc file | Replaced by | Change |
 |---|---|---|
 | `rtl/croc_pkg.sv` | `blocks/soc_top/rtl/croc_pkg.sv` | `NumSramBanks` 2 → 4, and two more SRAM rules in `CrocAddrMap` (0x1000_1000–0x1000_2000). Nothing else. |
-| `rtl/user_pkg.sv` | `blocks/soc_top/rtl/pcie_soc_pkg.sv` | user address map: PCIe registers, outbound window, error default |
-| `rtl/user_domain.sv` | `blocks/soc_top/rtl/croc_pcie_user_domain.sv` | same OBI ports, plus the PCIe link ports; contains the bridges and the endpoint |
+| `rtl/user_pkg.sv` | `blocks/soc_top/rtl/pcie_soc_pkg.sv` | user address map: PCIe and DMA registers, outbound window, DMA source range, error default |
+| `rtl/user_domain.sv` | `blocks/soc_top/rtl/croc_pcie_user_domain.sv` | same OBI ports, plus the PCIe link ports; contains the bridges, the DMA engine and the endpoint |
 | `rtl/croc_soc.sv` | `blocks/soc_top/rtl/croc_pcie_soc.sv` | the user domain above and its PCIe ports; `rstgen` and `croc_domain` as in Croc |
 | `rtl/croc_chip.sv` | not used | sign-off is on the core without pads (the PCIe link side does not fit Croc's pad ring) |
 | `rtl/test/tb_croc_soc.sv` | `blocks/soc_top/dv/tb/tb_croc_pcie_soc.sv` | own UVM testbench; Croc's `croc_vip.sv` and `tb_croc_pkg.sv` are used unchanged |

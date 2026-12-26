@@ -10,7 +10,9 @@ open-source tools only.
   APB bridge, in Croc's user domain.
 - **Bridges:** OBI → AXI4, AXI4 → OBI and OBI → APB4 with a divided APB clock,
   written for this project.
-- **Verification:** block-level UVM for the bridges, SoC-level UVM with a PCIe
+- **DMA:** an engine that writes SRAM to the PCIe host in full TLPs, written for
+  this project.
+- **Verification:** block-level UVM for the bridges and the DMA, SoC-level UVM with a PCIe
   root-complex agent and firmware running on the core (Verilator).
 - **Sign-off:** Yosys synthesis, OpenROAD / OpenSTA timing, eqy equivalence,
   clock domain crossing check.
@@ -22,7 +24,7 @@ open-source tools only.
 Blocks, data paths and parameters: [`docs/architecture.md`](docs/architecture.md).
 Addresses: [`docs/memory_map.md`](docs/memory_map.md).
 How the clock got from 40 to 62.5 MHz: [`docs/verification/timing_closure.md`](docs/verification/timing_closure.md).
-What the PCIe host can move per second, and why: [`docs/verification/bandwidth.md`](docs/verification/bandwidth.md).
+How much data moves per second, and why: [`docs/verification/bandwidth.md`](docs/verification/bandwidth.md).
 
 ## Status
 
@@ -30,14 +32,14 @@ Signed off, see [`docs/verification/summary.md`](docs/verification/summary.md).
 
 | Check | Result |
 |---|---|
-| Block UVM (bridges) | 240 / 240 PASS |
-| SoC UVM (firmware + PCIe RC agent) | 70 / 70 PASS |
-| Fault injection | 24 / 24 injected faults caught |
-| Synthesis (Yosys, IHP SG13G2) | 2.18 mm² cell area with 6 SRAM macros, about 275 k GE without them |
-| Timing (OpenROAD placed, OpenSTA) | **62.5 MHz**: setup +1.027 ns, hold +0.031 ns |
-| Bandwidth, PCIe host ↔ SRAM | write 222 MB/s, read 103 MB/s (a Gen1 x1 link carries at most 216 MB/s of payload) |
+| Block UVM (bridges, DMA) | 240 / 240 and 120 / 120 PASS |
+| SoC UVM (firmware + PCIe RC agent) | 110 / 110 PASS |
+| Fault injection | 40 / 40 injected faults caught |
+| Synthesis (Yosys, IHP SG13G2) | 2.23 mm² cell area with 6 SRAM macros, about 282 k GE without them |
+| Timing (OpenROAD placed, OpenSTA) | **62.5 MHz**: setup +0.862 ns, hold +0.051 ns |
+| Bandwidth | host → SRAM 222 MB/s, SRAM → host 222 MB/s by DMA (a Gen1 x1 link carries at most 216 MB/s of payload) |
 | Clock domain crossings | 30 synchronizers, 6 buses, 0 violations |
-| Equivalence (EQY + ABC) | netlist = RTL, 18,393 / 18,393 partitions proved |
+| Equivalence (EQY + ABC) | netlist = RTL, 19,155 / 19,155 partitions proved |
 
 ## Quick start
 
@@ -67,6 +69,7 @@ scripts/run_signoff.sh
 |---|---|
 | `rtl/soc_platform/croc/` | vendored Croc, unchanged (`rtl/soc_platform/VENDORED_SOURCE.md`) |
 | `blocks/obi_axi_bridge/` | OBI ↔ AXI4 and OBI → APB4 bridges: RTL, UVM, lint |
+| `blocks/pcie_dma/` | DMA engine SRAM → PCIe host and AXI4 write mux: RTL, UVM, lint |
 | `blocks/pcie_ep/` | PCIe TL endpoint (copy of pcie-tl-uvm) |
 | `blocks/soc_top/` | SoC top, user domain, constraints, synthesis, STA, LEC, CDC, SoC-level UVM |
 | `fw/` | bare-metal firmware and PCIe driver |

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1660 800" width="1660" height="800" font-family="DejaVu Sans, Verdana, Arial, sans-serif" role="img" aria-labelledby="t d">
 <title id="t">croc_pcie_soc block diagram</title>
-<desc id="d">Croc's croc_domain (CVE2 core, debug, OBI crossbar, peripherals, 4 SRAM banks) connected over OBI to croc_pcie_user_domain, which holds the OBI, APB4 and AXI4 bridges and the PCIe Transaction Layer endpoint. TLP streams and flow-control credits leave the SoC as pins.</desc>
+<desc id="d">Croc's croc_domain (CVE2 core, debug, OBI crossbar, peripherals, 4 SRAM banks) connected over OBI to croc_pcie_user_domain, which holds the OBI, APB4 and AXI4 bridges, the DMA engine and the PCIe Transaction Layer endpoint. TLP streams and flow-control credits leave the SoC as pins.</desc>
 <!-- Drawn for this project (MIT), in the style of Croc's doc/croc_arch.svg. Arrows point from manager to subordinate. -->
 <defs>
 <marker id="k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker>
@@ -76,7 +76,8 @@
 <text x="768.0" y="349.0" font-size="20" fill="#fff" text-anchor="middle" transform="rotate(-90 768.0 349.0)">OBI Demux</text>
 <polyline points="655,300 736,300" fill="none" stroke="#000" stroke-width="3.5" marker-end="url(#k)"/>
 <text x="700" y="291" font-size="15" fill="#111" text-anchor="middle" font-weight="normal">OBI</text>
-<text x="728" y="580" font-size="15" fill="#111" text-anchor="middle" font-weight="normal">OBI</text>
+<text x="706" y="549" font-size="13" fill="#111" text-anchor="middle" font-weight="normal">OBI</text>
+<text x="794" y="580" font-size="13" fill="#111" text-anchor="middle" font-weight="normal">OBI</text>
 <rect x="822" y="232" width="140" height="58" fill="#b95504"/>
 <text x="892.0" y="267.7" font-size="19" fill="#fff" text-anchor="middle" font-weight="normal">obi_to_apb4</text>
 <rect x="822" y="336" width="140" height="58" fill="#b95504"/>
@@ -88,7 +89,12 @@
 <polyline points="784,447 820,447" fill="none" stroke="#000" stroke-width="3.5" marker-end="url(#k)"/>
 <rect x="822" y="560" width="140" height="58" fill="#b95504"/>
 <text x="892.0" y="595.7" font-size="19" fill="#fff" text-anchor="middle" font-weight="normal">axi4_to_obi</text>
-<polyline points="822,589 686,589 686,324 657,324" fill="none" stroke="#000" stroke-width="3.5" marker-end="url(#k)"/>
+<polygon points="764,496 726,518 726,598 764,620" fill="#168638"/>
+<text x="751" y="558" font-size="17" fill="#fff" text-anchor="middle" transform="rotate(-90 751 558)">OBI Mux</text>
+<polyline points="822,589 766,589" fill="none" stroke="#000" stroke-width="3.5" marker-end="url(#k)"/>
+<polyline points="1040,515 766,515" fill="none" stroke="#000" stroke-width="3.5" marker-end="url(#k)"/>
+<text x="892" y="506" font-size="15" fill="#111" text-anchor="middle" font-weight="normal">OBI (reads SRAM)</text>
+<polyline points="726,558 686,558 686,324 657,324" fill="none" stroke="#000" stroke-width="3.5" marker-end="url(#k)"/>
 <rect x="1180" y="112" width="322" height="568" fill="#a9d3d6"/>
 <text x="1188" y="133" font-size="18" fill="#111" text-anchor="start" font-weight="normal">pcie_tl_axi_top</text>
 <rect x="1196" y="232" width="140" height="58" fill="#0b6e78"/>
@@ -120,8 +126,21 @@
 <rect x="822" y="166" width="140" height="36" fill="#b95504"/>
 <text x="892.0" y="190.0" font-size="17" fill="#fff" text-anchor="middle" font-weight="normal">pclk_gen ÷ 6</text>
 <polyline points="892,202 892,230" fill="none" stroke="#000" stroke-width="2" marker-end="url(#k)"/>
-<polyline points="962,365 1194,365" fill="none" stroke="#000" stroke-width="3.5" marker-end="url(#k)"/>
-<text x="1075" y="356" font-size="15" fill="#111" text-anchor="middle" font-weight="normal">AXI4</text>
+<polyline points="962,365 1038,365" fill="none" stroke="#000" stroke-width="3.5" marker-end="url(#k)"/>
+<text x="1000" y="356" font-size="15" fill="#111" text-anchor="middle" font-weight="normal">AXI4</text>
+<polyline points="1150,365 1194,365" fill="none" stroke="#000" stroke-width="3.5" marker-end="url(#k)"/>
+<rect x="1040" y="336" width="110" height="58" fill="#b95504"/>
+<text x="1095.0" y="360.7" font-size="16" fill="#fff" text-anchor="middle" font-weight="normal">axi4_</text>
+<text x="1095.0" y="380.7" font-size="16" fill="#fff" text-anchor="middle" font-weight="normal">wr_mux</text>
+<polyline points="1040,456 990,456 990,416" fill="none" stroke="#000" stroke-width="2" marker-end="url(#k)"/>
+<text x="1000" y="408" font-size="13" fill="#111" text-anchor="middle" font-weight="normal">irq 5</text>
+<rect x="1040" y="440" width="110" height="92" fill="#b95504"/>
+<text x="1095.0" y="482" font-size="19" fill="#fff" text-anchor="middle" font-weight="normal">pcie_dma</text>
+<text x="1095.0" y="505" font-size="13" fill="#fff" text-anchor="middle" font-weight="normal">128-byte bursts</text>
+<polyline points="1095,440 1095,396" fill="none" stroke="#000" stroke-width="3.5" marker-end="url(#k)"/>
+<text x="1072" y="424" font-size="13" fill="#111" text-anchor="middle" font-weight="normal">AXI4</text>
+<circle cx="1163" cy="261" r="4.5" fill="#000"/>
+<polyline points="1163,261 1163,486 1152,486" fill="none" stroke="#000" stroke-width="3.5" marker-end="url(#k)"/>
 <polyline points="1196,589 964,589" fill="none" stroke="#000" stroke-width="3.5" marker-end="url(#k)"/>
 <text x="1075" y="580" font-size="15" fill="#111" text-anchor="middle" font-weight="normal">AXI4</text>
 <polyline points="1336,356 1384,356" fill="none" stroke="#000" stroke-width="3.5" marker-end="url(#k)"/>
@@ -144,8 +163,8 @@
 <rect x="286" y="735" width="20" height="20" fill="#168638"/>
 <text x="314" y="751" font-size="16" fill="#111" text-anchor="start" font-weight="normal">Croc OBI interconnect</text>
 <rect x="531" y="735" width="20" height="20" fill="#b95504"/>
-<text x="559" y="751" font-size="16" fill="#111" text-anchor="start" font-weight="normal">Bridge written for this project</text>
-<rect x="849" y="735" width="20" height="20" fill="#0b6e78"/>
-<text x="877" y="751" font-size="16" fill="#111" text-anchor="start" font-weight="normal">PCIe endpoint (pcie-tl-uvm)</text>
+<text x="559" y="751" font-size="16" fill="#111" text-anchor="start" font-weight="normal">Bridge or DMA written for this project</text>
+<rect x="909" y="735" width="20" height="20" fill="#0b6e78"/>
+<text x="937" y="751" font-size="16" fill="#111" text-anchor="start" font-weight="normal">PCIe endpoint (pcie-tl-uvm)</text>
 <text x="96" y="783" font-size="15" fill="#444" text-anchor="start" font-weight="normal">One clock, clk_i (62.5 MHz), and the APB clock divided from it; JTAG and ref_clk_i have their own. Bus arrows point from the manager to the subordinate; responses and read data come back on the same bus.</text>
 </svg>

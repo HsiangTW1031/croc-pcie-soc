@@ -6,6 +6,7 @@
 // this SoC; docs/memory_map.md is the readable form.
 //
 //   0x2000_0000 .. 0x2000_0FFF  PCIe bridge registers (APB4, 4 KB)
+//   0x2000_1000 .. 0x2000_1FFF  DMA registers (the same APB, 4 KB)
 //   0x4000_0000 .. 0x4FFF_FFFF  PCIe outbound window (AXI4 S_AXI; the ATU
 //                               windows inside it map to PCIe addresses)
 //   rest of 0x2000_0000 .. 0x7FFF_FFFF: error subordinate
@@ -23,7 +24,7 @@ package pcie_soc_pkg;
   } user_demux_outputs_e;
 
   localparam bit [31:0] PcieRegsBase = 32'h2000_0000;
-  localparam bit [31:0] PcieRegsEnd  = 32'h2000_1000;
+  localparam bit [31:0] PcieRegsEnd  = 32'h2000_2000;   // PCIe 4 KB, DMA 4 KB
   localparam bit [31:0] PcieObBase   = 32'h4000_0000;
   localparam bit [31:0] PcieObEnd    = 32'h5000_0000;
   localparam bit [31:0] PcieIbBase   = 32'h1000_1000;   // SRAM banks 2-3
@@ -38,5 +39,12 @@ package pcie_soc_pkg;
   // External interrupt line of the PCIe bridge (croc_domain: interrupts_i[0],
   // which the core sees as fast interrupt 4, mcause 20).
   localparam int unsigned PcieIrqIdx = 0;
+  // The DMA's: interrupts_i[1], fast interrupt 5, mcause 21.
+  localparam int unsigned DmaIrqIdx  = 1;
+
+  // What the DMA may read: all of SRAM, nothing else (blocks/pcie_dma).
+  localparam bit [31:0] DmaSrcBase = 32'h1000_0000;
+  localparam bit [31:0] DmaSrcEnd  = DmaSrcBase +
+      32'(croc_pkg::NumSramBanks * croc_pkg::SramBankNumWords * 4);
 
 endpackage

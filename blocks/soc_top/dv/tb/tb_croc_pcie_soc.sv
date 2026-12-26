@@ -98,12 +98,15 @@ module tb_croc_pcie_soc;
   );
 
   assign ctl_if.irq     = i_dut.i_user.interrupts_o[0];
-  assign ctl_if.ib_beat = i_dut.i_user.user_mgr_obi_req_o.req && i_dut.i_user.user_mgr_obi_rsp_i.gnt;
-
-  assign ctl_if.ib_we    = i_dut.i_user.user_mgr_obi_req_o.a.we;
-  assign ctl_if.ib_addr  = i_dut.i_user.user_mgr_obi_req_o.a.addr;
-  assign ctl_if.ib_wdata = i_dut.i_user.user_mgr_obi_req_o.a.wdata;
-  assign ctl_if.ib_be    = i_dut.i_user.user_mgr_obi_req_o.a.be;
+  // the host's beats, in front of the mux with the DMA
+  assign ctl_if.ib_beat  = i_dut.i_user.mgr_mux_req[0].req && i_dut.i_user.mgr_mux_rsp[0].gnt;
+  assign ctl_if.ib_we    = i_dut.i_user.mgr_mux_req[0].a.we;
+  assign ctl_if.ib_addr  = i_dut.i_user.mgr_mux_req[0].a.addr;
+  assign ctl_if.ib_wdata = i_dut.i_user.mgr_mux_req[0].a.wdata;
+  assign ctl_if.ib_be    = i_dut.i_user.mgr_mux_req[0].a.be;
+  assign ctl_if.aw_req   = i_dut.i_user.w_awvalid;
+  assign ctl_if.both_req = i_dut.i_user.mgr_mux_req[0].req && i_dut.i_user.mgr_mux_req[1].req;
+  assign ctl_if.dma_beat = i_dut.i_user.mgr_mux_req[1].req && i_dut.i_user.mgr_mux_rsp[1].gnt;
 
   // Order across the crossbar: the endpoint has several posted writes on their way
   // and relies on them being done in order (IB_WR_MAX in croc_pcie_user_domain.sv).
@@ -114,22 +117,32 @@ module tb_croc_pcie_soc;
   int unsigned ib_wr_out = 0, ib_obi_out = 0;
   logic        ib_sram_q = 1'b0;
   logic [31:0] ib_last_addr = '0;
-  logic        ib_rvalid;
+  logic        ib_rvalid, x_beat;
+  assign x_beat = i_dut.i_user.user_mgr_obi_req_o.req && i_dut.i_user.user_mgr_obi_rsp_i.gnt;
   assign ib_rvalid = i_dut.i_user.user_mgr_obi_rsp_i.rvalid;
   always @(posedge sys_clk) if (rst_n) begin
     logic [31:0] a;
     int unsigned n;
     a = i_dut.i_user.user_mgr_obi_req_o.a.addr;
     if (ib_sram_q && !ib_rvalid)
-      $error("[SVA] SRAM did not answer the inbound beat to %08h in the next cycle", ib_last_addr);
-    ib_sram_q <= ctl_if.ib_beat && (a & SramMask) == SramBase;
-    if (ctl_if.ib_beat) begin
+      $error("[SVA] SRAM did not answer the beat to %08h in the next cycle", ib_last_addr);
+    // the mux hands on the host's beats and the DMA's as they are
+    for (int m = 0; m < 2; m++)
+      if (i_dut.i_user.mgr_mux_req[m].req && i_dut.i_user.mgr_mux_rsp[m].gnt &&
+          (!x_beat || (m == 1 && ctl_if.ib_beat) || a != i_dut.i_user.mgr_mux_req[m].a.addr ||
+           i_dut.i_user.user_mgr_obi_req_o.a.we    != i_dut.i_user.mgr_mux_req[m].a.we ||
+           i_dut.i_user.user_mgr_obi_req_o.a.be    != i_dut.i_user.mgr_mux_req[m].a.be ||
+           i_dut.i_user.user_mgr_obi_req_o.a.wdata != i_dut.i_user.mgr_mux_req[m].a.wdata))
+        $error("[SVA] OBI mux: beat of input %0d to %08h not the same at the crossbar", m,
+               i_dut.i_user.mgr_mux_req[m].a.addr);
+    ib_sram_q <= x_beat && (a & SramMask) == SramBase;
+    if (x_beat) begin
       if ((a & SramMask) == SramBase && (ib_last_addr & SramMask) == SramBase &&
           a[31:11] != ib_last_addr[31:11] && ib_obi_out != 0)
         ctl_if.n_bank_sw <= ctl_if.n_bank_sw + 1;
       ib_last_addr <= a;
     end
-    ib_obi_out <= ib_obi_out + int'(ctl_if.ib_beat) - int'(ib_rvalid);
+    ib_obi_out <= ib_obi_out + int'(x_beat) - int'(ib_rvalid);
     n = ib_wr_out + int'(i_dut.i_user.m_awvalid && i_dut.i_user.m_awready)
                   - int'(i_dut.i_user.m_bvalid && i_dut.i_user.m_bready);
     ib_wr_out <= n;
@@ -144,8 +157,15 @@ module tb_croc_pcie_soc;
   string binary_path;
 
   initial begin
-    if (!$value$plusargs("binary=%s", binary_path))
-      binary_path = "../../../fw/bin/pcie_soc_test.hex";
+    // +binary=<hex> wins. Otherwise by test: soc_dma_* run the DMA firmware
+    if (!$value$plusargs("binary=%s", binary_path)) begin
+      string test_name = "", fw_dir = "../../../fw/bin";
+      void'($value$plusargs("UVM_TESTNAME=%s", test_name));
+      void'($value$plusargs("fw_dir=%s", fw_dir));
+      if (test_name.len() >= 7 && test_name.substr(0, 6) == "soc_dma")
+           binary_path = {fw_dir, "/pcie_dma_test.hex"};
+      else binary_path = {fw_dir, "/pcie_soc_test.hex"};
+    end
     #ClkPeriodSys;
     #1us;
     if ($isunknown(jtag_tdo)) $fatal(1, "[JTAG] Output is unknown (X) after reset");

@@ -15,7 +15,7 @@
 #   rtl/croc_soc.sv     -> blocks/soc_top/rtl/croc_pcie_soc.sv
 #   rtl/croc_chip.sv, rtl/test/*: dropped (no pad ring; own testbench)
 # and adds the PCIe endpoint, with blocks/soc_top/rtl/pcie_tl_fifo.sv in place
-# of its own, and the bridges. Paths are relative to the
+# of its own, the bridges and the DMA. Paths are relative to the
 # repository root. Run from anywhere: scripts/gen_flists.sh
 # =============================================================================
 set -euo pipefail
@@ -51,6 +51,10 @@ OWN_RTL=(
   blocks/obi_axi_bridge/rtl/obi_to_apb4.sv
   blocks/obi_axi_bridge/rtl/pclk_gen.sv
   blocks/obi_axi_bridge/rtl/apb4_pclk_to_clk.sv
+  blocks/pcie_dma/rtl/pcie_dma_pkg.sv
+  blocks/pcie_dma/rtl/pcie_dma_regs.sv
+  blocks/pcie_dma/rtl/pcie_dma.sv
+  blocks/pcie_dma/rtl/axi4_wr_mux.sv
   blocks/soc_top/rtl/croc_pcie_user_domain.sv
   blocks/soc_top/rtl/croc_pcie_soc.sv
 )

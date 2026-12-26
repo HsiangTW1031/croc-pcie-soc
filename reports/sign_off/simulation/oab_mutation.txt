@@ -56,10 +56,10 @@ F3_flag_group: KILLED
     tb_rx_fifo                 seed=1   FAIL
     ERROR @112216000 dout 1b784deee, expected 3b784deee
 S1_newer_first: KILLED
-    soc_order_test FAIL: UVM_ERROR @ 5629525000: uvm_test_top.env.sb [SOC_SB] inbound write 1 at the crossbar is 100017c8 <- 2d7d928c/f, the RC sent offset 7c8 <- 4cdeaaab/f
+    soc_order_test FAIL: UVM_ERROR @ 5633525000: uvm_test_top.env.sb [SOC_SB] inbound write 1 at the crossbar is 100017c8 <- 2d7d928c/f, the RC sent offset 7c8 <- 4cdeaaab/f
 S2_sram_answers_writes_later: KILLED
-    soc_order_test FAIL: [5629550000] %Error: tb_croc_pcie_soc.sv:124: Assertion failed in tb_croc_pcie_soc.unnamedblk1: [SVA] SRAM did not answer the inbound beat to 100017c8 in the next cycle
+    soc_order_test FAIL: [5633550000] %Error: tb_croc_pcie_soc.sv:128: Assertion failed in tb_croc_pcie_soc.unnamedblk1: [SVA] SRAM did not answer the beat to 100017c8 in the next cycle
 S3_one_write_at_a_time: KILLED
-    soc_perf_test FAIL: UVM_ERROR @ 6346300000: uvm_test_top.env.rc.seqr@@fw_s [PERF] write, SRAM bank idle: 35 MB/s, at least 216 expected
+    soc_perf_test FAIL: UVM_ERROR @ 6350300000: uvm_test_top.env.rc.seqr@@fw_s [PERF] write, SRAM bank idle: 35 MB/s, at least 216 expected
 
 mutants: 24, killed: 24, survived: 0

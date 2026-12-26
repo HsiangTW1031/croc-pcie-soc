@@ -12,6 +12,12 @@ interface soc_ctl_if (input logic clk);
   logic        ib_we;        // ... its request
   logic [31:0] ib_addr, ib_wdata;
   logic [3:0]  ib_be;
+  logic        dma_beat;     // a read of the DMA is granted
+  int unsigned n_dma_beat;
+  int unsigned n_shared;     // cycles in which one of the two waited for the other
+  logic [1:0]  aw_req;       // write mux: AW of the CPU, of the DMA
+  int unsigned n_aw_both;    // cycles with both
+  logic        both_req;     // both want the port
   int unsigned cycle;        // clock cycles since time 0
   int unsigned n_ib_beat;    // granted words
   int unsigned last_ib_beat; // cycle of the last one
@@ -27,6 +33,9 @@ interface soc_ctl_if (input logic clk);
 
   always @(posedge clk) begin
     cycle <= cycle + 1;
+    if (dma_beat === 1'b1) n_dma_beat <= n_dma_beat + 1;
+    if (aw_req === 2'b11) n_aw_both <= n_aw_both + 1;
+    if (both_req === 1'b1) n_shared   <= n_shared + 1;
     if (ib_beat === 1'b1) begin
       n_ib_beat    <= n_ib_beat + 1;
       last_ib_beat <= cycle;
@@ -44,6 +53,9 @@ interface soc_ctl_if (input logic clk);
     exit_code  = '0;
     cycle        = 0;
     n_ib_beat    = 0;
+    n_dma_beat   = 0;
+    n_shared     = 0;
+    n_aw_both    = 0;
     last_ib_beat = 0;
     max_ib_wr    = 0;
     max_wr_ahead = 0;

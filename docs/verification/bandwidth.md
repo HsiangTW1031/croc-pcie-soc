@@ -1,12 +1,36 @@
-# Inbound bandwidth
+# Bandwidth
 
-How fast the PCIe host can write to and read from the SoC's SRAM, how the write
-path was brought up to the speed of the link, and what limits the rest.
+How fast data moves between the SoC's SRAM and the PCIe host, how both
+directions were brought up to the speed of the link, and what limits the rest.
 
 All numbers are at the sign-off clock, 62.5 MHz, measured in simulation by
-`soc_perf_test` (10 seeds, `reports/sign_off/simulation/soc_regression.txt`):
-64 TLPs of 128 bytes, one directly after the other, on a partner that never
-stalls. Bytes are payload. MB/s = 10⁶ bytes per second.
+`soc_perf_test` and `soc_dma_perf_test` (10 seeds each, `reports/sign_off/simulation/soc_regression.txt`):
+TLPs of 128 bytes, one directly after the other, on a partner that never
+stalls. The DMA moves 2048 bytes
+in 16 TLPs, timed from the end of the first to the end of the last; the host
+streams 64 TLPs. Bytes are payload. MB/s = 10⁶ bytes per second.
+
+## SoC → host: the DMA engine
+
+| who writes to the host | MB/s |
+|---|---|
+| CPU, a copy loop from SRAM | 15 |
+| `pcie_dma` | **222** |
+| `pcie_dma`, while the host writes SRAM at full speed | 125, and the host 132 |
+
+A store of the CPU becomes a TLP with one word of payload: 20 bytes of overhead
+for 4 bytes of data, and the loop needs about 16 cycles for each. The DMA reads one
+word per cycle and sends bursts of 128 bytes, each of which becomes one TLP. That
+is 15 times as much, and more than the 216 MB/s of payload a Gen1 x1 link carries.
+
+Before, the fastest way was that the host reads SRAM itself, 103 MB/s.
+
+When both directions are busy they share one OBI port, the only manager port that
+Croc gives the user domain: 4 bytes per cycle, 250 MB/s. The two get about half
+each. (The sum is a little above 250 because the DMA is counted on the link and
+the host at the SRAM port: the DMA's last reads are done before its last TLP.) A second port would lift that, but it means a change in Croc.
+
+## Host accesses to SRAM
 
 | stream | before | now | gain |
 |---|---|---|---|
@@ -84,7 +108,7 @@ that before `IB_WR_MAX` may be raised. Here:
 
 | what is checked | where | fault it was tried with |
 |---|---|---|
-| every inbound word reaches the crossbar once and in the order sent | SoC scoreboard, every SoC test | S1: a FIFO of the bridge gives the newer of two entries first |
+| every inbound word leaves `axi4_to_obi` once and in the order sent, and the mux hands it to the crossbar unchanged | SoC scoreboard and a testbench assertion, every SoC test | S1: a FIFO of the bridge gives the newer of two entries first |
 | SRAM answers every inbound beat in the next cycle | testbench assertion, every SoC test | S2: SRAM answers writes one cycle later |
 | a read right after a write; data, then flag, seen by the CPU | `soc_order_test` | |
 | a read waits for the earlier writes | the endpoint's own UVM, 49 tests at `IB_WR_MAX = 8` | the wait removed |
@@ -102,11 +126,9 @@ not tested.
   and sending each take a little more than 32 cycles, and they do not overlap,
   which gives about 77 cycles for 128 bytes. The bridge no longer limits this.
   More would need a second completion buffer inside the endpoint.
-- **CPU → host.** Every store of the CPU becomes a TLP with one word of payload.
-  Writing much data to the host needs a DMA engine with AXI bursts at the
-  endpoint, which then become 128-byte TLPs. Croc's optional iDMA alone would not
-  do it: it writes over OBI, and `obi_to_axi4` makes every word a transaction of
-  its own.
+- **Both directions at once**, 125 + 132 MB/s: the one OBI port, see above.
+  Croc's optional iDMA would not have helped with SoC → host: it writes over OBI,
+  and `obi_to_axi4` makes every word a transaction of its own.
 - **A real link** also carries ACK and flow-control packets, and the host adds
   its own gaps. The numbers here are what the SoC can take, not what a system
   would show.

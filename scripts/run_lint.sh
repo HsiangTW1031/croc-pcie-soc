@@ -2,14 +2,14 @@
 # =============================================================================
 # run_lint.sh -- Verilator lint of this project's RTL.
 #
-#   1. Bridges, -Wall, with blocks/obi_axi_bridge/lint/waiver.vlt
-#      (blocks/obi_axi_bridge/lint/oab_lint_top.sv instantiates them all).
+#   1. Bridges and DMA, -Wall, each with the waiver.vlt beside its wrapper
+#      (blocks/obi_axi_bridge/lint/oab_lint_top.sv, blocks/pcie_dma/lint/dma_lint_top.sv).
 #      Pass: no warning, no error.
 #   2. SoC top croc_pcie_soc with Croc's Verilator warning set
 #      (verilator/run_verilator.sh). Pass: no error and no warning in a file
 #      of this project (warnings inside the vendored Croc tree are listed but
 #      not counted).
-# Reports: reports/sign_off/lint/{bridges_lint.txt,soc_lint.txt}
+# Reports: reports/sign_off/lint/{bridges_lint.txt,dma_lint.txt,soc_lint.txt}
 # =============================================================================
 set -euo pipefail
 ROOT=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
@@ -22,22 +22,28 @@ cd "$ROOT"
 
 fail=0
 
-# ---- 1: bridges, -Wall ----
-"$ROOT/scripts/eda.sh" 'verilator --lint-only -Wall --top-module oab_lint_top blocks/obi_axi_bridge/lint/waiver.vlt -f blocks/obi_axi_bridge/lint/files.f' \
-  > "$OUT/bridges_lint.raw" 2>&1 || true
-n1=$(grep -c -E '^%(Warning|Error)' "$OUT/bridges_lint.raw" || true)
-{
-  echo "# Lint: OBI <-> AXI4 / APB4 bridges (verilator --lint-only -Wall)"
-  echo "# command : verilator --lint-only -Wall --top-module oab_lint_top blocks/obi_axi_bridge/lint/waiver.vlt -f blocks/obi_axi_bridge/lint/files.f"
-  echo "# tool    : $("$ROOT/scripts/eda.sh" 'verilator --version')"
-  echo "# waivers : blocks/obi_axi_bridge/lint/waiver.vlt"
-  echo
-  cat "$OUT/bridges_lint.raw"
-  echo
-  echo "warnings + errors: $n1"
-} > "$OUT/bridges_lint.txt"
-rm -f "$OUT/bridges_lint.raw"
-[ "$n1" -eq 0 ] || fail=1
+# ---- 1: own blocks, -Wall ----
+# lint_block <directory> <top> <report> <title>
+lint_block() {
+  local dir=blocks/$1/lint n
+  "$ROOT/scripts/eda.sh" "verilator --lint-only -Wall --top-module $2 $dir/waiver.vlt -f $dir/files.f" \
+    > "$OUT/$3.raw" 2>&1 || true
+  n=$(grep -c -E '^%(Warning|Error)' "$OUT/$3.raw" || true)
+  {
+    echo "# Lint: $4 (verilator --lint-only -Wall)"
+    echo "# command : verilator --lint-only -Wall --top-module $2 $dir/waiver.vlt -f $dir/files.f"
+    echo "# tool    : $("$ROOT/scripts/eda.sh" 'verilator --version')"
+    echo "# waivers : $dir/waiver.vlt"
+    echo
+    cat "$OUT/$3.raw"
+    echo
+    echo "warnings + errors: $n"
+  } > "$OUT/$3.txt"
+  rm -f "$OUT/$3.raw"
+  [ "$n" -eq 0 ] || fail=1
+}
+lint_block obi_axi_bridge oab_lint_top bridges_lint "OBI <-> AXI4 / APB4 bridges"
+lint_block pcie_dma dma_lint_top dma_lint "DMA engine and AXI4 write mux"
 
 # ---- 2: SoC ----
 FLAGS="--lint-only -Wno-fatal -Wno-style -Wno-BLKANDNBLK -Wno-WIDTHEXPAND -Wno-WIDTHTRUNC -Wno-WIDTHCONCAT -Wno-ASCRANGE --timing"

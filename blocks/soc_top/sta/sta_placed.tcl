@@ -42,6 +42,10 @@ foreach f [concat $libs_tt $libs_ff] { read_liberty $f }
 
 proc stage {msg} { utl::report "==== $msg ([clock format [clock seconds] -format %T])" }
 file mkdir work
+# Slack that repair aims for: setup leaves room for routing, hold for the
+# legalization of the cells after the repair (ns)
+set setup_margin 1.0
+set hold_margin  0.05
 # Slew and capacitance are repaired to this much below their limits (percent),
 # because the legalization that follows moves cells and makes nets longer.
 set drv_margin 20
@@ -178,11 +182,19 @@ write_reports cts "after CTS, before timing repair"
 stage "repair timing"
 if {$from_cts} { foreach c {BUFX1 DLY*} { set_dont_use $c } ; set weak_cells {BUFX1 DLY*} }
 repair_design -slew_margin $drv_margin -cap_margin $drv_margin
-repair_timing -setup -max_passes $setup_passes -repair_tns $repair_tns
+repair_timing -setup -setup_margin $setup_margin -max_passes $setup_passes -repair_tns $repair_tns
 foreach c $weak_cells { unset_dont_use $c }      ;# delay is what a hold fix needs
-repair_timing -hold -hold_margin 0.05
+repair_timing -hold -hold_margin $hold_margin
 detailed_placement
 estimate_parasitics -placement
+# Legalization moves cells and can cost a path more than the margin. Repair the
+# few that lost it again, in the legal placement, until all keep half of it.
+for {set eco 1} {$eco <= 5 && [sta::worst_slack_cmd "min"] < 0.5e-9 * $hold_margin} {incr eco} {
+  stage "hold repair after legalization, pass $eco"
+  repair_timing -hold -hold_margin $hold_margin
+  detailed_placement
+  estimate_parasitics -placement
+}
 check_placement -verbose
 
 stage "reports"

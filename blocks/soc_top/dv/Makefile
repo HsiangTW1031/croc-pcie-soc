@@ -1,7 +1,7 @@
 # =============================================================================
 # SoC-level UVM of croc_pcie_soc (Verilator + Accellera uvm-core).
 # The firmware on CVE2 and the Root Complex model of the test work through
-# one hand-shake (fw/tests/pcie_soc_test.c). Run inside the tool image, from
+# one hand-shake (fw/tests/pcie_soc_test.c, pcie_dma_test.c). Run inside the tool image, from
 # the repository root:
 #   scripts/eda.sh 'make -C blocks/soc_top/dv build'      firmware + simulator
 #   scripts/eda.sh 'make -C blocks/soc_top/dv run TEST=soc_smoke_test SEED=1'
@@ -17,12 +17,13 @@ SEED      ?= 1
 SEEDS     ?= 1 2 3
 OBJ       ?= $(abspath obj_soc)
 LOGDIR    ?= logs
-FW        ?= $(ROOT)/fw/bin/pcie_soc_test.hex
+# firmware of each test: tb_croc_pcie_soc.sv; +binary=<hex> in PLUSARGS overrides it
+FW_DIR    ?= $(ROOT)/fw/bin
 RUN_TIMEOUT ?= 3600
 PLUSARGS  ?=
 
 TESTS := soc_smoke_test soc_backpressure_test soc_fast_link_test soc_ib_single_dw_test soc_perf_test soc_order_test \
-         soc_rand_test
+         soc_rand_test soc_dma_test soc_dma_backpressure_test soc_dma_rand_test soc_dma_perf_test
 
 DV := $(abspath .)
 # replaced by the CDC simulation (blocks/soc_top/cdc/tb)
@@ -54,14 +55,14 @@ sim:
 
 run:
 	@mkdir -p $(LOGDIR)
-	./obj_soc/Vtb_soc +UVM_TESTNAME=$(TEST) +verilator+seed+$(SEED) +binary=$(FW) $(PLUSARGS) 2>&1 | \
+	./obj_soc/Vtb_soc +UVM_TESTNAME=$(TEST) +verilator+seed+$(SEED) +fw_dir=$(FW_DIR) $(PLUSARGS) 2>&1 | \
 	  tee $(LOGDIR)/$(TEST)_$(SEED).log
 
 # One line per run, JOBS runs at a time (scripts/lib/regress.sh). The firmware
 # must also have returned 0.
 regress:
 	@SIM=./obj_soc/Vtb_soc TESTS="$(TESTS)" SEEDS="$(SEEDS)" LOGDIR=$(LOGDIR) \
-	  RUN_TIMEOUT=$(RUN_TIMEOUT) ARGS="+binary=$(FW) $(PLUSARGS)" \
+	  RUN_TIMEOUT=$(RUN_TIMEOUT) ARGS="+fw_dir=$(FW_DIR) $(PLUSARGS)" \
 	  NEED="end of code, return value 0x0$$" bash $(ROOT)/scripts/lib/regress.sh
 
 clean:

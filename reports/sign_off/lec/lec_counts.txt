@@ -1,9 +1,9 @@
-partitions: 18393
+partitions: 19155
   run rx: 1484
-  run soc: 16909
-PASS     18393
+  run soc: 17671
+PASS     19155
 FAIL     0
 UNKNOWN  0
 NOT RUN  0
-  PASS by pdr: 17
-  PASS by sat: 18376
+  PASS by pdr: 21
+  PASS by sat: 19134

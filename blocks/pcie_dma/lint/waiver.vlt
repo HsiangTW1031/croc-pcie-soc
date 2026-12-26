@@ -1,0 +1,10 @@
+`verilator_config
+// Unconnected outputs of the internal FIFOs are on purpose.
+lint_off -rule PINCONNECTEMPTY -file "*blocks/pcie_dma/rtl/*"
+// Vendored packages are not this project's code.
+lint_off -file "*rtl/soc_platform/croc/*"
+// rst_ni is the asynchronous reset of the flops and the "disable iff" of the
+// simulation assertions; Verilator counts the latter as a synchronous use.
+lint_off -rule SYNCASYNCNET -file "*blocks/pcie_dma/lint/dma_lint_top.sv"
+// Bit 0 of an OBI request struct is a_optional (no optional OBI features).
+lint_off -rule UNUSEDSIGNAL -file "*blocks/pcie_dma/lint/dma_lint_top.sv" -match "*oreq*"

@@ -6,7 +6,9 @@
   Croc's optional iDMA is not built (`iDMAEnable = 0` in `croc_pkg`).
 - **Right, `croc_pcie_user_domain`:** the CPU reaches the PCIe registers at
   0x2000_0000 and the PCIe outbound window at 0x4000_0000 through the user
-  demux. The PCIe host reaches the SRAM through `axi4_to_obi`.
+  demux. The PCIe host reaches the SRAM through `axi4_to_obi`. The DMA engine
+  reads the SRAM through the same manager port and writes to the host through
+  the same endpoint port as the CPU.
 - **Not drawn:** the reset generator (`rstgen`), the clock, test and `status_o` pins, the
   register slice (`obi_cut`) at the entrance of the user domain, the
   PCIe status pins (`pcie_cfg_*`, `pcie_err_o`), and the error subordinates of
@@ -22,6 +24,7 @@
 | `croc_pcie_user_domain` | new | replaces Croc's `user_domain` (same OBI ports) |
 | `pcie_soc_pkg` | new | replaces Croc's `user_pkg`: user address map |
 | `obi_to_axi4`, `axi4_to_obi`, `obi_to_apb4`, `pclk_gen`, `apb4_pclk_to_clk`, `oab_fifo` | new | `blocks/obi_axi_bridge/` |
+| `pcie_dma`, `axi4_wr_mux` | new | `blocks/pcie_dma/` |
 | `pcie_tl_axi_top` and below, except `pcie_tl_fifo` | pcie-tl-uvm `71083fa`, unchanged | `blocks/pcie_ep/` |
 | `pcie_tl_fifo`, `pcie_rx_fifo_sram` | new | same ports as the IP's FIFO; the receive FIFO in SRAM (`blocks/soc_top/rtl/`) |
 
@@ -38,20 +41,27 @@ or an MRd and returns the CplD data. An access outside every window gets
 DECERR, which `obi_to_axi4` turns into an OBI error: the core takes a load or
 store access fault.
 
+**DMA (SRAM → PCIe).** `pcie_dma` reads SRAM word by word over OBI and writes
+AXI4 bursts of up to 128 bytes; each becomes one MWr. `axi4_wr_mux` gives the
+endpoint's write channels to the CPU and the DMA in turns, burst by burst; reads
+come from the CPU only. Firmware sets source, destination, length and starts it
+(`blocks/pcie_dma/README.md`).
+
 **Inbound (PCIe → SoC).** An MWr or MRd to the function's BAR0 (4 KB) becomes
 single-beat AXI4 accesses at `IB_BASE + offset` on M_AXI; `axi4_to_obi` puts
 them on the crossbar as a manager. Firmware sets `IB_BASE` to 0x1000_1000,
 the upper two SRAM banks, so the host reads and writes SRAM. An AXI error
 there sets `IB_WR_ERR` / `IB_RD_ERR`; a failed read returns `IB_ERR_RDATA`.
 
-**Registers.** The bridge registers (4 KB at 0x2000_0000) are reached over
-APB4 at 10.4 MHz: `obi_to_apb4` turns a CPU access into one APB transfer on
-`pclk`, and `apb4_pclk_to_clk` hands it to the register block, which runs on
-`clk_i`, as exactly one transfer there.
+**Registers.** The PCIe registers (4 KB at 0x2000_0000) and the DMA registers
+(4 KB at 0x2000_1000) are reached over APB4 at 10.4 MHz: `obi_to_apb4` turns a CPU access into one APB transfer on
+`pclk`, and `apb4_pclk_to_clk` hands it to the register blocks, which run on
+`clk_i`, as exactly one transfer there. Address bit 12 selects the block.
 
 **Interrupt.** The bridge's level interrupt (`INT_STATUS & INT_ENABLE`) is
 `interrupts_o[0]` of the user domain, which Croc wires to CVE2 fast interrupt
-4: mcause 20 (`IRQ_PCIE` in `fw/include/pcie_ep.h`).
+4: mcause 20 (`IRQ_PCIE` in `fw/include/pcie_ep.h`). The DMA's is `interrupts_o[1]`,
+fast interrupt 5: mcause 21 (`IRQ_DMA` in `fw/include/pcie_dma.h`).
 
 ## Clocks and reset
 
@@ -103,9 +113,9 @@ The TL moves 4 bytes per cycle. PCIe Gen1 x1 carries 250 MB/s after 8b/10b
 coding, which is 62.5 MHz. This is the rate of the TLP interface. Host writes
 into SRAM keep up with a Gen1 x1 link while the CPU uses other SRAM banks. Host reads get about half of it, because the IP
 collects a whole completion before it sends it. What the CPU sends is one word
-per TLP; using the link for more would need a DMA engine
+per TLP; the DMA engine fills TLPs and keeps up with the link too
 (`docs/verification/bandwidth.md`).
 
-## Bridges
+## Bridges and DMA
 
-`blocks/obi_axi_bridge/README.md`.
+`blocks/obi_axi_bridge/README.md`, `blocks/pcie_dma/README.md`.

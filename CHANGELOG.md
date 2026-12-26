@@ -2,6 +2,18 @@
 
 ## Unreleased
 
+### DMA engine
+- `pcie_dma` writes SRAM to the PCIe host in 128-byte TLPs: 222 MB/s at
+  62.5 MHz, a CPU copy loop 15. Registers at 0x2000_1000, interrupt mcause 21,
+  driver `fw/include/pcie_dma.h`. Specification: `blocks/pcie_dma/README.md`.
+- `axi4_wr_mux` shares the endpoint's write port between the CPU and the DMA;
+  an OBI mux shares the user domain's manager port between the host and the DMA.
+- Verification: a UVM environment for the block, four SoC tests with their own
+  firmware, fault injection. `docs/verification/dma_verification.md`.
+- Signed off again at 62.5 MHz: setup +0.862 ns, hold +0.051 ns, 2.31 mm² after
+  placement. Setup repair works towards 1 ns of slack, hold repair is repeated after
+  legalization, and `run_sta.sh` fails on negative slack.
+
 ### Bandwidth
 - Host writes into SRAM run at 222 MB/s (before: 35), host reads at 103 MB/s
   (47); payload, at 62.5 MHz. `docs/verification/bandwidth.md` has the cause, the

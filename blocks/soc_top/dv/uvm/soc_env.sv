@@ -18,6 +18,14 @@ class soc_env_cfg extends uvm_object;
   bit          ib_bubbles   = 1;       // RC inserts valid gaps inside TLPs
   // soc_perf_test: smallest inbound bandwidth accepted (MB/s at 62.5 MHz),
   // 0 = not set, which the sequence refuses
+  int unsigned min_dma_mbps, min_dma_mbps_shared;
+  // DMA tests: which TLPs to the host belong to the transfer (host address, bytes)
+  bit [63:0]   dma_lo;
+  int unsigned dma_len;
+  int unsigned dma_dw, dma_tlps;       // seen since the sequence cleared them
+  int unsigned dma_dw_at_flag;         // ... when HOST_DMA_FLAG was written
+  int unsigned dma_c0, dma_c1;         // cycles of the first and last TLP's end
+  int unsigned dma_ib0, dma_ib1;       // inbound words granted by then
   int unsigned min_wr_mbps, min_wr_mbps_shared, min_rd_mbps, min_rd_mbps_shared;
 
   function new(string name = "soc_env_cfg");
@@ -129,6 +137,7 @@ class soc_tlp_sb extends uvm_component;
       bit in0 = (t.addr >= HOST_BASE)    && (t.addr < HOST_BASE + HOST_WIN0_SIZE);
       bit in1 = (t.addr >= HOST_HI_BASE) && (t.addr < HOST_HI_BASE + HOST_WIN1_SIZE);
       if (t.kind == TLP_MWR) n_dut_mwr++; else n_dut_mrd++;
+      if (t.kind == TLP_MWR) dma_track(t);
       if (in1) n_win1++;
       if (!in0 && !in1)
         fail($sformatf("DUT request outside the outbound windows: %s", t.convert2string()));
@@ -150,6 +159,22 @@ class soc_tlp_sb extends uvm_component;
     end else begin
       fail($sformatf("unexpected DUT TLP: %s", t.convert2string()));
     end
+  endfunction
+
+  // for the DMA sequences: progress of the transfer on the link
+  protected function void dma_track(pcie_tlp_item t);
+    if (t.addr == HOST_DMA_FLAG) cfg.dma_dw_at_flag = cfg.dma_dw;
+    if (cfg.dma_len == 0 || t.addr < cfg.dma_lo || t.addr >= cfg.dma_lo + cfg.dma_len) return;
+    if (cfg.dma_tlps == 0) begin
+      cfg.dma_c0  = cfg.ctl.cycle;
+      cfg.dma_ib0 = cfg.ctl.n_ib_beat;
+    end
+    cfg.dma_c1  = cfg.ctl.cycle;
+    cfg.dma_ib1 = cfg.ctl.n_ib_beat;
+    cfg.dma_tlps++;
+    cfg.dma_dw += t.len;
+    if (t.addr + 4 * t.len > cfg.dma_lo + cfg.dma_len || (t.addr % 128) + 4 * t.len > 128)
+      fail($sformatf("DMA TLP leaves the transfer or its 128-byte block: %s", t.convert2string()));
   endfunction
 
   function void write_rc(pcie_tlp_item t);

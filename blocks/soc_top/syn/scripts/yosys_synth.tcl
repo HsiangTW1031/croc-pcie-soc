@@ -10,7 +10,7 @@
 # (Authors: Philippe Sauter <phsauter@iis.ee.ethz.ch>), Croc 76a7693.
 # Changes: the top is croc_pcie_soc and the file list blocks/soc_top/syn/soc_syn.f;
 # more modules keep their hierarchy (the PCIe endpoint, its FIFOs and RAMs,
-# the bridges, the user domain; scripts/kept_modules.tcl) for the reports and
+# the bridges, the DMA and its mux, the user domain; scripts/kept_modules.tcl) for the reports and
 # the equivalence check; no IO cells; an optional
 # shorter ABC script (SYN_ABC=fast); outputs in blocks/soc_top/syn/{out,reports,tmp}.
 #

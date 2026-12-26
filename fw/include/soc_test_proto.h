@@ -53,3 +53,37 @@ static inline uint32_t host_init_val(uint64_t byte_addr) {
 
 #define IB_ERR_TARGET      0x08000000u   // Croc periph decoder default: error subordinate
 #define IB_ERR_RDATA_VALUE 0xDEADBEEFu   // data of an inbound read that failed
+
+// ---- pcie_dma_test.c: the RC gives jobs through BAR0, one at a time ----
+// The job words first, then DMA_JOB_SEQ (counts from 1). The firmware answers in
+// BAR0 as well (a job may switch the way to the host off), DMA_RES_SEQ last, and then,
+// unless DMA_ARG_NO_FLAG is set, stores the number at HOST_DMA_FLAG.
+#define DMA_JOB_OP         0xFC0u
+#define DMA_JOB_SRC        0xFC4u                // SoC address
+#define DMA_JOB_DST        0xFC8u                // AXI address (outbound region)
+#define DMA_JOB_LEN        0xFCCu                // bytes
+#define DMA_JOB_ARG        0xFD0u
+#define DMA_JOB_SEQ        0xFFCu
+#define DMA_RES_CODE       0xF80u                // STATUS.ERR_CODE
+#define DMA_RES_INT        0xF84u                // DMA INT_STATUS at the end
+#define DMA_RES_BYTES      0xF88u                // BYTES_DONE
+#define DMA_RES_PCIE_INT   0xF8Cu                // PCIe INT_STATUS, cleared after each job
+#define DMA_RES_IRQS       0xF90u                // DMA interrupts taken in this job
+#define DMA_RES_CPU        0xF94u                // stores of the CPU beside the transfer
+#define DMA_RES_SEQ        0xF9Cu
+#define HOST_CPU_AREA      (HOST_BASE + 0x1800u) // their target: store k goes to word k % 64
+#define HOST_CPU_WORDS     64u
+#define HOST_DMA_FLAG      (HOST_BASE + 0x0010u)
+
+#define DMA_OP_DMA         1u                    // one transfer
+#define DMA_OP_ABORT       2u                    // ... with ABORT after ARG[31:16] loops
+#define DMA_OP_CPU_COPY    3u                    // the CPU copies, for comparison
+#define DMA_OP_READ_BACK   4u                    // DMA, then the CPU compares host and source
+#define DMA_OP_END         5u
+#define DMA_ARG_POLL       (1u << 0)             // poll STATUS instead of the interrupt
+#define DMA_ARG_NO_FLAG    (1u << 1)
+#define DMA_ARG_CPU        (1u << 2)             // CPU stores and loads at the host meanwhile
+#define DMA_ARG_CPU_FAULT  (1u << 3)             // ... one of them outside the windows
+#define DMA_OP_LINK_DOWN   6u                    // last job: the RC takes the link down
+
+#define STEP_DMA_READY     0x00000011u

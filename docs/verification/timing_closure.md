@@ -40,6 +40,12 @@ netlist had +0.548 ns until slew and capacitance were repaired with a margin of
 20 %, which puts stronger cells on the long nets. The variants in the table were
 not repeated with it.
 
+With the DMA engine (`blocks/pcie_dma/`) it closes with **+0.862 ns** setup, **+0.051 ns**
+hold and 2.31 mm². The DMA is on no critical path: the worst one goes from CVE2
+through the crossbar to the debug module. The first run had a hold violation
+of 0.024 ns, made by the legalization after the hold repair; the flow now repeats the
+repair until none is left (`docs/verification/sta_methodology.md`).
+
 ## Step 1: is it the constraint, or the design?
 
 The first run changed only the clock period, 25 to 16 ns. The worst slack went

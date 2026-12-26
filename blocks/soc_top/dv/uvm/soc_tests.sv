@@ -1,9 +1,9 @@
 // Copyright (c) 2026 HsiangTW1031
 // SPDX-License-Identifier: MIT
 //
-// soc_tests.sv -- SoC tests. Every test runs the same firmware
-// (+binary=fw/bin/pcie_soc_test.hex, loaded over JTAG by the TB top) against
-// the Root Complex model; the tests differ in how the RC behaves: link
+// soc_tests.sv -- SoC tests. The soc_dma_* tests run
+// fw/bin/pcie_dma_test.hex, all others fw/bin/pcie_soc_test.hex (chosen and
+// loaded over JTAG by the TB top; +binary=<hex> overrides it), against the Root Complex model; the tests differ in how the RC behaves: link
 // back-pressure, completion latency and splitting, flow-control credits,
 // TLP sizes towards BAR0.
 
@@ -192,5 +192,50 @@ class soc_rand_test extends soc_base_test;
     cfg.ib_max_dw    = $urandom_range(1, 32);
     cfg.ib_bubbles   = $urandom_range(0, 1);
     cfg.timeout_us   = 60000;
+  endfunction
+endclass
+
+// -----------------------------------------------------------------------------
+// DMA engine (firmware pcie_dma_test.hex, see tb_croc_pcie_soc.sv)
+// -----------------------------------------------------------------------------
+class soc_dma_test extends soc_base_test;
+  `uvm_component_utils(soc_dma_test)
+  function new(string name, uvm_component parent); super.new(name, parent); endfunction
+  function void build_phase(uvm_phase phase);
+    set_type_override_by_type(soc_rc_fw_seq::get_type(), soc_rc_dma_seq::get_type());
+    super.build_phase(phase);
+  endfunction
+endclass
+
+// few credits and a link that is often not ready: bursts wait in the endpoint
+class soc_dma_backpressure_test extends soc_backpressure_test;
+  `uvm_component_utils(soc_dma_backpressure_test)
+  function new(string name, uvm_component parent); super.new(name, parent); endfunction
+  function void build_phase(uvm_phase phase);
+    set_type_override_by_type(soc_rc_fw_seq::get_type(), soc_rc_dma_seq::get_type());
+    super.build_phase(phase);
+  endfunction
+endclass
+
+class soc_dma_rand_test extends soc_rand_test;
+  `uvm_component_utils(soc_dma_rand_test)
+  function new(string name, uvm_component parent); super.new(name, parent); endfunction
+  function void build_phase(uvm_phase phase);
+    set_type_override_by_type(soc_rc_fw_seq::get_type(), soc_rc_dma_seq::get_type());
+    super.build_phase(phase);
+  endfunction
+endclass
+
+class soc_dma_perf_test extends soc_fast_link_test;
+  `uvm_component_utils(soc_dma_perf_test)
+  function new(string name, uvm_component parent); super.new(name, parent); endfunction
+  function void build_phase(uvm_phase phase);
+    set_type_override_by_type(soc_rc_fw_seq::get_type(), soc_rc_dma_perf_seq::get_type());
+    super.build_phase(phase);
+  endfunction
+  function void configure();
+    super.configure();
+    cfg.min_dma_mbps        = 200;
+    cfg.min_dma_mbps_shared = 100;
   endfunction
 endclass

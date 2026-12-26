@@ -7,30 +7,30 @@
 
 u_atu_rd pcie_axi_atu__i_user_i_pcie_u_atu_rd (scripts/lec_cec.sh, ABC iprove): PASS
   lec_cut: pcie_axi_atu__i_user_i_pcie_u_atu_rd: gold 0 / gate 0 flip-flops, 0 with the same name
-  ABC iprove: UNSATISFIABLE  (Time =     0.38 sec)
+  ABC iprove: UNSATISFIABLE  (Time =     0.29 sec)
   self-check, netlist output \hit tied to 0: SATISFIABLE (expected SATISFIABLE)
 u_atu_wr pcie_axi_atu__i_user_i_pcie_u_atu_wr (scripts/lec_cec.sh, ABC iprove): PASS
   lec_cut: pcie_axi_atu__i_user_i_pcie_u_atu_wr: gold 0 / gate 0 flip-flops, 0 with the same name
-  ABC iprove: UNSATISFIABLE  (Time =     0.29 sec)
+  ABC iprove: UNSATISFIABLE  (Time =     0.27 sec)
   self-check, netlist output \hit tied to 0: SATISFIABLE (expected SATISFIABLE)
 EQY run rx (croc_pcie_soc_rx.eqy): PASS
-  eqy wall 103.56 s, peak 774384 KB
+  eqy wall 93.82 s, peak 790940 KB
 EQY run soc (croc_pcie_soc.eqy): PASS
-  eqy wall 5535.47 s, peak 3482992 KB
+  eqy wall 5800.79 s, peak 3485088 KB
 LEC result: PASS
 
-partitions: 18393
+partitions: 19155
   run rx: 1484
-  run soc: 16909
-PASS     18393
+  run soc: 17671
+PASS     19155
 FAIL     0
 UNKNOWN  0
 NOT RUN  0
-  PASS by pdr: 17
-  PASS by sat: 18376
+  PASS by pdr: 21
+  PASS by sat: 19134
 
 ## flip-flop pairing (scripts/lec_names.py)
-total                                                                    27165   26650   26642    618     43
+total                                                                    27941   27420   27411    629     47
 
 ## partitions not proved
 none

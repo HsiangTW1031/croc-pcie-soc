@@ -16,10 +16,11 @@ CPU view (Croc's crossbar, `blocks/soc_top/rtl/croc_pkg.sv` and
 | 0x1000_0000 | 0x1000_1000 | 4 KB | SRAM banks 0, 1 | code, data, stack (`link.ld`) |
 | 0x1000_1000 | 0x1000_2000 | 4 KB | SRAM banks 2, 3 | PCIe BAR0 target (`IB_BASE`) |
 | 0x2000_0000 | 0x2000_1000 | 4 KB | PCIe bridge registers | APB4, `fw/include/pcie_ep.h` |
+| 0x2000_1000 | 0x2000_2000 | 4 KB | DMA registers | APB4, `fw/include/pcie_dma.h`, `blocks/pcie_dma/README.md` |
 | 0x4000_0000 | 0x5000_0000 | 256 MB | PCIe outbound | through the ATU windows |
 
 Other addresses in 0x0000_0000–0x0FFF_FFFF end at Croc's peripheral error
-subordinate; addresses in 0x2000_0000–0x7FFF_FFFF outside the two PCIe ranges
+subordinate; addresses in 0x2000_0000–0x7FFF_FFFF outside these three ranges
 at the user domain's error subordinate (data 0xBADCAB1E, error response);
 anything else at the crossbar's error subordinate.
 

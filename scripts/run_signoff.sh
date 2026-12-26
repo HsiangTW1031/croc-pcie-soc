@@ -3,7 +3,7 @@
 # run_signoff.sh -- every sign-off flow in order, then one summary of all.
 #
 #   lint        scripts/run_lint.sh
-#   simulation  scripts/run_regression.sh   (receive FIFO, bridge and SoC UVM regressions)
+#   simulation  scripts/run_regression.sh   (receive FIFO, bridge, DMA and SoC UVM regressions)
 #   synthesis   scripts/run_synth.sh        (Yosys)
 #   timing      scripts/run_sta.sh          (OpenSTA post-synthesis, OpenROAD placed)
 #   lec         scripts/run_lec.sh          (EQY + ABC)
@@ -42,7 +42,7 @@ if awk '/^worst slack (max|min)/ && $4 < 0 {bad=1} END {exit bad}' "$OUT"/timing
   line lint "$([ "${rc[lint]}" = 0 ] && echo PASS || echo FAIL)" \
     "$(grep -h 'not waived\|warnings + errors' "$OUT"/lint/*.txt | tr '\n' ' ')"
   line simulation "$([ "${rc[regression]}" = 0 ] && echo PASS || echo FAIL)" \
-    "$(grep -hc ' PASS$' "$OUT"/simulation/rx_fifo.txt "$OUT"/simulation/oab_regression.txt "$OUT"/simulation/soc_regression.txt | awk '{s+=$1} END {print s}') runs PASS; mutation $(grep -h '^mutants' "$OUT"/simulation/oab_mutation.txt)"
+    "$(grep -hc ' PASS$' "$OUT"/simulation/rx_fifo.txt "$OUT"/simulation/oab_regression.txt "$OUT"/simulation/dma_regression.txt "$OUT"/simulation/soc_regression.txt | awk '{s+=$1} END {print s}') runs PASS; mutation $(grep -h '^mutants' "$OUT"/simulation/*_mutation.txt | tr '\n' ' ')"
   line synthesis "$([ "${rc[synth]}" = 0 ] && echo PASS || echo FAIL)" \
     "$(grep -h 'Chip area' "$OUT"/synthesis/synthesis_summary.txt | sed 's/.*: //' | awk '{printf "area %.2f mm^2", $1/1e6}'); $(tail -1 "$OUT"/synthesis/synthesis_summary.txt)"
   line timing "$([ "${rc[sta]}" = 0 ] && echo PASS || echo FAIL)" \

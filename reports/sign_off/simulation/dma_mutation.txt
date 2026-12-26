@@ -1,0 +1,46 @@
+# Mutation test: DMA engine and AXI4 write mux (D1-D14), DMA in the SoC (S4, S5)
+# each mutant: one deliberate bug in a copy of the RTL, the targeted tests run (seed 1,
+# build soc; S4 and S5 run the SoC test); KILLED = a test failed (scoreboard, SVA, RTL assertion).
+# D12 and D14 survived at first. The tests were made stronger (longer transfers in
+# dma_abort_test; the scoreboard checks which error came first), then both were killed.
+# S5 survived at first too: the only refused job of seed 1 was of another kind. Now the first
+# refused job of every run has a source outside the SRAM.
+# The mutants are listed in docs/verification/dma_verification.md.
+
+D1_burst_crosses_128: KILLED
+    dma_align_test FAIL: UVM_ERROR @ 25895000: uvm_test_top.env.sb [DMA_SB] burst 0 should be 31 words at 40001004: AXI WR id=1 addr=40001004 len=31 size=2 burst=1 resp0=0
+D2_no_fifo_room: KILLED
+    dma_rand_test FAIL: [1325000] %Error: pcie_dma.sv:421: Assertion failed in tb_dma.i_dma.a_df_room: pcie_dma: read data without a request or without room
+D3_done_before_last_b: KILLED
+    dma_rand_test FAIL: [535000] %Error: pcie_dma.sv:439: Assertion failed in tb_dma.i_dma.a_all_done: pcie_dma: DONE without every byte confirmed
+D4_bad_word_written: KILLED
+    dma_rd_err_test FAIL: UVM_ERROR @ 2185000: uvm_test_top.env.sb [DMA_SB] word 26 written, its read failed
+D5_data_after_error: KILLED
+    dma_abort_test FAIL: UVM_ERROR @ 705000: uvm_test_top.env.sb [DMA_SB] word 1 is 00000000, read ad7023a3
+    dma_wr_err_test FAIL: UVM_ERROR @ 15225000: uvm_test_top.env.sb [DMA_SB] word 11 is d0674aad, read 6ba12d0c
+D6_late_abort_ignored: KILLED
+    dma_abort_test FAIL: UVM_ERROR @ 816000: uvm_test_top.env.sb [DMA_SB] ABORT ignored with 4 words left
+D7_clear_beats_end: KILLED
+    dma_regs_test FAIL: UVM_ERROR @ 53146000: uvm_test_top [REG] read 010: 00000000, expected 00000001
+D8_window_one_word_long: KILLED
+    dma_cfg_err_test FAIL: [5265000] %Error: pcie_dma.sv:431: Assertion failed in tb_dma.i_dma.a_src: pcie_dma: read outside the source window
+D9_bytes_after_a_hole: KILLED
+    dma_wr_err_test FAIL: UVM_ERROR @ 2476000: uvm_test_top.env.sb [DMA_SB] BYTES_DONE 24, 16 expected
+    dma_rand_all_test FAIL: UVM_ERROR @ 153056000: uvm_test_top.env.sb [DMA_SB] BYTES_DONE 4, 0 expected
+D10_mux_not_fair: KILLED
+    dma_mix_heavy_test FAIL: [2075000] %Error: axi4_wr_mux.sv:150: Assertion failed in tb_dma.i_mux.a_fair: axi4_wr_mux: one manager served twice while the other waits
+D11_b_to_both: KILLED
+    dma_mix_test FAIL: [475000] %Error: pcie_dma.sv:425: Assertion failed in tb_dma.i_dma.a_b_expected: pcie_dma: B before the last W beat of its burst
+D12_bursts_go_on: KILLED
+    dma_abort_test FAIL: UVM_ERROR @ 17565000: uvm_test_top.env.sb [DMA_SB] new bursts are started after an error or ABORT
+D13_src_changes_when_busy: KILLED
+    dma_regs_test FAIL: UVM_ERROR @ 16656000: uvm_test_top [REG] write 018 <- 00000001: pslverr 0
+D14_err_overwritten: KILLED
+    dma_wr_err_test PASS
+    dma_rand_all_test FAIL: UVM_ERROR @ 5516000: uvm_test_top.env.sb [DMA_SB] code 3, but the failed read was first
+S4_dma_irq_missing: KILLED
+    soc_dma_test FAIL: UVM_ERROR @ 20000000000: uvm_test_top [TEST] timeout after 20000 us (last firmware step 17)
+S5_source_window_too_big: KILLED
+    soc_dma_test FAIL: UVM_ERROR @ 4509950000: uvm_test_top.env.rc.seqr@@fw_s [DMA] job 9: JOB_BAD_CFG src 40000100 dst 4000da3c len 1424: code 0, 1424 bytes done; expected 1, 0
+
+mutants: 16, killed: 16, survived: 0

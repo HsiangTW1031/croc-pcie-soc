@@ -9,12 +9,15 @@
 //     -> obi_cut (register slice on the request; the response is not cut)
 //     -> addr_decode + obi_demux (Croc's, as in user_domain.sv)
 //          [UserPcieRegs] obi_to_apb4 -> APB4 on pclk (clk_i / 6)
-//                         -> apb4_pclk_to_clk -> PCIe APB4 registers
-//          [UserPcieOb]   obi_to_axi4 -> PCIe S_AXI (outbound: CPU -> PCIe)
+//                         -> apb4_pclk_to_clk -> paddr[12]: PCIe or DMA registers
+//          [UserPcieOb]   obi_to_axi4 -> S_AXI (outbound: CPU -> PCIe); its
+//                         write channels through axi4_wr_mux
 //          [UserError]    obi_err_sbr
-//   PCIe M_AXI (inbound: PCIe -> SoC) -> axi4_to_obi -> user_mgr (to the
-//   Croc crossbar; IB_BASE points at SRAM, never back into this domain)
-//   PCIe irq -> interrupts_o[PcieIrqIdx]
+//   PCIe M_AXI (inbound: PCIe -> SoC) -> axi4_to_obi -> obi_mux -> user_mgr (to
+//   the Croc crossbar; IB_BASE points at SRAM, never back into this domain)
+//   pcie_dma: reads SRAM through the same obi_mux, writes bursts to S_AXI
+//   through axi4_wr_mux
+//   PCIe irq -> interrupts_o[PcieIrqIdx], DMA irq -> interrupts_o[DmaIrqIdx]
 //
 // The PCIe TL has no PHY and no data link layer here: its TLP stream and
 // flow-control ports are ports of this module (docs/architecture.md).
@@ -78,7 +81,7 @@ module croc_pcie_user_domain import croc_pkg::*; import pcie_soc_pkg::*; #(
   // ===========================================================================
   // Bridge settings (pcie_tl_axi_top parameters, docs/architecture.md)
   // ===========================================================================
-  localparam int PcieSAxiIdW = 1;      // S_AXI: the OBI -> AXI4 bridge uses one ID
+  localparam int PcieSAxiIdW = 1;      // S_AXI: ID 0 CPU, ID 1 DMA
   localparam int PcieMAxiIdW = 1;
   localparam int PcieAtuNum  = 2;
   localparam int unsigned PclkDiv = 6; // APB clock = clk_i / 6
@@ -181,13 +184,13 @@ module croc_pcie_user_domain import croc_pkg::*; import pcie_soc_pkg::*; #(
   pclk_gen #(.Div(PclkDiv)) i_pclk_gen (.clk_i, .rst_ni, .pclk_o(pclk));
 
   // p_*: the APB bus, on pclk
-  logic [11:0] p_paddr;
+  logic [12:0] p_paddr;
   logic [2:0]  p_pprot;
   logic        p_psel, p_penable, p_pwrite, p_pready, p_pslverr;
   logic [31:0] p_pwdata, p_prdata;
   logic [3:0]  p_pstrb;
-  // apb_*: the port of the PCIe register block, on clk_i
-  logic [11:0] apb_paddr;
+  // apb_*: the same bus on clk_i. paddr[12] = 0: PCIe registers, 1: DMA registers
+  logic [12:0] apb_paddr;
   logic [2:0]  apb_pprot;
   logic        apb_psel, apb_penable, apb_pwrite, apb_pready, apb_pslverr;
   logic [31:0] apb_pwdata, apb_prdata;
@@ -197,7 +200,7 @@ module croc_pcie_user_domain import croc_pkg::*; import pcie_soc_pkg::*; #(
     .ObiCfg       ( SbrObiCfg     ),
     .obi_req_t    ( sbr_obi_req_t ),
     .obi_rsp_t    ( sbr_obi_rsp_t ),
-    .ApbAddrWidth ( 12            )
+    .ApbAddrWidth ( 13            )
   ) i_obi_to_apb4 (
     .clk_i,
     .rst_ni,
@@ -217,7 +220,7 @@ module croc_pcie_user_domain import croc_pkg::*; import pcie_soc_pkg::*; #(
   );
 
   apb4_pclk_to_clk #(
-    .AddrWidth ( 12 ),
+    .AddrWidth ( 13 ),
     .DataWidth ( 32 )
   ) i_apb4_pclk_to_clk (
     .clk_i,
@@ -244,6 +247,14 @@ module croc_pcie_user_domain import croc_pkg::*; import pcie_soc_pkg::*; #(
     .m_pslverr_i ( apb_pslverr )
   );
 
+  logic        pcie_psel, pcie_pready, pcie_pslverr, dma_psel, dma_pready, dma_pslverr;
+  logic [31:0] pcie_prdata, dma_prdata;
+  assign pcie_psel   = apb_psel && !apb_paddr[12];
+  assign dma_psel    = apb_psel &&  apb_paddr[12];
+  assign apb_pready  = apb_paddr[12] ? dma_pready  : pcie_pready;
+  assign apb_prdata  = apb_paddr[12] ? dma_prdata  : pcie_prdata;
+  assign apb_pslverr = apb_paddr[12] ? dma_pslverr : pcie_pslverr;
+
   // ===========================================================================
   // Outbound port: OBI -> AXI4 (PCIe S_AXI)
   // ===========================================================================
@@ -256,6 +267,20 @@ module croc_pcie_user_domain import croc_pkg::*; import pcie_soc_pkg::*; #(
   logic        s_awlock, s_awvalid, s_awready, s_wlast, s_wvalid, s_wready, s_bvalid, s_bready;
   logic        s_arlock, s_arvalid, s_arready, s_rlast, s_rvalid, s_rready;
 
+  // Write channels of the two managers: [0] obi_to_axi4, [1] pcie_dma
+  logic [1:0][31:0] w_awaddr, w_wdata;
+  logic [1:0][7:0]  w_awlen;
+  logic [1:0][3:0]  w_awcache, w_wstrb;
+  logic [1:0][2:0]  w_awprot;
+  logic [1:0]       w_awvalid, w_awready, w_wlast, w_wvalid, w_wready, w_bvalid, w_bready;
+  logic [1:0]       w_bresp;
+  // constant in both managers, driven again by the mux
+  logic [PcieSAxiIdW-1:0] cpu_awid, dma_awid;
+  logic [2:0]             cpu_awsize;
+  logic [1:0]             cpu_awburst;
+  logic                   cpu_awlock;
+  logic [3:0]             cpu_awqos;
+
   obi_to_axi4 #(
     .ObiCfg     ( SbrObiCfg     ),
     .obi_req_t  ( sbr_obi_req_t ),
@@ -267,6 +292,84 @@ module croc_pcie_user_domain import croc_pkg::*; import pcie_soc_pkg::*; #(
     .rst_ni,
     .obi_req_i     ( pcie_ob_obi_req ),
     .obi_rsp_o     ( pcie_ob_obi_rsp ),
+    .m_axi_awid    ( cpu_awid     ), .m_axi_awaddr  ( w_awaddr[0]  ), .m_axi_awlen  ( w_awlen[0]  ),
+    .m_axi_awsize  ( cpu_awsize   ), .m_axi_awburst ( cpu_awburst  ), .m_axi_awlock ( cpu_awlock  ),
+    .m_axi_awcache ( w_awcache[0] ), .m_axi_awprot  ( w_awprot[0]  ), .m_axi_awqos  ( cpu_awqos   ),
+    .m_axi_awvalid ( w_awvalid[0] ), .m_axi_awready ( w_awready[0] ),
+    .m_axi_wdata   ( w_wdata[0]   ), .m_axi_wstrb   ( w_wstrb[0]   ), .m_axi_wlast  ( w_wlast[0]  ),
+    .m_axi_wvalid  ( w_wvalid[0]  ), .m_axi_wready  ( w_wready[0]  ),
+    .m_axi_bid     ( '0           ), .m_axi_bresp   ( w_bresp      ), .m_axi_bvalid ( w_bvalid[0] ),
+    .m_axi_bready  ( w_bready[0]  ),
+    .m_axi_arid    ( s_arid    ), .m_axi_araddr  ( s_araddr  ), .m_axi_arlen   ( s_arlen   ),
+    .m_axi_arsize  ( s_arsize  ), .m_axi_arburst ( s_arburst ), .m_axi_arlock  ( s_arlock  ),
+    .m_axi_arcache ( s_arcache ), .m_axi_arprot  ( s_arprot  ), .m_axi_arqos   ( s_arqos   ),
+    .m_axi_arvalid ( s_arvalid ), .m_axi_arready ( s_arready ),
+    .m_axi_rid     ( s_rid     ), .m_axi_rdata   ( s_rdata   ), .m_axi_rresp   ( s_rresp   ),
+    .m_axi_rlast   ( s_rlast   ), .m_axi_rvalid  ( s_rvalid  ), .m_axi_rready  ( s_rready  )
+  );
+
+  // ===========================================================================
+  // DMA: SRAM -> AXI4 bursts (PCIe S_AXI), one TLP per burst
+  // ===========================================================================
+  // [0] inbound path, [1] DMA
+  mgr_obi_req_t [1:0] mgr_mux_req;
+  mgr_obi_rsp_t [1:0] mgr_mux_rsp;
+  logic               dma_irq;
+
+  assign w_awcache[1] = 4'b0000;
+  assign w_awprot[1]  = 3'b010;
+
+  pcie_dma #(
+    .ObiCfg     ( MgrObiCfg     ),
+    .obi_req_t  ( mgr_obi_req_t ),
+    .obi_rsp_t  ( mgr_obi_rsp_t ),
+    .AxiIdWidth ( PcieSAxiIdW   ),
+    .AxiId      ( 1'b1          ),
+    .BurstBytes ( 128           ),   // MPS_SUPPORTED of the endpoint
+    .SrcBase    ( DmaSrcBase    ),
+    .SrcEnd     ( DmaSrcEnd     )
+  ) i_pcie_dma (
+    .clk_i,
+    .rst_ni,
+    .paddr_i       ( apb_paddr[11:0] ),
+    .psel_i        ( dma_psel       ),
+    .penable_i     ( apb_penable    ),
+    .pwrite_i      ( apb_pwrite     ),
+    .pwdata_i      ( apb_pwdata     ),
+    .pstrb_i       ( apb_pstrb      ),
+    .pready_o      ( dma_pready     ),
+    .prdata_o      ( dma_prdata     ),
+    .pslverr_o     ( dma_pslverr    ),
+    .obi_req_o     ( mgr_mux_req[1] ),
+    .obi_rsp_i     ( mgr_mux_rsp[1] ),
+    .m_axi_awid    ( dma_awid       ),
+    .m_axi_awaddr  ( w_awaddr[1]    ),
+    .m_axi_awlen   ( w_awlen[1]     ),
+    .m_axi_awvalid ( w_awvalid[1]   ),
+    .m_axi_awready ( w_awready[1]   ),
+    .m_axi_wdata   ( w_wdata[1]     ),
+    .m_axi_wstrb   ( w_wstrb[1]     ),
+    .m_axi_wlast   ( w_wlast[1]     ),
+    .m_axi_wvalid  ( w_wvalid[1]    ),
+    .m_axi_wready  ( w_wready[1]    ),
+    .m_axi_bid     ( 1'b1           ),
+    .m_axi_bresp   ( w_bresp        ),
+    .m_axi_bvalid  ( w_bvalid[1]    ),
+    .m_axi_bready  ( w_bready[1]    ),
+    .irq_o         ( dma_irq        )
+  );
+
+  axi4_wr_mux #(
+    .AxiIdWidth ( PcieSAxiIdW ),
+    .MaxTrans   ( 4           )
+  ) i_axi4_wr_mux (
+    .clk_i,
+    .rst_ni,
+    .s_awaddr_i    ( w_awaddr  ), .s_awlen_i     ( w_awlen   ), .s_awcache_i   ( w_awcache ),
+    .s_awprot_i    ( w_awprot  ), .s_awvalid_i   ( w_awvalid ), .s_awready_o   ( w_awready ),
+    .s_wdata_i     ( w_wdata   ), .s_wstrb_i     ( w_wstrb   ), .s_wlast_i     ( w_wlast   ),
+    .s_wvalid_i    ( w_wvalid  ), .s_wready_o    ( w_wready  ),
+    .s_bresp_o     ( w_bresp   ), .s_bvalid_o    ( w_bvalid  ), .s_bready_i    ( w_bready  ),
     .m_axi_awid    ( s_awid    ), .m_axi_awaddr  ( s_awaddr  ), .m_axi_awlen   ( s_awlen   ),
     .m_axi_awsize  ( s_awsize  ), .m_axi_awburst ( s_awburst ), .m_axi_awlock  ( s_awlock  ),
     .m_axi_awcache ( s_awcache ), .m_axi_awprot  ( s_awprot  ), .m_axi_awqos   ( s_awqos   ),
@@ -274,13 +377,7 @@ module croc_pcie_user_domain import croc_pkg::*; import pcie_soc_pkg::*; #(
     .m_axi_wdata   ( s_wdata   ), .m_axi_wstrb   ( s_wstrb   ), .m_axi_wlast   ( s_wlast   ),
     .m_axi_wvalid  ( s_wvalid  ), .m_axi_wready  ( s_wready  ),
     .m_axi_bid     ( s_bid     ), .m_axi_bresp   ( s_bresp   ), .m_axi_bvalid  ( s_bvalid  ),
-    .m_axi_bready  ( s_bready  ),
-    .m_axi_arid    ( s_arid    ), .m_axi_araddr  ( s_araddr  ), .m_axi_arlen   ( s_arlen   ),
-    .m_axi_arsize  ( s_arsize  ), .m_axi_arburst ( s_arburst ), .m_axi_arlock  ( s_arlock  ),
-    .m_axi_arcache ( s_arcache ), .m_axi_arprot  ( s_arprot  ), .m_axi_arqos   ( s_arqos   ),
-    .m_axi_arvalid ( s_arvalid ), .m_axi_arready ( s_arready ),
-    .m_axi_rid     ( s_rid     ), .m_axi_rdata   ( s_rdata   ), .m_axi_rresp   ( s_rresp   ),
-    .m_axi_rlast   ( s_rlast   ), .m_axi_rvalid  ( s_rvalid  ), .m_axi_rready  ( s_rready  )
+    .m_axi_bready  ( s_bready  )
   );
 
   // ===========================================================================
@@ -318,8 +415,31 @@ module croc_pcie_user_domain import croc_pkg::*; import pcie_soc_pkg::*; #(
     .s_axi_arvalid ( m_arvalid ), .s_axi_arready ( m_arready ),
     .s_axi_rid     ( m_rid     ), .s_axi_rdata   ( m_rdata   ), .s_axi_rresp   ( m_rresp   ),
     .s_axi_rlast   ( m_rlast   ), .s_axi_rvalid  ( m_rvalid  ), .s_axi_rready  ( m_rready  ),
-    .obi_req_o     ( user_mgr_obi_req_o ),
-    .obi_rsp_i     ( user_mgr_obi_rsp_i )
+    .obi_req_o     ( mgr_mux_req[0] ),
+    .obi_rsp_i     ( mgr_mux_rsp[0] )
+  );
+
+  // Croc has one manager port for this domain. Round robin, word by word; the
+  // words of each side stay in order.
+  obi_mux #(
+    .SbrPortObiCfg      ( MgrObiCfg        ),
+    .MgrPortObiCfg      ( MgrObiCfg        ),
+    .sbr_port_obi_req_t ( mgr_obi_req_t    ),
+    .sbr_port_a_chan_t  ( mgr_obi_a_chan_t ),
+    .sbr_port_obi_rsp_t ( mgr_obi_rsp_t    ),
+    .sbr_port_r_chan_t  ( mgr_obi_r_chan_t ),
+    .mgr_port_obi_req_t ( mgr_obi_req_t    ),
+    .mgr_port_obi_rsp_t ( mgr_obi_rsp_t    ),
+    .NumSbrPorts        ( 2                ),
+    .NumMaxTrans        ( 4                )
+  ) i_mgr_mux (
+    .clk_i,
+    .rst_ni,
+    .testmode_i,
+    .sbr_ports_req_i ( mgr_mux_req        ),
+    .sbr_ports_rsp_o ( mgr_mux_rsp        ),
+    .mgr_port_req_o  ( user_mgr_obi_req_o ),
+    .mgr_port_rsp_i  ( user_mgr_obi_rsp_i )
   );
 
   // ===========================================================================
@@ -345,7 +465,7 @@ module croc_pcie_user_domain import croc_pkg::*; import pcie_soc_pkg::*; #(
     // trip through axi4_to_obi has cycles (7). More than one write in flight
     // keeps the order of posted writes only if the slaves behind M_AXI keep
     // it: here all of them are behind one OBI port, axi4_to_obi writes in AW
-    // order, and all SRAM banks answer in the next cycle (else the crossbar's
+    // order, obi_mux keeps the order of each side, and all SRAM banks answer in the next cycle (else the crossbar's
     // demux holds the beat to another subordinate back).
     .IB_RD_MAX       ( 8            ),
     .IB_WR_MAX       ( 8            )
@@ -390,7 +510,7 @@ module croc_pcie_user_domain import croc_pkg::*; import pcie_soc_pkg::*; #(
     .err_poisoned      ( pcie_err_o[3]          ),
     .err_cpl_timeout   ( pcie_err_o[4]          ),
     .irq               ( pcie_irq               ),
-    // S_AXI (from obi_to_axi4)
+    // S_AXI (writes from axi4_wr_mux, reads from obi_to_axi4)
     .s_axi_awid    ( s_awid    ), .s_axi_awaddr  ( s_awaddr  ), .s_axi_awlen   ( s_awlen   ),
     .s_axi_awsize  ( s_awsize  ), .s_axi_awburst ( s_awburst ), .s_axi_awlock  ( s_awlock  ),
     .s_axi_awcache ( s_awcache ), .s_axi_awprot  ( s_awprot  ), .s_axi_awqos   ( s_awqos   ),
@@ -421,26 +541,28 @@ module croc_pcie_user_domain import croc_pkg::*; import pcie_soc_pkg::*; #(
     .m_axi_rid     ( m_rid     ), .m_axi_rdata   ( m_rdata   ), .m_axi_rresp   ( m_rresp   ),
     .m_axi_rlast   ( m_rlast   ), .m_axi_rvalid  ( m_rvalid  ), .m_axi_rready  ( m_rready  ),
     // APB4 (from apb4_pclk_to_clk, on clk_i)
-    .paddr   ( apb_paddr   ),
+    .paddr   ( apb_paddr[11:0] ),
     .pprot   ( apb_pprot   ),
-    .psel    ( apb_psel    ),
+    .psel    ( pcie_psel   ),
     .penable ( apb_penable ),
     .pwrite  ( apb_pwrite  ),
     .pwdata  ( apb_pwdata  ),
     .pstrb   ( apb_pstrb   ),
-    .prdata  ( apb_prdata  ),
-    .pready  ( apb_pready  ),
-    .pslverr ( apb_pslverr )
+    .prdata  ( pcie_prdata  ),
+    .pready  ( pcie_pready  ),
+    .pslverr ( pcie_pslverr )
   );
 
   always_comb begin
     interrupts_o             = '0;
     interrupts_o[PcieIrqIdx] = pcie_irq;
+    interrupts_o[DmaIrqIdx]  = dma_irq;
   end
 
   // Not used here: the reference clock and the GPIO inputs (kept so that the
   // ports match Croc's user_domain).
   logic unused;
-  assign unused = ^{ref_clk_i, gpio_in_sync_i};
+  assign unused = ^{ref_clk_i, gpio_in_sync_i, cpu_awid, cpu_awsize, cpu_awburst, cpu_awlock,
+                    cpu_awqos, dma_awid};
 
 endmodule

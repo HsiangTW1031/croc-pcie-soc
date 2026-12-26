@@ -1,4 +1,4 @@
-# SoC regression: croc_pcie_soc, firmware fw/tests/pcie_soc_test.c on CVE2 + PCIe RC model (UVM, Verilator 5.052 2026-09-05 rev v5.052)
+# SoC regression: croc_pcie_soc, firmware fw/tests/pcie_{soc,dma}_test.c on CVE2 + PCIe RC model (UVM, Verilator 5.052 2026-09-05 rev v5.052)
 # command: scripts/run_regression.sh (make -C blocks/soc_top/dv regress SEEDS="1 2 3 4 5 6 7 8 9 10")
 # PASS = "TEST PASSED", firmware return value 0 (CORESTATUS), no assertion / Verilator error
 
@@ -9,6 +9,10 @@ soc_ib_single_dw_test        seed=1   PASS
 soc_perf_test                seed=1   PASS
 soc_order_test               seed=1   PASS
 soc_rand_test                seed=1   PASS
+soc_dma_test                 seed=1   PASS
+soc_dma_backpressure_test    seed=1   PASS
+soc_dma_rand_test            seed=1   PASS
+soc_dma_perf_test            seed=1   PASS
 soc_smoke_test               seed=2   PASS
 soc_backpressure_test        seed=2   PASS
 soc_fast_link_test           seed=2   PASS
@@ -16,6 +20,10 @@ soc_ib_single_dw_test        seed=2   PASS
 soc_perf_test                seed=2   PASS
 soc_order_test               seed=2   PASS
 soc_rand_test                seed=2   PASS
+soc_dma_test                 seed=2   PASS
+soc_dma_backpressure_test    seed=2   PASS
+soc_dma_rand_test            seed=2   PASS
+soc_dma_perf_test            seed=2   PASS
 soc_smoke_test               seed=3   PASS
 soc_backpressure_test        seed=3   PASS
 soc_fast_link_test           seed=3   PASS
@@ -23,6 +31,10 @@ soc_ib_single_dw_test        seed=3   PASS
 soc_perf_test                seed=3   PASS
 soc_order_test               seed=3   PASS
 soc_rand_test                seed=3   PASS
+soc_dma_test                 seed=3   PASS
+soc_dma_backpressure_test    seed=3   PASS
+soc_dma_rand_test            seed=3   PASS
+soc_dma_perf_test            seed=3   PASS
 soc_smoke_test               seed=4   PASS
 soc_backpressure_test        seed=4   PASS
 soc_fast_link_test           seed=4   PASS
@@ -30,6 +42,10 @@ soc_ib_single_dw_test        seed=4   PASS
 soc_perf_test                seed=4   PASS
 soc_order_test               seed=4   PASS
 soc_rand_test                seed=4   PASS
+soc_dma_test                 seed=4   PASS
+soc_dma_backpressure_test    seed=4   PASS
+soc_dma_rand_test            seed=4   PASS
+soc_dma_perf_test            seed=4   PASS
 soc_smoke_test               seed=5   PASS
 soc_backpressure_test        seed=5   PASS
 soc_fast_link_test           seed=5   PASS
@@ -37,6 +53,10 @@ soc_ib_single_dw_test        seed=5   PASS
 soc_perf_test                seed=5   PASS
 soc_order_test               seed=5   PASS
 soc_rand_test                seed=5   PASS
+soc_dma_test                 seed=5   PASS
+soc_dma_backpressure_test    seed=5   PASS
+soc_dma_rand_test            seed=5   PASS
+soc_dma_perf_test            seed=5   PASS
 soc_smoke_test               seed=6   PASS
 soc_backpressure_test        seed=6   PASS
 soc_fast_link_test           seed=6   PASS
@@ -44,6 +64,10 @@ soc_ib_single_dw_test        seed=6   PASS
 soc_perf_test                seed=6   PASS
 soc_order_test               seed=6   PASS
 soc_rand_test                seed=6   PASS
+soc_dma_test                 seed=6   PASS
+soc_dma_backpressure_test    seed=6   PASS
+soc_dma_rand_test            seed=6   PASS
+soc_dma_perf_test            seed=6   PASS
 soc_smoke_test               seed=7   PASS
 soc_backpressure_test        seed=7   PASS
 soc_fast_link_test           seed=7   PASS
@@ -51,6 +75,10 @@ soc_ib_single_dw_test        seed=7   PASS
 soc_perf_test                seed=7   PASS
 soc_order_test               seed=7   PASS
 soc_rand_test                seed=7   PASS
+soc_dma_test                 seed=7   PASS
+soc_dma_backpressure_test    seed=7   PASS
+soc_dma_rand_test            seed=7   PASS
+soc_dma_perf_test            seed=7   PASS
 soc_smoke_test               seed=8   PASS
 soc_backpressure_test        seed=8   PASS
 soc_fast_link_test           seed=8   PASS
@@ -58,6 +86,10 @@ soc_ib_single_dw_test        seed=8   PASS
 soc_perf_test                seed=8   PASS
 soc_order_test               seed=8   PASS
 soc_rand_test                seed=8   PASS
+soc_dma_test                 seed=8   PASS
+soc_dma_backpressure_test    seed=8   PASS
+soc_dma_rand_test            seed=8   PASS
+soc_dma_perf_test            seed=8   PASS
 soc_smoke_test               seed=9   PASS
 soc_backpressure_test        seed=9   PASS
 soc_fast_link_test           seed=9   PASS
@@ -65,6 +97,10 @@ soc_ib_single_dw_test        seed=9   PASS
 soc_perf_test                seed=9   PASS
 soc_order_test               seed=9   PASS
 soc_rand_test                seed=9   PASS
+soc_dma_test                 seed=9   PASS
+soc_dma_backpressure_test    seed=9   PASS
+soc_dma_rand_test            seed=9   PASS
+soc_dma_perf_test            seed=9   PASS
 soc_smoke_test               seed=10  PASS
 soc_backpressure_test        seed=10  PASS
 soc_fast_link_test           seed=10  PASS
@@ -72,13 +108,83 @@ soc_ib_single_dw_test        seed=10  PASS
 soc_perf_test                seed=10  PASS
 soc_order_test               seed=10  PASS
 soc_rand_test                seed=10  PASS
--> 70 PASS, 0 FAIL
+soc_dma_test                 seed=10  PASS
+soc_dma_backpressure_test    seed=10  PASS
+soc_dma_rand_test            seed=10  PASS
+soc_dma_perf_test            seed=10  PASS
+-> 110 PASS, 0 FAIL
 
-## inbound bandwidth, soc_perf_test: lowest and highest of all seeds, MB/s at 62.5 MHz
-write, SRAM bank idle         222 .. 222  (10 seeds)
-read, SRAM bank idle          103 .. 103  (10 seeds)
-write, CPU polls the bank     205 .. 205  (10 seeds)
-read, CPU polls the bank       98 .. 99  (10 seeds)
+## bandwidth: lowest and highest of all seeds, MB/s at 62.5 MHz
+write, SRAM bank idle             222 .. 222  (10 seeds)
+read, SRAM bank idle              103 .. 103  (10 seeds)
+write, CPU polls the bank         205 .. 205  (10 seeds)
+read, CPU polls the bank           98 .. 99  (10 seeds)
+SRAM to host, CPU copies           15 .. 15  (10 seeds)
+SRAM to host, DMA                 222 .. 222  (10 seeds)
+SRAM to host, DMA, host writes    125 .. 125  (10 seeds)
+  ... and the host's writes       132 .. 132  (10 seeds)
+
+## DMA jobs, soc_dma_test, soc_dma_backpressure_test and soc_dma_rand_test, every seed
+soc_dma_test seed 1: 40 jobs: 28 transfers complete, 1 refused, 8 write errors, 0 of the ABORTs cut a transfer; 7 with host traffic, 1210 cycles with host and DMA at the SRAM port, 891 with CPU and DMA at the write mux; bus master off cut 2
+soc_dma_test seed 1: link down after 1 TLPs
+soc_dma_test seed 2: 40 jobs: 23 transfers complete, 7 refused, 8 write errors, 1 of the ABORTs cut a transfer; 5 with host traffic, 572 cycles with host and DMA at the SRAM port, 358 with CPU and DMA at the write mux; bus master off cut 3
+soc_dma_test seed 2: link down after 1 TLPs
+soc_dma_test seed 3: 40 jobs: 26 transfers complete, 4 refused, 7 write errors, 2 of the ABORTs cut a transfer; 3 with host traffic, 412 cycles with host and DMA at the SRAM port, 957 with CPU and DMA at the write mux; bus master off cut 1
+soc_dma_test seed 3: link down after 2 TLPs
+soc_dma_test seed 4: 40 jobs: 24 transfers complete, 3 refused, 10 write errors, 1 of the ABORTs cut a transfer; 5 with host traffic, 988 cycles with host and DMA at the SRAM port, 667 with CPU and DMA at the write mux; bus master off cut 1
+soc_dma_test seed 4: link down after 4 TLPs
+soc_dma_test seed 5: 40 jobs: 21 transfers complete, 5 refused, 12 write errors, 1 of the ABORTs cut a transfer; 6 with host traffic, 1273 cycles with host and DMA at the SRAM port, 701 with CPU and DMA at the write mux; bus master off cut 2
+soc_dma_test seed 5: link down after 3 TLPs
+soc_dma_test seed 6: 40 jobs: 26 transfers complete, 5 refused, 7 write errors, 1 of the ABORTs cut a transfer; 8 with host traffic, 1580 cycles with host and DMA at the SRAM port, 564 with CPU and DMA at the write mux; bus master off cut 2
+soc_dma_test seed 6: link down after 4 TLPs
+soc_dma_test seed 7: 40 jobs: 27 transfers complete, 2 refused, 9 write errors, 1 of the ABORTs cut a transfer; 6 with host traffic, 1283 cycles with host and DMA at the SRAM port, 544 with CPU and DMA at the write mux; bus master off cut 4
+soc_dma_test seed 7: link down after 5 TLPs
+soc_dma_test seed 8: 40 jobs: 25 transfers complete, 1 refused, 11 write errors, 1 of the ABORTs cut a transfer; 9 with host traffic, 796 cycles with host and DMA at the SRAM port, 483 with CPU and DMA at the write mux; bus master off cut 2
+soc_dma_test seed 8: link down after 5 TLPs
+soc_dma_test seed 9: 40 jobs: 23 transfers complete, 3 refused, 10 write errors, 1 of the ABORTs cut a transfer; 7 with host traffic, 728 cycles with host and DMA at the SRAM port, 494 with CPU and DMA at the write mux; bus master off cut 4
+soc_dma_test seed 9: link down after 4 TLPs
+soc_dma_test seed 10: 40 jobs: 23 transfers complete, 3 refused, 10 write errors, 1 of the ABORTs cut a transfer; 4 with host traffic, 1190 cycles with host and DMA at the SRAM port, 570 with CPU and DMA at the write mux; bus master off cut 3
+soc_dma_test seed 10: link down after 2 TLPs
+soc_dma_backpressure_test seed 1: 40 jobs: 26 transfers complete, 1 refused, 8 write errors, 2 of the ABORTs cut a transfer; 7 with host traffic, 617 cycles with host and DMA at the SRAM port, 115 with CPU and DMA at the write mux; bus master off cut 2
+soc_dma_backpressure_test seed 1: link down after 1 TLPs
+soc_dma_backpressure_test seed 2: 40 jobs: 20 transfers complete, 7 refused, 8 write errors, 4 of the ABORTs cut a transfer; 5 with host traffic, 268 cycles with host and DMA at the SRAM port, 51 with CPU and DMA at the write mux; bus master off cut 3
+soc_dma_backpressure_test seed 2: link down after 1 TLPs
+soc_dma_backpressure_test seed 3: 40 jobs: 24 transfers complete, 4 refused, 7 write errors, 4 of the ABORTs cut a transfer; 3 with host traffic, 245 cycles with host and DMA at the SRAM port, 118 with CPU and DMA at the write mux; bus master off cut 1
+soc_dma_backpressure_test seed 3: link down after 2 TLPs
+soc_dma_backpressure_test seed 4: 40 jobs: 22 transfers complete, 3 refused, 10 write errors, 3 of the ABORTs cut a transfer; 5 with host traffic, 337 cycles with host and DMA at the SRAM port, 81 with CPU and DMA at the write mux; bus master off cut 1
+soc_dma_backpressure_test seed 4: link down after 3 TLPs
+soc_dma_backpressure_test seed 5: 40 jobs: 19 transfers complete, 5 refused, 12 write errors, 3 of the ABORTs cut a transfer; 6 with host traffic, 787 cycles with host and DMA at the SRAM port, 90 with CPU and DMA at the write mux; bus master off cut 2
+soc_dma_backpressure_test seed 5: link down after 2 TLPs
+soc_dma_backpressure_test seed 6: 40 jobs: 25 transfers complete, 5 refused, 7 write errors, 2 of the ABORTs cut a transfer; 8 with host traffic, 768 cycles with host and DMA at the SRAM port, 84 with CPU and DMA at the write mux; bus master off cut 2
+soc_dma_backpressure_test seed 6: link down after 3 TLPs
+soc_dma_backpressure_test seed 7: 40 jobs: 26 transfers complete, 2 refused, 9 write errors, 2 of the ABORTs cut a transfer; 6 with host traffic, 446 cycles with host and DMA at the SRAM port, 72 with CPU and DMA at the write mux; bus master off cut 4
+soc_dma_backpressure_test seed 7: link down after 5 TLPs
+soc_dma_backpressure_test seed 8: 40 jobs: 25 transfers complete, 1 refused, 11 write errors, 1 of the ABORTs cut a transfer; 9 with host traffic, 341 cycles with host and DMA at the SRAM port, 59 with CPU and DMA at the write mux; bus master off cut 2
+soc_dma_backpressure_test seed 8: link down after 4 TLPs
+soc_dma_backpressure_test seed 9: 40 jobs: 20 transfers complete, 3 refused, 10 write errors, 4 of the ABORTs cut a transfer; 7 with host traffic, 379 cycles with host and DMA at the SRAM port, 53 with CPU and DMA at the write mux; bus master off cut 4
+soc_dma_backpressure_test seed 9: link down after 4 TLPs
+soc_dma_backpressure_test seed 10: 40 jobs: 22 transfers complete, 3 refused, 10 write errors, 2 of the ABORTs cut a transfer; 4 with host traffic, 659 cycles with host and DMA at the SRAM port, 70 with CPU and DMA at the write mux; bus master off cut 3
+soc_dma_backpressure_test seed 10: link down after 2 TLPs
+soc_dma_rand_test seed 1: 40 jobs: 24 transfers complete, 2 refused, 7 write errors, 4 of the ABORTs cut a transfer; 9 with host traffic, 280 cycles with host and DMA at the SRAM port, 152 with CPU and DMA at the write mux; bus master off cut 1
+soc_dma_rand_test seed 1: link down after 2 TLPs
+soc_dma_rand_test seed 2: 40 jobs: 26 transfers complete, 2 refused, 11 write errors, 0 of the ABORTs cut a transfer; 7 with host traffic, 1136 cycles with host and DMA at the SRAM port, 83 with CPU and DMA at the write mux; bus master off cut 4
+soc_dma_rand_test seed 2: link down after 3 TLPs
+soc_dma_rand_test seed 3: 40 jobs: 15 transfers complete, 3 refused, 15 write errors, 2 of the ABORTs cut a transfer; 2 with host traffic, 61 cycles with host and DMA at the SRAM port, 327 with CPU and DMA at the write mux; bus master off cut 5
+soc_dma_rand_test seed 3: link down after 4 TLPs
+soc_dma_rand_test seed 4: 40 jobs: 29 transfers complete, 1 refused, 7 write errors, 2 of the ABORTs cut a transfer; 5 with host traffic, 754 cycles with host and DMA at the SRAM port, 663 with CPU and DMA at the write mux; bus master off cut 2
+soc_dma_rand_test seed 4: link down after 5 TLPs
+soc_dma_rand_test seed 5: 40 jobs: 22 transfers complete, 3 refused, 11 write errors, 2 of the ABORTs cut a transfer; 5 with host traffic, 834 cycles with host and DMA at the SRAM port, 525 with CPU and DMA at the write mux; bus master off cut 3
+soc_dma_rand_test seed 5: link down after 5 TLPs
+soc_dma_rand_test seed 6: 40 jobs: 20 transfers complete, 2 refused, 10 write errors, 5 of the ABORTs cut a transfer; 4 with host traffic, 451 cycles with host and DMA at the SRAM port, 142 with CPU and DMA at the write mux; bus master off cut 2
+soc_dma_rand_test seed 6: link down after 4 TLPs
+soc_dma_rand_test seed 7: 40 jobs: 23 transfers complete, 1 refused, 13 write errors, 2 of the ABORTs cut a transfer; 8 with host traffic, 823 cycles with host and DMA at the SRAM port, 256 with CPU and DMA at the write mux; bus master off cut 3
+soc_dma_rand_test seed 7: link down after 6 TLPs
+soc_dma_rand_test seed 8: 40 jobs: 25 transfers complete, 2 refused, 10 write errors, 1 of the ABORTs cut a transfer; 4 with host traffic, 838 cycles with host and DMA at the SRAM port, 607 with CPU and DMA at the write mux; bus master off cut 3
+soc_dma_rand_test seed 8: link down after 6 TLPs
+soc_dma_rand_test seed 9: 40 jobs: 21 transfers complete, 2 refused, 10 write errors, 5 of the ABORTs cut a transfer; 4 with host traffic, 356 cycles with host and DMA at the SRAM port, 94 with CPU and DMA at the write mux; bus master off cut 2
+soc_dma_rand_test seed 9: link down after 2 TLPs
+soc_dma_rand_test seed 10: 40 jobs: 27 transfers complete, 5 refused, 6 write errors, 1 of the ABORTs cut a transfer; 8 with host traffic, 504 cycles with host and DMA at the SRAM port, 414 with CPU and DMA at the write mux; bus master off cut 2
+soc_dma_rand_test seed 10: link down after 6 TLPs
 
 ## one run in detail: soc_smoke_test seed 1
 uvm_test_top [TEST] RC: tx_ready 80%, completions 2..40 cycles, split 50% at 64 B, credits PH 32 PD 256 NPH 16 NPD 16 (inf 110000), return 2..20 cycles, BAR0 TLPs <= 32 DW
@@ -89,9 +195,9 @@ uvm_test_top.env.rc.seqr@@fw_s [RC_FW] firmware step 2
 uvm_test_top.env.rc.seqr@@fw_s [RC_FW] firmware step 3
 uvm_test_top.env.rc.seqr@@fw_s [RC_FW] firmware step 4
 uvm_test_top.env.rc.seqr@@fw_s [RC_FW] firmware step 5
-@          7802800000 | [UART] inbound block ok
-@          9254800000 | [UART] pcie_soc_test 
-@          9261150000 | [CORE] end of code, return value 0x0
+@          7820400000 | [UART] inbound block ok
+@          9272400000 | [UART] pcie_soc_test 
+@          9278900000 | [CORE] end of code, return value 0x0
 uvm_test_top [TEST] firmware returned 0
 uvm_test_top [TEST] BAR0: 21 MWr TLPs (263 DW), 14 MRd TLPs
 uvm_test_top.env.rc.mon [LINK_MON] TLPs RC->DUT: 164   DUT->RC: 493   FC violations: 0
@@ -100,4 +206,4 @@ uvm_test_top [TEST] *** TEST PASSED ***
 [RC_FW]     5
 [SOC_SB]     1
 [TEST]     4
-- Verilator: $finish at 9ms; walltime 11.301 s; speed 819.617 us/s
+- Verilator: $finish at 9ms; walltime 10.695 s; speed 867.658 us/s

@@ -1,0 +1,160 @@
+# Block regression: DMA engine and AXI4 write mux (UVM, Verilator 5.052 2026-09-05 rev v5.052)
+# command: scripts/run_regression.sh (make -C blocks/pcie_dma/dv regress_all)
+# PASS = "TEST PASSED" and no assertion / Verilator error in the log
+
+## build soc: 128-byte bursts, 4 on their way, 8 words read ahead, as in the SoC
+dma_smoke_test               seed=1   PASS
+dma_regs_test                seed=1   PASS
+dma_align_test               seed=1   PASS
+dma_rand_test                seed=1   PASS
+dma_cfg_err_test             seed=1   PASS
+dma_rd_err_test              seed=1   PASS
+dma_wr_err_test              seed=1   PASS
+dma_abort_test               seed=1   PASS
+dma_perf_test                seed=1   PASS
+dma_mix_test                 seed=1   PASS
+dma_mix_heavy_test           seed=1   PASS
+dma_rand_all_test            seed=1   PASS
+dma_smoke_test               seed=2   PASS
+dma_regs_test                seed=2   PASS
+dma_align_test               seed=2   PASS
+dma_rand_test                seed=2   PASS
+dma_cfg_err_test             seed=2   PASS
+dma_rd_err_test              seed=2   PASS
+dma_wr_err_test              seed=2   PASS
+dma_abort_test               seed=2   PASS
+dma_perf_test                seed=2   PASS
+dma_mix_test                 seed=2   PASS
+dma_mix_heavy_test           seed=2   PASS
+dma_rand_all_test            seed=2   PASS
+dma_smoke_test               seed=3   PASS
+dma_regs_test                seed=3   PASS
+dma_align_test               seed=3   PASS
+dma_rand_test                seed=3   PASS
+dma_cfg_err_test             seed=3   PASS
+dma_rd_err_test              seed=3   PASS
+dma_wr_err_test              seed=3   PASS
+dma_abort_test               seed=3   PASS
+dma_perf_test                seed=3   PASS
+dma_mix_test                 seed=3   PASS
+dma_mix_heavy_test           seed=3   PASS
+dma_rand_all_test            seed=3   PASS
+dma_smoke_test               seed=4   PASS
+dma_regs_test                seed=4   PASS
+dma_align_test               seed=4   PASS
+dma_rand_test                seed=4   PASS
+dma_cfg_err_test             seed=4   PASS
+dma_rd_err_test              seed=4   PASS
+dma_wr_err_test              seed=4   PASS
+dma_abort_test               seed=4   PASS
+dma_perf_test                seed=4   PASS
+dma_mix_test                 seed=4   PASS
+dma_mix_heavy_test           seed=4   PASS
+dma_rand_all_test            seed=4   PASS
+dma_smoke_test               seed=5   PASS
+dma_regs_test                seed=5   PASS
+dma_align_test               seed=5   PASS
+dma_rand_test                seed=5   PASS
+dma_cfg_err_test             seed=5   PASS
+dma_rd_err_test              seed=5   PASS
+dma_wr_err_test              seed=5   PASS
+dma_abort_test               seed=5   PASS
+dma_perf_test                seed=5   PASS
+dma_mix_test                 seed=5   PASS
+dma_mix_heavy_test           seed=5   PASS
+dma_rand_all_test            seed=5   PASS
+-> 60 PASS, 0 FAIL
+
+## build min: 16-byte bursts, 1 on its way, 1 word read ahead
+dma_smoke_test               seed=1   PASS
+dma_regs_test                seed=1   PASS
+dma_align_test               seed=1   PASS
+dma_rand_test                seed=1   PASS
+dma_cfg_err_test             seed=1   PASS
+dma_rd_err_test              seed=1   PASS
+dma_wr_err_test              seed=1   PASS
+dma_abort_test               seed=1   PASS
+dma_perf_test                seed=1   PASS
+dma_mix_test                 seed=1   PASS
+dma_mix_heavy_test           seed=1   PASS
+dma_rand_all_test            seed=1   PASS
+dma_smoke_test               seed=2   PASS
+dma_regs_test                seed=2   PASS
+dma_align_test               seed=2   PASS
+dma_rand_test                seed=2   PASS
+dma_cfg_err_test             seed=2   PASS
+dma_rd_err_test              seed=2   PASS
+dma_wr_err_test              seed=2   PASS
+dma_abort_test               seed=2   PASS
+dma_perf_test                seed=2   PASS
+dma_mix_test                 seed=2   PASS
+dma_mix_heavy_test           seed=2   PASS
+dma_rand_all_test            seed=2   PASS
+dma_smoke_test               seed=3   PASS
+dma_regs_test                seed=3   PASS
+dma_align_test               seed=3   PASS
+dma_rand_test                seed=3   PASS
+dma_cfg_err_test             seed=3   PASS
+dma_rd_err_test              seed=3   PASS
+dma_wr_err_test              seed=3   PASS
+dma_abort_test               seed=3   PASS
+dma_perf_test                seed=3   PASS
+dma_mix_test                 seed=3   PASS
+dma_mix_heavy_test           seed=3   PASS
+dma_rand_all_test            seed=3   PASS
+dma_smoke_test               seed=4   PASS
+dma_regs_test                seed=4   PASS
+dma_align_test               seed=4   PASS
+dma_rand_test                seed=4   PASS
+dma_cfg_err_test             seed=4   PASS
+dma_rd_err_test              seed=4   PASS
+dma_wr_err_test              seed=4   PASS
+dma_abort_test               seed=4   PASS
+dma_perf_test                seed=4   PASS
+dma_mix_test                 seed=4   PASS
+dma_mix_heavy_test           seed=4   PASS
+dma_rand_all_test            seed=4   PASS
+dma_smoke_test               seed=5   PASS
+dma_regs_test                seed=5   PASS
+dma_align_test               seed=5   PASS
+dma_rand_test                seed=5   PASS
+dma_cfg_err_test             seed=5   PASS
+dma_rd_err_test              seed=5   PASS
+dma_wr_err_test              seed=5   PASS
+dma_abort_test               seed=5   PASS
+dma_perf_test                seed=5   PASS
+dma_mix_test                 seed=5   PASS
+dma_mix_heavy_test           seed=5   PASS
+dma_rand_all_test            seed=5   PASS
+-> 60 PASS, 0 FAIL
+
+## seed 1, build soc: scoreboard, coverage, rate
+dma_smoke_test [DMA_SB] 3 transfers: 3 DONE, 0 errors (cfg 0, read 0, write 0, abort 0) | 2113 words compared, 0 empty beats | 0 CPU writes through the mux
+dma_smoke_test [DMA_COV] cg_xfer 28.95%, cg_err 9.09%
+dma_regs_test [DMA_SB] 64 transfers: 63 DONE, 1 errors (cfg 1, read 0, write 0, abort 0) | 561 words compared, 0 empty beats | 0 CPU writes through the mux
+dma_regs_test [DMA_COV] cg_xfer 34.21%, cg_err 18.18%
+dma_align_test [DMA_SB] 784 transfers: 784 DONE, 0 errors (cfg 0, read 0, write 0, abort 0) | 27713 words compared, 0 empty beats | 0 CPU writes through the mux
+dma_align_test [DMA_COV] cg_xfer 76.32%, cg_err 9.09%
+dma_rand_test [DMA_SB] 150 transfers: 150 DONE, 0 errors (cfg 0, read 0, write 0, abort 0) | 13275 words compared, 0 empty beats | 0 CPU writes through the mux
+dma_rand_test [DMA_COV] cg_xfer 76.32%, cg_err 9.09%
+dma_cfg_err_test [DMA_SB] 127 transfers: 42 DONE, 85 errors (cfg 85, read 0, write 0, abort 0) | 3503 words compared, 0 empty beats | 0 CPU writes through the mux
+dma_cfg_err_test [DMA_COV] cg_xfer 55.26%, cg_err 18.18%
+dma_rd_err_test [DMA_SB] 177 transfers: 57 DONE, 120 errors (cfg 0, read 120, write 0, abort 0) | 4946 words compared, 3477 empty beats | 0 CPU writes through the mux
+dma_rd_err_test [DMA_COV] cg_xfer 60.53%, cg_err 45.45%
+dma_wr_err_test [DMA_SB] 177 transfers: 57 DONE, 120 errors (cfg 0, read 0, write 120, abort 0) | 7700 words compared, 2310 empty beats | 0 CPU writes through the mux
+dma_wr_err_test [DMA_COV] cg_xfer 60.53%, cg_err 45.45%
+dma_abort_test [DMA] 170 transfers cut by ABORT, 80 over before it
+dma_abort_test [DMA_SB] 359 transfers: 189 DONE, 170 errors (cfg 0, read 0, write 0, abort 170) | 25963 words compared, 4296 empty beats | 0 CPU writes through the mux
+dma_abort_test [DMA_COV] cg_xfer 84.21%, cg_err 45.45%
+dma_perf_test [PERF] 32 words in 40 cycles, START to interrupt
+dma_perf_test [PERF] 256 words in 264 cycles, START to interrupt
+dma_perf_test [PERF] 2048 words in 2056 cycles, START to interrupt
+dma_perf_test [DMA_SB] 3 transfers: 3 DONE, 0 errors (cfg 0, read 0, write 0, abort 0) | 2336 words compared, 0 empty beats | 0 CPU writes through the mux
+dma_perf_test [DMA_COV] cg_xfer 23.68%, cg_err 9.09%
+dma_mix_test [DMA_SB] 150 transfers: 150 DONE, 0 errors (cfg 0, read 0, write 0, abort 0) | 14944 words compared, 0 empty beats | 1238 CPU writes through the mux
+dma_mix_test [DMA_COV] cg_xfer 65.79%, cg_err 9.09%
+dma_mix_heavy_test [DMA_SB] 30 transfers: 30 DONE, 0 errors (cfg 0, read 0, write 0, abort 0) | 4223 words compared, 0 empty beats | 533 CPU writes through the mux
+dma_mix_heavy_test [DMA_COV] cg_xfer 57.89%, cg_err 9.09%
+dma_rand_all_test [DMA] two errors: read first 10, write before ABORT 16, ABORT before write 22
+dma_rand_all_test [DMA_SB] 400 transfers: 216 DONE, 184 errors (cfg 31, read 56, write 40, abort 57) | 26557 words compared, 9008 empty beats | 3381 CPU writes through the mux
+dma_rand_all_test [DMA_COV] cg_xfer 86.84%, cg_err 100.00%

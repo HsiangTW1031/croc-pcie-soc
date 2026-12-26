@@ -20,7 +20,8 @@ Accellera uvm-core 2020.3.1.
 
 ## Testbench
 
-* `tb/tb_croc_pcie_soc.sv`: Croc's `croc_vip` loads `fw/bin/pcie_soc_test.hex`
+* `tb/tb_croc_pcie_soc.sv`: Croc's `croc_vip` loads the firmware
+  (`pcie_dma_test.hex` for the tests named `soc_dma_*`, else `pcie_soc_test.hex`)
   over JTAG and starts the core. CORESTATUS (`soc_ctrl`) is watched: the
   firmware's return value ends the test.
 * RC model: the link agent of the PCIe TL project (`dv/vip/pcie_rc`, copied
@@ -40,8 +41,9 @@ Accellera uvm-core 2020.3.1.
   inside an ATU window, 4-DW header exactly for addresses at or above 4 GB,
   requester ID = captured bus/device/function, length within MPS / MRRS;
   completions carry the right completer ID. Every word the RC writes to BAR0
-  must reach the crossbar once, in the order sent, with its data and byte
-  enables. TLP coverage (types, lengths,
+  must leave `axi4_to_obi` once, in the order sent, with its data and byte
+  enables, and an assertion checks that the mux with the DMA hands it to the
+  crossbar unchanged. TLP coverage (types, lengths,
   header sizes, first / last BE).
 
 ## Firmware test (`fw/tests/pcie_soc_test.c`)
@@ -71,6 +73,10 @@ if it saw every step and its own checks passed.
 | `soc_perf_test`         | fast link; 64 × 128-byte writes, then reads, first to an idle SRAM bank, then to the one the CPU polls; each stream has a lowest bandwidth it must reach (`docs/verification/bandwidth.md`) |
 | `soc_order_test`        | fast link; order with several posted writes on their way, see below |
 | `soc_rand_test`         | every RC knob drawn from the seed |
+| `soc_dma_test`          | 40 DMA jobs of every kind, RC defaults (`docs/verification/dma_verification.md`) |
+| `soc_dma_backpressure_test` | the same with the slow RC of `soc_backpressure_test` |
+| `soc_dma_rand_test`     | the same, every RC knob drawn from the seed |
+| `soc_dma_perf_test`     | bandwidth to the host: CPU, DMA, DMA beside host writes; with lowest allowed values |
 
 **`soc_order_test`.** The endpoint may have eight posted writes on their way.
 PCIe asks that a read never passes an earlier write and that writes arrive in
@@ -95,7 +101,7 @@ beat in the next cycle, which is why no bank can overtake another.
 ## Regression
 
 `scripts/run_regression.sh` (`make -C blocks/soc_top/dv regress`):
-7 tests × 10 seeds. PASS needs "TEST PASSED" from UVM, firmware return
+11 tests × 10 seeds. PASS needs "TEST PASSED" from UVM, firmware return
 value 0 in CORESTATUS, and no assertion or Verilator error. Report:
 `reports/sign_off/simulation/soc_regression.txt`.
 
@@ -108,4 +114,8 @@ value 0 in CORESTATUS, and no assertion or Verilator error. Report:
 | `soc_perf_test`         | 1–10 | 10 PASS |
 | `soc_order_test`        | 1–10 | 10 PASS |
 | `soc_rand_test`         | 1–10 | 10 PASS |
-| **total**               |      | **70 / 70 PASS** |
+| `soc_dma_test`          | 1–10 | 10 PASS |
+| `soc_dma_backpressure_test` | 1–10 | 10 PASS |
+| `soc_dma_rand_test`     | 1–10 | 10 PASS |
+| `soc_dma_perf_test`     | 1–10 | 10 PASS |
+| **total**               |      | **110 / 110 PASS** |
